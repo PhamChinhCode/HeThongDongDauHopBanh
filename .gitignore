@@ -20,3 +20,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Mo hinh 3D (1,6 GB) chi giu tren may
+Models/

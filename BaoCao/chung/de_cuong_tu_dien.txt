@@ -1,0 +1,166 @@
+TRƯỜNG ĐẠI HỌC CÔNG NGHỆ 
+THÔNG TIN VÀ TRUYỀN THÔNG
+KHOA KỸ THUẬT VÀ CÔNG NGHỆ
+CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
+Độc lập - Tự do - Hạnh phúc
+ĐỀ CƯƠNG ĐỒ ÁN / KHÓA LUẬN TỐT NGHIỆP
+1. Thông tin sinh viên nhận đề tài
+Họ và tên: Lã Thị Thuận
+Mã sinh viên: DTC235140107        Lớp: CN TĐH K22A
+2. Thông tin về giảng viên hướng dẫn
+Họ và tên: Hoàng Thị Hải Yến
+Học hàm, học vị: Thạc sĩ
+Khoa:  Kỹ thuật và công nghệ          Bộ môn: Tự động hóa
+3. Đề tài: Thiết kế tủ điều khiển mô hình phân loại và in logo hộp bánh sử dụng PLC S7-1200
+4. Thời gian thực hiện: 10 tuần, từ ngày 28/9/2026 đến ngày 7/12/2026
+5. Mục tiêu: Thiết kế và chế tạo tủ điều khiển mô hình hệ thống tự động phân loại và in logo hộp bánh sử dụng PLC S7-1200. 
+6. Yêu cầu về chuẩn năng lực
+Mã CLO
+Nội dung CLO
+% của CLO
+Mã PI
+Nội dung PI
+% của PI
+1
+Phân tích được yêu
+cầu bài toán (yêu
+cầu hệ thống tự
+động hóa)
+20
+1.1
+Mô tả được bài toán kỹ thuật (hệ thống tự động hóa)
+5
+1.2
+Xác định được các yêu cầu kỹ thuật đối với các trang bị điện  cho hệ thống tự động hóa cần thiết kế.
+5
+1.3
+Phân tích, lựa chọn phương án kỹ thuật phù hợp với yêu cầu đề tài
+10
+2
+Thiết kế được giải
+pháp tự động hóa
+30
+2.1
+Thiết kế được sơ đồ khối, sơ đồ nguyên lý cho hệ thống tự động hóa 
+10
+2.2
+Tính chọn thiết bị cho tủ điều khiển hệ thống
+10
+2.3
+Thiết kế hệ thống điều khiển/ giám sát hệ thống.
+10
+3
+Triển khai- thi công- lập trình hệ thống tự động hóa
+Phân tích đánh giá hệ thống
+40
+3.1
+Xây dựng sơ đồ mạch động lực, mạch điều khiển
+10
+3.2
+Xây dựng phần cứng tủ điều khiển mô hình hệ thống 
+20
+3.3
+Vận hành thử và hiệu chỉnh hệ thống tự động hóa
+10
+4
+Phân tích đánh giá hệ thống
+10
+4.1
+Đánh giá, phân tích được kết quả thử nghiệm.
+5
+4.2
+Đưa ra các giải pháp cải tiến hoặc hướng phát triển, nghiên cứu tiếp theo.
+5
+7. Yêu cầu về sản phẩm 
+a. Mô tả tóm tắt yêu cầu về sản phẩm của đồ án/khoá luận tốt nghiệp
+Sản phẩm của đồ án là tủ điều khiển mô hình hệ thống phân loại theo kích thước hộp bánh và in logo lên hộp bánh sử dụng PLC S7-1200 làm bộ điều khiển trung tâm. Tủ điều khiển có nhiệm vụ tiếp nhận các tín hiệu từ cảm biến, xử lý thông tin theo chương trình đã lập và phát tín hiệu điều khiển đến các cơ cấu chấp hành.
+b. Yêu cầu chi tiết.
+PI
+Yêu cầu
+1.1
+Mô tả bài toán kỹ thuật của hệ thống phân loại và in logo hộp bánh
+1.2
+Xác định yêu cầu kỹ thuật đối với tủ điều khiển
+1.3
+Phân tích và lựa chọn phương án thiết kế tủ điều khiển mô hình phân loại và in logo lên hộp bánh
+2.1
+Thiết kế sơ đồ khối hệ thống
+2.2
+Tính toán và lựa chọn các thiết bị, linh kiện điện cho tủ điều khiển
+2.3
+Thiết kế được tủ điều khiển mô hình hệ thống phân loại và in logo lên hộp bánh.
+Xây dựng được chương trình điều khiển hệ thống
+3.1
+Xây dựng các bản vẽ sơ đồ đi dây, phân phối thiết bị trong tủ điều khiển
+3.2
+Thi công, lắp đặt phần cứng tủ điều khiển cho mô hình hệ thống phân loại và in logo, thiết kế giao diện
+3.3
+Vận hành thử nghiệm, hiệu chỉnh hệ thống để đảm bảo hoạt động ổn định và đúng yêu cầu.
+4.1
+Đánh giá kết quả sau khi vận hành thử nghiệm hệ thống
+4.2
+Đề xuất các giải pháp cải tiến và hướng phát triển, mở rộng hệ thống
+8. Yêu cầu về quyển báo cáo:
+Quyển báo cáo phải đảm bảo: 
+Do sinh viên tự xây dựng, 
+Có cấu trúc nội dung phù hợp yêu cầu và đảm bảo tính logic,
+Tuân thủ yêu cầu về khuôn mẫu và định dạng của trường, 
+Không có lỗi chính tả, 
+Không sử dụng nội dung vi phạm bản quyền, 
+Không vi phạm quy định chống đạo văn của trường.
+Cấu trúc của quyển báo cáo:
+Chương 1. Tổng quan về hệ thống
+Chương 2. Phân tích yêu cầu và lựa chọn thiết bị sử dụng
+Chương 3. Thiết kế tủ điện và lập trình điều khiển hệ thống
+Chương 4: Thử nghiệm và đánh giá hệ thống
+9. Tiến độ thực hiện
+STT
+Thời gian
+Công việc
+Kết quả dự kiến
+1
+Tuần 1
+Tìm hiểu đề tài hệ thống phân loại và in logo
+Tổng quan về hệ thống
+2
+Tuần 2
+Phân tích yêu cầu kỹ thuật khi thiết kế tủ điều khiển
+Tài liệu yêu cầu về tủ điều khiển
+3
+Tuần 3
+Đề xuất phương án thiết kế tủ điều khiển cho mô hình hệ thống phân loại và in logo lên hộp bánh 
+Phương án thiết kế tủ điều khiển
+4
+Tuần 4
+ Thiết kế sơ đồ khối, các bản vẽ đi dây, phân phối thiết bị trong tủ điều khiển 
+ Sơ đồ và các bản vẽ
+5
+Tuần 5
+Chọn linh kiện, thiết bị sử dụng cho tủ điều khiển
+Danh mục thiết bị
+6
+Tuần 6
+Thi công hoàn thiện tủ điều khiển
+Mô hình phần cứng 
+7
+Tuần 7
+Thiết kế giao diện giám sát, điều khiển, Lập trình chương trình PLC S7-1200 điều khiển hệ thống
+Giao diện và Chương trình điều khiển hệ thống
+8
+Tuần 8
+Kiểm tra và chạy thử nghiệm hệ thống
+Kết quả chạy thử nghiệm
+9
+Tuần 9
+Đánh giá và hiệu chỉnh hệ thống
+Hệ thống hoạt động ổn định
+10
+Tuần 10
+Hoàn thiện báo cáo
+Quyển báo cáo 
+Thái Nguyên, ngày … tháng … năm 202…
+LÃNH ĐẠO BỘ MÔN
+GIẢNG VIÊN HƯỚNG DẪN
+SINH VIÊN
+ [IMG ['rId8', 'rId9']]
+Lã Thị Thuận

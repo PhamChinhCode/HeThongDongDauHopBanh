@@ -1,0 +1,35 @@
+\chuongkhongso{LỜI MỞ ĐẦU}
+
+\textbf{1. Lý do chọn đề tài}
+
+Trong khâu hoàn thiện sản phẩm bánh kẹo, hộp bánh thường phải qua hai việc lặp lại: chọn đúng loại hộp và đưa nhãn hiệu lên mặt hộp. Khi làm bằng tay, tốc độ phụ thuộc người thao tác, vị trí logo không đều và dễ lẫn loại hộp. Ghép hai việc này trên một băng tải, dùng cảm biến để nhận biết và cơ cấu chấp hành để xử lý, là một bài toán tự động hóa điển hình.
+
+Phần cơ khí chỉ làm việc được khi có một tủ điều khiển cấp đúng nguồn, đọc đúng tín hiệu và ngắt được máy khi có sự cố. Mô hình của đề tài dùng ba loại động cơ khác nhau ở ba mức điện áp, ba cảm biến, một công tắc gốc và ba nút nhấn. Việc gom các phần tử này vào một tủ nhỏ, có bảo vệ từng nhánh, có số dây và có mạch dừng khẩn là nội dung chính của đồ án.
+
+\textbf{2. Mục tiêu}
+
+\begin{itemize}
+\item Thiết kế tủ điều khiển cho mô hình phân loại hộp bánh theo chiều cao và dập logo, dùng PLC Siemens S7-1200 làm bộ điều khiển trung tâm.
+\item Tính chọn thiết bị điện có công thức và căn cứ rõ ràng.
+\item Lập bộ bản vẽ đủ để thi công: sơ đồ khối, sơ đồ nguyên lý, bố trí thiết bị, cầu đấu và danh sách dây.
+\item Xây dựng quy trình lắp đặt, kiểm tra nguội, cấp điện lần đầu và kế hoạch thử nghiệm.
+\end{itemize}
+
+\textbf{3. Đối tượng và phạm vi}
+
+Đối tượng là tủ điện $400 \times 300 \times 150$ mm và toàn bộ dây nối từ tủ ra mô hình. Phần kết cấu cơ khí chỉ được mô tả ở mức cần cho việc thiết kế điện. Hộp được người vận hành đặt lên đầu băng tải, mỗi lúc chỉ có một hộp trên băng; đồ án chưa có cơ cấu cấp hộp tự động. Mạch dừng khẩn dùng relay thông thường, chỉ phù hợp với mô hình học tập.
+
+Tại thời điểm viết bản này, mô hình 3D và bộ bản vẽ điện đã hoàn thành. Chương trình PLC, giao diện giám sát và số liệu chạy thử chưa có, nên các mục tương ứng được để trống và đánh dấu bằng chữ đỏ.
+
+\textbf{4. Phương pháp thực hiện}
+
+\begin{itemize}
+\item Phân tích quy trình làm việc của mô hình để suy ra số lượng, loại tín hiệu và công suất cần cấp.
+\item Tra tài liệu kỹ thuật của từng thiết bị, tính dòng điện, điện trở, tiết diện dây rồi so với giới hạn cho phép.
+\item Lập bản vẽ theo thứ tự từ sơ đồ khối đến sơ đồ nguyên lý, sau đó đến bố trí và danh sách dây.
+\item Đối chiếu chéo các bản vẽ: mỗi số dây phải có cùng điểm nối trên sơ đồ nguyên lý, trên sơ đồ cầu đấu và trong danh sách dây.
+\end{itemize}
+
+\textbf{5. Bố cục báo cáo}
+
+Báo cáo gồm bốn chương. Chương 1 giới thiệu đề tài, khảo sát các hệ thống trong thực tế và trình bày cơ sở lý thuyết. Chương 2 xác định yêu cầu kỹ thuật, so sánh phương án và tính chọn thiết bị. Chương 3 trình bày thiết kế tủ điện, quy trình lắp đặt và yêu cầu điều khiển. Chương 4 nêu kế hoạch thử nghiệm, mẫu ghi kết quả và đánh giá thiết kế. Phần phụ lục chứa danh sách dây, bảng cầu đấu và danh mục thiết bị.

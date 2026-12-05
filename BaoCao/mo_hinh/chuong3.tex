@@ -1,0 +1,387 @@
+\chapter{THIẾT KẾ VÀ THI CÔNG MÔ HÌNH}
+\section{Sơ đồ khối hệ thống}\label{sec:sodokhoi}
+Hình~\ref{fig:bv1} là sơ đồ khối phần cứng của mô hình. Bên trái là các thiết bị vào: ba nút nhấn, ba cảm biến và công tắc gốc. Ở giữa là các thiết bị đặt trong tủ điện. Bên phải là các cơ cấu chấp hành gắn trên băng tải. Mạch hạ áp 12~V là ngoại lệ: về điện nó thuộc phần cấp nguồn nhưng được đặt trong hộp in 3D cạnh động cơ băng tải để đoạn dây 12~V ngắn.
+
+Nhìn theo quan hệ giữa cơ khí và điện, mỗi cụm cơ khí chỉ trao đổi ít tín hiệu với bộ điều khiển (Bảng~\ref{tab:cumtinhieu}). Nhờ vậy từng cụm có thể lắp, đấu dây và thử riêng trước khi ghép toàn hệ thống.
+
+\begin{table}[!htb]
+\caption{Quan hệ giữa các cụm cơ khí và tín hiệu}\label{tab:cumtinhieu}
+\begin{tabularx}{\textwidth}{|p{3.4cm}|Y|Y|}
+\hline\dongdau \textbf{Cụm} & \textbf{Tín hiệu về bộ điều khiển} & \textbf{Lệnh từ bộ điều khiển}\\\hline
+Băng tải & Không có (chạy vòng hở) & Chạy/dừng (Q0.4)\\\hline
+Nhận biết cỡ hộp & B1 (I0.3), B2 (I0.4) & Không có\\\hline
+Tay gạt & Không có & Độ rộng xung servo (Q0.2)\\\hline
+Dập logo & B3 (I0.5), công tắc gốc (I0.6) & Xung, chiều, nhả động cơ (Q0.0, Q0.1, Q0.3)\\\hline
+Dẫn hướng và máng & Không có & Không có\\\hline
+\end{tabularx}
+\end{table}
+
+\bangve{1}{Sơ đồ khối phần cứng của mô hình}{fig:bv1}
+
+\section{Thiết kế các cụm cơ khí}\label{sec:thietkecum}
+\subsection{Bố cục chung và đế}
+Đế là tấm gỗ ép 840 $\times$ 390 $\times$ 15~mm. Tủ điện 400 $\times$ 300 $\times$ 150~mm đặt ở một đầu đế, băng tải đặt dọc theo chiều dài phần còn lại. Hai máng nằm cùng một phía của băng, các cột, cảm biến và thanh dẫn hướng chủ yếu nằm ở phía kia. Cách bố trí này có hai lợi ích: hộp ra cùng một phía để người vận hành dễ lấy, và dây cảm biến, dây servo gom về một phía, không vắt qua đường đi của hộp.
+
+Hình~\ref{fig:nhintren} cho thấy bố cục nhìn từ trên. Hình này thuộc phiên bản thiết kế trước (v3), khi cụm dập còn dùng vít me và cột nhôm; vị trí tương đối của các cụm trên băng được giữ nguyên ở phiên bản hiện tại.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.95\textwidth]{nhin_tren}
+\caption{Bố cục nhìn từ trên (phiên bản v3, chỉ minh họa bố cục): băng chạy từ trái sang phải}\label{fig:nhintren}
+\end{figure}
+
+\subsection{Băng tải}
+Băng tải dài 600~mm, rộng 105~mm, mặt băng cao 80~mm so với đế. Khung làm từ nhôm định hình 20 $\times$ 20. Rãnh trên khung nhôm là mặt lắp chung của toàn bộ cột, pad cảm biến, giá treo máng và hộp hạ áp, nên mọi cụm đều trượt dọc được để chỉnh vị trí mà không phải khoan thêm.
+
+Động cơ đặt phía dưới đầu băng và kéo tang chủ động qua đai. Đặt động cơ ở dưới giữ cho hai bên đầu băng thông thoáng để đặt hộp. Băng được đỡ bằng các chân kim loại chữ L bắt xuống đế. Bề rộng băng lớn hơn hộp 35~mm, cho phép người vận hành đặt lệch mỗi bên tối đa 17,5~mm.
+
+\subsection{Pad cảm biến}
+Có hai loại pad in 3D. Pad cao mang cặp B1, B2 ở đầu băng; pad thấp mang B3 ở vị trí dập (Hình~\ref{fig:hophaap} cho thấy pad cao). Mỗi pad bắt vào rãnh nhôm bằng 2 vít M5. Lỗ của B2 được kéo dài thành rãnh đứng để chỉnh độ cao từ 48 tới 58~mm. Mặt cảm biến nằm ngoài mép khung nhôm 2~mm nên hộp dù đặt sát mép băng cũng không va vào cảm biến.
+
+Hai cảm biến B1 và B2 nằm trên cùng một đường thẳng đứng nên cùng nhìn thấy mép trước của hộp tại gần như một thời điểm. Do góc bo của hộp và sai số lắp, B2 có thể tác động trễ hơn B1 một chút. Yêu cầu đặt ra cho phần điều khiển là chỉ kết luận cỡ hộp sau khi B1 đã tác động ổn định, không đọc B2 đúng tại sườn lên của B1.
+
+\subsection{Cụm dập logo}
+Cụm dập gồm phần đứng yên và phần chuyển động. Phần đứng yên là tấm gắn động cơ đồng thời làm vỏ dẫn hướng, nắp dẫn hướng, động cơ bước, hai vòng bi và công tắc gốc. Phần chuyển động là thanh răng, đế lò xo, bốn lò xo, tấm đỡ và con dấu. Hình~\ref{fig:dap_truoc} là mặt trước, Hình~\ref{fig:dap_sau} là mặt sau.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.8\textwidth]{cum_dap_truoc}
+\caption{Cụm dập nhìn từ phía trước: bánh răng (vàng), thanh răng, nắp dẫn hướng, công tắc gốc, lò xo và con dấu (đỏ)}\label{fig:dap_truoc}
+\end{figure}
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.8\textwidth]{cum_dap_sau}
+\caption{Cụm dập nhìn từ phía sau: tấm gắn động cơ bắt vào hai cột qua các lỗ chờ}\label{fig:dap_sau}
+\end{figure}
+
+\textbf{Dẫn hướng thanh răng.} Thanh răng có tiết diện thân 16 $\times$ 10~mm, trượt trong khoang tạo bởi tấm gắn động cơ và nắp dẫn hướng. Mặt trước thanh răng ăn khớp bánh răng, mặt lưng tỳ vào hai vòng bi 3 $\times$ 8 $\times$ 4~mm đặt cách nhau theo chiều đứng. Hình~\ref{fig:matcat} là mặt cắt ngang qua một vòng bi. Trục của vòng bi là ốc M3 xuyên suốt cả hai chi tiết nhựa, vừa làm trục vừa kẹp nắp, nên lực đẩy ngang của bánh răng truyền về ốc thép chứ không vào thành nhựa mỏng.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.72\textwidth]{mat_cat_vong_bi}
+\caption{Mặt cắt ngang qua vòng bi tỳ lưng thanh răng: bánh răng ở phía trên, vòng bi và ốc M3 xuyên suốt ở phía dưới}\label{fig:matcat}
+\end{figure}
+
+\textbf{Truyền lực ép.} Thanh răng đẩy đế lò xo, đế lò xo ép bốn lò xo \O{}6 $\times$ 10~mm, lò xo ép tấm đỡ mang con dấu. Bốn lò xo đặt ở bốn góc nên con dấu có thể tự nghiêng một góc nhỏ để áp phẳng vào nắp hộp. Con dấu in bằng TPU, chữ ``LOGO'' hiện tại là mẫu và thay được bằng hai ốc.
+
+\textbf{Công tắc gốc.} SQ1 bắt ở mép dưới nắp dẫn hướng, cần gạt hướng xuống đế lò xo (Hình~\ref{fig:congtac}). Khi cụm đi lên, đế lò xo đẩy cần gạt. Trên mô hình 3D, công tắc tác động khi cụm cao hơn vị trí gốc thiết kế khoảng 0,3--1,8~mm, và lúc đó đế lò xo còn cách tấm gắn động cơ 2~mm. Khoảng 2~mm này là quãng an toàn để trục dừng sau khi công tắc tác động.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.72\textwidth]{cong_tac_goc}
+\caption{Công tắc gốc SQ1 và đế lò xo}\label{fig:congtac}
+\end{figure}
+
+\subsection{Cột điều chỉnh bảy nấc}
+Hai cột in 3D dài khoảng 273~mm, chân loe rộng để bắt vào khung nhôm. Mỗi cột có 10 lỗ chờ M5 cách nhau 12~mm. Tấm gắn động cơ dùng hai lỗ trên mỗi cột, hai lỗ này cách nhau ba bước lỗ, nên có $10-3=7$ vị trí bắt. Đai ốc nằm trong hốc phía sau lỗ, không cần ren trong nhựa.
+
+Để đổi nấc, người vận hành tắt nguồn, đỡ tấm gắn động cơ, tháo 4 ốc, nâng hoặc hạ theo bước 12~mm rồi bắt lại cả hai cột cùng một nấc. Sau khi đổi nấc, hành trình dập phải tính lại theo công thức~\eqref{eq:hanhtrinh} với $h_0=89+12(k-1)$. Nếu cỡ hộp mới cao hơn 65~mm thì vị trí B2 cũng phải xem lại, vì B2 chỉ chỉnh được tới 58~mm. Độ cao cột servo và tay gạt không đổi theo nấc.
+
+Cột được in nằm. Khi dập, phản lực từ hộp kéo tấm gắn động cơ lên trên, cột chịu kéo và uốn; in nằm thì các lớp nhựa chạy dọc thân cột, tránh để lực tách các lớp.
+
+\subsection{Tay gạt servo}
+Servo MG996R gắn trên tấm đứng, tấm này bắt vào cột riêng cạnh băng tải. Trục servo nằm ngang, song song với chiều chạy của băng, do đó tay gạt quay trong mặt phẳng vuông góc với băng. Ở vị trí nghỉ, tay treo thẳng đứng bên ngoài mép băng. Khi gạt, tay quay khoảng $29^\circ$ và tấm gạt rộng 40~mm quét ngang mặt băng (Hình~\ref{fig:taygat}).
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.78\textwidth]{tay_gat}
+\caption{Tay gạt và máng loại (hình phiên bản v3: cụm dập còn dùng vít me, cột còn bằng nhôm; tay gạt và máng không đổi)}\label{fig:taygat}
+\end{figure}
+
+\subsection{Thanh dẫn hướng}
+Thanh dẫn hướng là một chi tiết in liền khối, bắt vào khung nhôm ở phía đối diện máng đạt và vươn chéo qua mặt băng góc $38^\circ$ (Hình~\ref{fig:danhuong}). Mặt tỳ dài 156~mm, cao 24~mm. Phần thân có dạng tam giác khoét rỗng: cạnh thứ ba làm thanh chống để đầu vươn không bị cong khi hộp tỳ vào, phần khoét giảm nhựa. Đáy thanh phải cách mặt băng một khe nhỏ để không cọ vào băng nhưng không đủ lớn cho hộp chui vào.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.8\textwidth]{thanh_dan_huong}
+\caption{Thanh dẫn hướng và máng đạt (hình phiên bản v3)}\label{fig:danhuong}
+\end{figure}
+
+\subsection{Máng dốc và khay chứa}
+Mỗi đường ra gồm ba chi tiết in: giá treo bắt vào khung nhôm, máng dốc và khay chứa. Máng nghiêng $32^\circ$, dài khoảng 135~mm, hai bên có thành. Máng loại rộng 98~mm, máng đạt rộng 134~mm. Máng đạt rộng hơn vì hộp rời thanh dẫn hướng khi vẫn đang tiến theo chiều băng nên vị trí ra phân tán hơn, còn hộp loại được gạt khi băng đã dừng. Khay có gờ chặn phía trước với khoảng hở để lấy hộp bằng tay. Mỗi máng chứa khoảng 2 hộp, vì vậy người vận hành phải lấy hộp ra thường xuyên.
+
+Hai màu được dùng để phân biệt nhanh: máng loại màu vàng, máng đạt màu xanh lá.
+
+\subsection{Hộp mạch hạ áp}
+Mạch XL4015 cấp 12~V cho động cơ băng tải nằm trong hộp in 3D kích thước 84 $\times$ 63 $\times$ 21,5~mm kể cả tai bắt. Hộp treo trên khung nhôm cạnh động cơ (Hình~\ref{fig:hophaap}). Nắp hộp có khe thoát nhiệt và chữ nổi ghi phía vào 24~V, phía ra 12~V để tránh đấu ngược. Nắp tháo bằng 4 ốc để chỉnh điện áp.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.82\textwidth]{hop_ha_ap}
+\caption{Pad cảm biến B1, B2 và hộp mạch hạ áp gắn trên khung nhôm}\label{fig:hophaap}
+\end{figure}
+
+\subsection{Kiểm tra va chạm trên mô hình 3D}
+Trước khi xuất tệp in, vị trí của các chi tiết được kiểm tra trên mô hình 3D. Các khe hở có ý nghĩa với vận hành được ghi ở Bảng~\ref{tab:kheho}. Đây là kết quả hình học của bản thiết kế, chưa kể dung sai in và lắp.
+
+\begin{table}[!htb]
+\caption{Các khe hở chính theo thiết kế}\label{tab:kheho}
+\begin{tabularx}{\textwidth}{|c|Y|c|}
+\hline\dongdau \textbf{STT} & \textbf{Vị trí} & \textbf{Khe hở (mm)}\\\hline
+1 & Mặt con dấu ở gốc tới nắp hộp cao 65 mm (nấc 1) & 24\\\hline
+2 & Mặt con dấu ở gốc tới nắp hộp thấp 35 mm (nấc 1) & 54\\\hline
+3 & Mặt cảm biến tới mép khung nhôm & 2\\\hline
+4 & Đế lò xo tới tấm gắn động cơ khi SQ1 tác động & 2\\\hline
+5 & Hộp tới mỗi thành máng loại khi nằm giữa máng & 11\\\hline
+6 & Hành trình dập còn dư với hộp thấp & 0,5\\\hline
+\end{tabularx}
+\end{table}
+
+\section{Chi tiết in 3D}\label{sec:in3d}
+\subsection{Phân nhóm chi tiết}
+Bộ tệp in gồm 27 tệp STL, danh sách đầy đủ với kích thước và thể tích ở Bảng~\ref{tab:pl_in3d} phần Phụ lục. Các chi tiết được chia nhóm theo yêu cầu làm việc, từ đó chọn thông số in (Bảng~\ref{tab:thongso_in}). Các thông số này là đề nghị ban đầu cho đầu phun 0,4~mm, cần chỉnh theo máy in và cuộn nhựa thực tế.
+
+\begin{table}[!htb]
+\caption{Thông số in đề nghị theo nhóm chi tiết}\label{tab:thongso_in}
+\begin{tabularx}{\textwidth}{|p{3.7cm}|p{1.8cm}|p{1.6cm}|p{1.5cm}|p{1.7cm}|Y|}
+\hline\dongdau \textbf{Nhóm} & \textbf{Vật liệu} & \textbf{Lớp in (mm)} & \textbf{Số vách} & \textbf{Độ đặc} & \textbf{Lý do}\\\hline
+Bánh răng, thanh răng & PLA & 0,12--0,16 & 5 & 100\% & Răng chịu uốn, cần biên dạng chính xác\\\hline
+Tấm gắn động cơ, nắp dẫn hướng, đế lò xo, tấm đỡ dấu & PETG & 0,2 & 4 & 40--60\% & Gần động cơ bước, chịu lực dập\\\hline
+Ba cột, tấm gắn servo & PLA & 0,2 & 4--5 & 30--40\% & Cần cứng\\\hline
+Tay gạt, thanh dẫn hướng & PLA & 0,2 & 4 & 30--40\% & Chịu uốn, cần mặt tỳ nhẵn\\\hline
+Pad cảm biến, giá treo & PLA & 0,2 & 3--4 & 30\% & Tải nhỏ\\\hline
+Máng, khay & PLA & 0,2 & 3 & 15--20\% & Tải nhỏ, mặt trượt cần nhẵn\\\hline
+Hộp và nắp XL4015 & PETG & 0,2 & 3 & 25\% & Gần mạch tỏa nhiệt\\\hline
+Thân và nắp hộp bánh & PLA & 0,2 & 2--3 & 10--15\% & Mẫu thử, cần nhẹ\\\hline
+Con dấu & TPU & 0,12--0,16 & 3 & 30--50\% & Mềm để áp sát nắp hộp\\\hline
+\end{tabularx}
+\end{table}
+
+PETG được đề nghị cho các chi tiết gần nguồn nhiệt vì PLA thông dụng bắt đầu mềm ở khoảng 54--57$^\circ$C \cite{bambu}, trong khi vỏ động cơ bước có thể nóng tới mức này nếu giữ dòng liên tục. Nếu chỉ có PLA, cần giảm dòng giữ của driver và kiểm tra nhiệt độ vỏ động cơ khi chạy thử.
+
+\subsection{Hướng đặt và cỡ máy in}
+\begin{itemize}
+\item Cột trước chiếm vùng in 223 $\times$ 223~mm, cột sau 210 $\times$ 227~mm khi đã xoay chéo. Máy in cần bàn lớn hơn khoảng 230 $\times$ 230~mm; bàn 220 $\times$ 220~mm không đặt vừa hai chi tiết này.
+\item Bánh răng in nằm để biên dạng răng nằm trong mặt phẳng lớp in. Thanh răng in nằm, lưng thanh răng xuống bàn.
+\item Con dấu in mặt phẳng xuống bàn, phần chữ ở trên. Chữ trên con dấu phải là ảnh gương của logo.
+\item Cột, tay gạt và thanh dẫn hướng in nằm để lớp in chạy dọc theo chiều chịu uốn.
+\end{itemize}
+
+\subsection{Kiểm tra sau khi in}
+\begin{itemize}
+\item Đo lỗ trục bánh răng và thử lắp lên trục 5~mm. Lỗ phải vừa khít; nếu lỏng thì in lại chứ không chèn vật liệu vì sẽ lệch tâm.
+\item Cho bánh răng lăn bằng tay hết chiều dài thanh răng, dùng dao gọt ba via ở chân răng.
+\item Thử vòng bi quay tự do sau khi siết ốc M3.
+\item Cân từng chi tiết của phần chuyển động để thay giá trị ước tính 80~g ở chương~2.
+\end{itemize}
+\canbosung{loại máy in, loại nhựa, thông số in đã dùng thật, tổng thời gian in và khối lượng nhựa; ảnh các chi tiết sau khi in}
+
+\section{Sơ đồ mạch động lực và mạch điều khiển}\label{sec:mach}
+Phần này mô tả mạch ở mức cần để hiểu hoạt động của mô hình. Bốn bản vẽ được đặt liền nhau ở cuối mục. Địa chỉ vào ra nằm ở Bảng~\ref{tab:pl_io}, danh mục thiết bị ở Bảng~\ref{tab:pl_tb} phần Phụ lục.
+
+\subsection{Mạch nguồn và dừng khẩn}
+Trên Hình~\ref{fig:bv2}, điện lưới qua aptomat QF1 tới nguồn G1. Phía 24~V được chia tại cầu đấu X1 có 12 cọc: bốn cọc cho +24~V, sáu cọc cho 0~V, hai cọc dự phòng. PLC, nút nhấn, công tắc gốc và cảm biến lấy điện trực tiếp từ X1; driver động cơ bước và hai mạch hạ áp lấy điện qua relay KA2. Mạch không có cầu chì nhánh mà dựa vào phần hạn dòng của G1, nên ngắn mạch ở một cơ cấu có thể làm cả PLC mất điện.
+
+Nút dừng khẩn S3 đặt nối tiếp vào đường 3L+ cấp cho toàn bộ ngõ ra PLC. Khi nhấn S3, mọi ngõ ra mất nguồn, relay KA2 nhả, điện động lực của cả ba cơ cấu bị cắt mà không cần chương trình can thiệp. PLC và cảm biến vẫn có điện để báo trạng thái. KA2 là relay thông thường, không phải relay an toàn có chứng nhận, nên giải pháp này chỉ dùng cho mô hình học tập.
+
+\subsection{Mạch động lực}
+Hình~\ref{fig:bv3} cho thấy ba nhánh động lực đều nằm sau tiếp điểm của KA2. Nhánh thứ nhất cấp 24~V cho TB6600 và động cơ bước. Nhánh thứ hai qua thêm tiếp điểm KA1, tới mạch hạ áp 12~V rồi tới động cơ băng tải. Nhánh thứ ba tới mạch hạ áp 5~V cho servo, có tụ 1000~$\mu$F để giảm sụt áp khi servo khởi động. Ba điểm liên quan trực tiếp tới phần cơ khí là:
+\begin{itemize}
+\item Khi KA2 nhả, động cơ bước mất lực giữ và đầu dập có thể trôi xuống. Trước khi thao tác dưới đầu dập phải kê đỡ.
+\item Khi KA1 nhả, động cơ băng tải bị ngắt nguồn chứ không được hãm, nên băng có quãng trôi như công thức~\eqref{eq:troi}.
+\item Cực âm của động cơ băng tải và servo lấy từ ngõ ra của mạch hạ áp, không nối thẳng về 0~V, để giữ tác dụng hạn dòng khi cơ cấu bị kẹt.
+\end{itemize}
+
+\subsection{Mạch ngõ vào}
+Hình~\ref{fig:bv4} là sơ đồ đấu các ngõ vào. Ba cảm biến PNP cấp 24~V khi có hộp. Nút dừng, nút dừng khẩn và công tắc gốc dùng tiếp điểm thường đóng: đứt dây công tắc gốc được hiểu như trục đã chạm gốc, vì vậy trục không thể chạy lên mãi khi dây đứt. Đổi lại, việc về gốc phải kiểm tra thêm rằng tín hiệu trở lại mức 1 sau khi trục lùi xuống, nếu không thì phải báo lỗi. Ngõ I0.7 đọc lại điện áp sau KA2 để xác nhận động lực đã có điện.
+
+\subsection{Mạch ngõ ra}
+Hình~\ref{fig:bv5} là sơ đồ đấu các ngõ ra. Ba tín hiệu xung, chiều và nhả động cơ qua điện trở 2,2~k$\Omega$ tới driver. Tín hiệu PWM 24~V qua bộ chia 3,9~k$\Omega$ và 1~k$\Omega$ còn khoảng 4,9~V cho servo, có diode zener 5,1~V chặn quá áp. Hai cuộn relay có diode dập xung ngược.
+
+\bangve{2}{Mạch nguồn 220 VAC, phân phối 24 VDC và dừng khẩn}{fig:bv2}
+\bangve{3}{Mạch động lực: động cơ bước, băng tải và servo}{fig:bv3}
+\bangve{4}{Sơ đồ đấu ngõ vào PLC}{fig:bv4}
+\bangve{5}{Sơ đồ đấu ngõ ra PLC}{fig:bv5}
+
+\section{Thi công và lắp đặt}\label{sec:lapdat}
+\subsection{Trình tự lắp ráp}
+Trình tự ở Bảng~\ref{tab:laprap} được sắp để mỗi bước có một phép kiểm tra trước khi sang bước sau. Nguyên tắc là lắp và thử cơ khí bằng tay trước, đấu điện sau, và chỉ siết chặt khi đã chỉnh xong vị trí.
+
+{\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{|c|p{3.1cm}|p{5.7cm}|p{4.2cm}|}
+\caption{Trình tự lắp ráp phần cơ khí}\label{tab:laprap}\\
+\hline\dongdau \textbf{Bước} & \textbf{Công việc} & \textbf{Nội dung} & \textbf{Kiểm tra}\\\hline\endfirsthead
+\hline\dongdau \textbf{Bước} & \textbf{Công việc} & \textbf{Nội dung} & \textbf{Kiểm tra}\\\hline\endhead
+1 & Chuẩn bị đế & Vạch vị trí tủ điện, chân băng tải, hai khay; khoan lỗ & Băng và tủ đặt vừa trong 840 $\times$ 390 mm\\\hline
+2 & Lắp băng tải & Bắt chân đỡ, căng băng, chỉnh hai tang song song & Quay tay vài vòng, băng không lệch sang một phía\\\hline
+3 & Lắp động cơ băng tải & Lắp động cơ, đai, hộp hạ áp & Đai không quá căng, puli thẳng hàng\\\hline
+4 & Lắp pad cảm biến & Bắt pad cao ở đầu băng, pad thấp ở vị trí dập; lắp B1, B2, B3 & B1 cao 18 mm, B2 cao 48 mm so với mặt băng\\\hline
+5 & Lắp hai cột cụm dập & Bắt lỏng vào rãnh khung, chỉnh vuông góc rồi siết & Hai cột song song, cách đều đường tâm băng\\\hline
+6 & Ráp cụm dập trên bàn & Lắp bánh răng, thanh răng, hai vòng bi, nắp dẫn hướng, SQ1 & Đẩy tay thanh răng chạy hết hành trình, không kẹt\\\hline
+7 & Lắp đầu dấu & Lắp đế lò xo, bốn lò xo, tấm đỡ, con dấu & Ấn tay từng góc, lò xo hồi đều\\\hline
+8 & Gắn cụm dập lên cột & Dùng nấc 1, siết 4 ốc M5 & Mặt dấu cách mặt băng 89 mm ở gốc\\\hline
+9 & Lắp cột và tay gạt servo & Đặt servo ở góc nghỉ trước khi lắp tay gạt & Tay gạt thẳng đứng, nằm ngoài mép băng\\\hline
+10 & Lắp máng và khay & Bắt giá treo, máng, khay; miệng máng thấp hơn mặt băng & Thả hộp ở miệng máng, hộp trượt hết\\\hline
+11 & Lắp thanh dẫn hướng & Bắt vào khung, chỉnh khe với mặt băng & Đẩy hộp bằng tay theo chiều băng, hộp ra đúng máng\\\hline
+12 & Đi dây & Dây động lực và dây tín hiệu đi riêng; chừa dây dư cho pad trượt & Không dây nào nằm trong vùng quét của tay gạt, đầu dập\\\hline
+\end{longtable}}
+
+\subsection{Lưu ý khi lắp cụm dập}
+Khe ăn khớp giữa bánh răng và thanh răng ảnh hưởng nhiều nhất tới cụm dập. Khe quá nhỏ làm trục nặng và mất bước, khe quá lớn làm trượt răng. Khoảng cách từ tâm trục động cơ tới đường chia của thanh răng theo lý thuyết là 12~mm. Khi lắp, có thể kẹp một mảnh giấy mỏng giữa hai răng rồi siết ốc động cơ, sau đó rút giấy ra để có khe hở nhỏ và đều.
+
+Ốc giữ bánh răng phải ép vào mặt vát của trục động cơ nếu trục có mặt vát. Cần siết lại ốc sau vài chục chu kỳ đầu vì nhựa bị lún.
+
+\subsection{Đấu điện và kiểm tra trước khi cấp nguồn}
+\begin{enumerate}
+\item Đấu dây theo số dây trên bản vẽ, đeo số ở cả hai đầu.
+\item Khi chưa cấp điện: đo thông mạch PE, đo không chạm giữa 24~V và 0~V, kiểm tra cực tính các tụ và diode.
+\item Cấp điện khi chưa cắm driver, servo và động cơ. Chỉnh hai mạch hạ áp đúng 12,0~V và 5,0~V bằng đồng hồ.
+\item Nhấn nút dừng khẩn, đo điện áp sau KA2 phải bằng 0.
+\item Nối từng cơ cấu một và thử riêng. Không tháo dây động cơ bước khi driver đang có điện.
+\end{enumerate}
+Phần điện 220~VAC phải do người có chuyên môn kiểm tra trước lần đóng điện đầu tiên.
+
+\subsection{Hình ảnh thi công}
+\canbosung{ảnh các bước lắp ráp: đế và băng tải, cụm dập, tay gạt, máng, tủ điện sau khi đấu dây, toàn cảnh mô hình hoàn thiện; ghi chú những điểm khác với bản thiết kế 3D}
+
+\section{Quy trình vận hành và lưu đồ công nghệ}\label{sec:vanhanh}
+Các lưu đồ trong mục này mô tả yêu cầu hoạt động của mô hình, dùng làm đầu vào cho bước lập trình. Người vận hành đặt trước hai lựa chọn: chế độ tự động hoặc bằng tay, và cỡ hộp cần in logo (cao hoặc thấp).
+
+\subsection{Khởi động và về gốc}
+Hình~\ref{fig:ld_khoidong} là lưu đồ khởi động chung cho cả hai chế độ. Máy chỉ khởi động khi nút dừng khẩn đã nhả và nút dừng không bị nhấn. Sau khi đóng điện động lực, hệ thống chờ tín hiệu xác nhận trong 1~giây; nếu không có thì báo lỗi, ví dụ do đứt dây hoặc relay hỏng. Trục dập luôn được đưa về gốc trước khi băng chạy, vì động cơ bước không nhớ vị trí sau khi mất điện.
+
+\begin{figure}[!htb]\centering\setstretch{1}
+\begin{tikzpicture}[buoc/.append style={font=\footnotesize,text width=46mm},dk/.append style={font=\footnotesize},dau/.append style={font=\footnotesize},n/.style={font=\footnotesize}]
+\node[dau](a) at (0,0){Cấp điện cho tủ};
+\node[buoc](b) at (0,-1.5){Trạng thái dừng:\\mọi cơ cấu không hoạt động};
+\node[dk](c) at (0,-3.9){Nhấn START và\\STOP, EMG đã nhả?};
+\node[buoc](d) at (0,-6.2){Đóng điện động lực (KA2)};
+\node[dk](e) at (0,-8.4){Động lực có điện\\trong 1 s?};
+\node[buoc](f) at (0,-10.7){Đưa trục dập về gốc,\\tay gạt về vị trí nghỉ};
+\node[dk](g) at (0,-13.1){Xong trong thời\\gian cho phép?};
+\node[dk](h) at (0,-15.9){Chế độ\\tự động?};
+\node[dau](i) at (0,-18.1){Chu trình tự động};
+\node[dau](j) at (6.8,-15.9){Chế độ bằng tay};
+\node[buoc](k) at (6.8,-10.7){Dừng băng, cắt động lực,\\báo lỗi. Xử lý xong thì\\nhấn START để khởi động lại};
+\draw[mt](a)--(b);\draw[mt](b)--(c);
+\draw[mt](c)--node[n,right]{Đúng}(d);
+\draw[mt](c.west)--node[n,above]{Sai}++(-0.9,0)|-(b.west);
+\draw[mt](d)--(e);\draw[mt](e)--node[n,right]{Đúng}(f);
+\draw[mt](e.east)-|node[n,above,pos=0.25]{Sai}(k.north);
+\draw[mt](f)--(g);\draw[mt](g)--node[n,right]{Đúng}(h);
+\draw[mt](g.east)-|node[n,above,pos=0.25]{Sai}(k.south);
+\draw[mt](h)--node[n,right]{Đúng}(i);
+\draw[mt](h)--node[n,above]{Sai}(j);
+\end{tikzpicture}
+\caption{Lưu đồ khởi động}\label{fig:ld_khoidong}
+\end{figure}
+
+\subsection{Chu trình tự động}
+Chu trình tự động ở Hình~\ref{fig:ld_tudong} có hai nhánh. Nhánh bên trái dành cho hộp đúng cỡ: hộp đi tới đầu dập, được in rồi ra máng đạt. Nhánh bên phải dành cho hộp sai cỡ: băng chạy đủ 104~mm kể từ lúc hộp chạm tia B1, dừng lại để tay gạt đẩy hộp. Cách so sánh cỡ hộp với lựa chọn của người vận hành cho ở Bảng~\ref{tab:phanloai}.
+
+\begin{table}[!htb]
+\caption{Quyết định phân loại theo cảm biến và cỡ hộp được chọn}\label{tab:phanloai}
+\begin{tabularx}{\textwidth}{|c|c|Y|Y|Y|}
+\hline\dongdau \textbf{B1} & \textbf{B2} & \textbf{Kết luận} & \textbf{Chọn in hộp thấp} & \textbf{Chọn in hộp cao}\\\hline
+0 & 0 & Không có hộp & Chờ & Chờ\\\hline
+1 & 0 & Hộp thấp & Dập, hành trình 57 mm & Gạt sang máng loại\\\hline
+1 & 1 & Hộp cao & Gạt sang máng loại & Dập, hành trình 27 mm\\\hline
+0 & 1 & Bất thường: B1 hỏng hoặc B2 nhiễu & Cần kiểm tra cảm biến & Cần kiểm tra cảm biến\\\hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htb]\centering\setstretch{1}
+\begin{tikzpicture}[buoc/.append style={font=\footnotesize,text width=46mm},dk/.append style={font=\footnotesize},dau/.append style={font=\footnotesize},n/.style={font=\footnotesize}]
+\node[dau](a) at (0,0){Bắt đầu chu trình tự động};
+\node[buoc](b) at (0,-1.6){Chạy băng tải, chờ hộp};
+\node[dk](c) at (0,-3.7){B1 thấy hộp?};
+\node[buoc](d) at (0,-5.9){Ghi nhận cỡ hộp theo B2;\\bắt đầu tính quãng 104 mm};
+\node[dk](e) at (0,-8.2){Đúng cỡ hộp\\cần in logo?};
+\node[buoc](f) at (0,-10.4){Băng chạy tiếp đưa hộp\\tới vị trí dập};
+\node[dk](g) at (0,-12.8){B3 thấy hộp trong\\thời gian cho phép?};
+\node[buoc](h) at (0,-15.2){Dừng băng, dập logo theo cỡ hộp};
+\node[buoc](i) at (0,-17){Đếm hộp đạt, chạy băng tới\\khi hộp rời B3 và ra máng đạt};
+\node[buoc](k) at (6.8,-8.2){Băng chạy đủ 104 mm\\rồi dừng};
+\node[buoc](l) at (6.8,-5.9){Tay gạt quay khoảng $29^\circ$,\\giữ rồi trở về vị trí nghỉ};
+\node[buoc](m) at (6.8,-3.7){Đếm hộp loại};
+\node[buoc](q) at (6.8,-12.8){Dừng băng, cắt động lực,\\báo lỗi};
+\draw[mt](a)--(b);\draw[mt](b)--(c);
+\draw[mt](c)--node[n,right]{Có}(d);
+\draw[mt](c.west)--node[n,above]{Không}++(-1.2,0)|-($(b.west)+(0,-0.15)$);
+\draw[mt](d)--(e);\draw[mt](e)--node[n,right]{Đúng}(f);
+\draw[mt](e)--node[n,above]{Sai}(k);
+\draw[mt](f)--(g);\draw[mt](g)--node[n,right]{Đúng}(h);
+\draw[mt](g)--node[n,above]{Sai}(q);
+\draw[mt](h)--(i);
+\draw[mt](k)--(l);\draw[mt](l)--(m);\draw[mt](m.north)|-(b.east);
+\draw[mt](i.west)--++(-1.2,0)|-($(b.west)+(0,0.15)$);
+\end{tikzpicture}
+\caption{Lưu đồ chu trình tự động}\label{fig:ld_tudong}
+\end{figure}
+
+\subsection{Trình tự về gốc và dập logo}
+Hai trình tự con được vẽ ở Hình~\ref{fig:ld_dap}. Khi về gốc, trục đi lên chậm tới khi SQ1 tác động, sau đó lùi xuống 1--2~mm cho công tắc nhả ra rồi lấy vị trí đó làm 0. Quãng lùi phải được chọn bằng quãng đo được giữa điểm tác động và vị trí gốc thiết kế. Nếu lùi nhiều hơn, mốc 0 thấp hơn thiết kế và hành trình 57~mm có thể vượt giới hạn 57,5~mm như đã nêu ở mục~\ref{sec:hanhtrinh}.
+
+\begin{figure}[!htb]\centering\setstretch{1}
+\begin{tikzpicture}[buoc/.append style={font=\footnotesize,text width=44mm},dk/.append style={font=\footnotesize},dau/.append style={font=\footnotesize},n/.style={font=\footnotesize}]
+\node[dau](a) at (0,0){Bắt đầu về gốc};
+\node[buoc](b) at (0,-1.5){Tay gạt về vị trí nghỉ};
+\node[buoc](c) at (0,-3){Trục dập đi lên tốc độ thấp};
+\node[dk](d) at (0,-5.2){SQ1 tác động trong\\thời gian cho phép?};
+\node[buoc](e) at (0,-7.6){Lùi xuống 1--2 mm,\\SQ1 phải nhả ra};
+\node[buoc](f) at (0,-9.2){Lấy vị trí này làm 0};
+\node[dau](g) at (0,-10.7){Xong};
+\node[dau](x) at (3.6,-10.7){Báo lỗi};
+\draw[mt](a)--(b);\draw[mt](b)--(c);\draw[mt](c)--(d);\draw[mt](d)--node[n,right]{Đúng}(e);\draw[mt](e)--(f);\draw[mt](f)--(g);
+\draw[mt](d.east)-|node[n,above,pos=0.25]{Sai}(x.north);
+\node[dau](a2) at (8,0){Bắt đầu dập logo};
+\node[buoc](b2) at (8,-1.5){Băng đã dừng, chờ hộp đứng yên};
+\node[dk](c2) at (8,-3.6){Hộp cao?};
+\node[buoc,text width=25mm](d2) at (6.4,-5.8){Đi xuống 57 mm\\(1210 xung)};
+\node[buoc,text width=25mm](e2) at (9.6,-5.8){Đi xuống 27 mm\\(573 xung)};
+\node[buoc](f2) at (8,-7.6){Giữ 0,5 s cho mực bám};
+\node[buoc](g2) at (8,-9.2){Đi lên về vị trí 0};
+\node[dau](h2) at (8,-10.7){Xong};
+\draw[mt](a2)--(b2);\draw[mt](b2)--(c2);
+\draw[mt](c2.west)-|node[n,above left]{Sai}(d2.north);
+\draw[mt](c2.east)-|node[n,above right]{Đúng}(e2.north);
+\draw[mt](d2.south)--(d2.south|-f2.north);\draw[mt](e2.south)--(e2.south|-f2.north);
+\draw[mt](f2)--(g2);\draw[mt](g2)--(h2);
+\end{tikzpicture}
+\caption{Trình tự về gốc (trái) và trình tự dập logo (phải)}\label{fig:ld_dap}
+\end{figure}
+
+\subsection{Chế độ bằng tay}
+Chế độ bằng tay dùng để lắp đặt, hiệu chỉnh và xử lý kẹt hộp. Người vận hành thao tác từ màn hình HMI; nút START, STOP và nút dừng khẩn trên cánh tủ vẫn có hiệu lực. Các lệnh cần có và điều kiện khóa được quy định ở Bảng~\ref{tab:bangtay}, lưu đồ ở Hình~\ref{fig:ld_tay}.
+
+\begin{table}[!htb]
+\caption{Yêu cầu đối với các lệnh bằng tay}\label{tab:bangtay}
+\begin{tabularx}{\textwidth}{|p{2.6cm}|Y|Y|}
+\hline\dongdau \textbf{Lệnh} & \textbf{Hoạt động} & \textbf{Điều kiện cho phép}\\\hline
+Băng tải & Chạy khi giữ lệnh, nhả thì dừng & Trục dập ở vị trí 0, tay gạt ở vị trí nghỉ\\\hline
+Về gốc & Chạy trình tự về gốc & Động lực có điện\\\hline
+Nhích trục dập & Lên hoặc xuống từng đoạn nhỏ & Đã về gốc, băng dừng, vị trí trong khoảng 0--57,5 mm\\\hline
+Tay gạt & Ra vị trí gạt hoặc về vị trí nghỉ & Băng dừng\\\hline
+Dập thử & Chạy một lần trình tự dập theo cỡ hộp đã chọn & Đã về gốc, băng dừng\\\hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htb]\centering\setstretch{1}
+\begin{tikzpicture}[buoc/.append style={font=\footnotesize,text width=46mm},dk/.append style={font=\footnotesize},dau/.append style={font=\footnotesize},n/.style={font=\footnotesize},l/.style={buoc,text width=27mm,minimum height=17mm}]
+\node[dau](a) at (0,0){Chế độ bằng tay};
+\node[buoc](b) at (0,-1.6){Chờ lệnh của người vận hành};
+\node[dk](c) at (0,-3.8){Thỏa điều kiện\\của lệnh?};
+\node[buoc,text width=30mm](d) at (5.2,-3.8){Không thực hiện,\\hiện lý do};
+\node[l](e1) at (-4.95,-7.2){Băng tải: chạy khi giữ lệnh};
+\node[l](e2) at (-1.65,-7.2){Trục dập: về gốc hoặc nhích lên, xuống};
+\node[l](e3) at (1.65,-7.2){Tay gạt: ra vị trí gạt hoặc về nghỉ};
+\node[l](e4) at (4.95,-7.2){Dập thử một lần theo cỡ hộp};
+\node[dk](f) at (0,-10.6){Nhấn STOP hoặc\\đổi chế độ?};
+\node[dau](g) at (0,-12.8){Dừng mọi cơ cấu, về trạng thái dừng};
+\draw[mt](a)--(b);\draw[mt](b)--(c);
+\draw[mt](c)--node[n,above]{Sai}(d);\draw[mt](d.north)|-(b.east);
+\draw(c.south)--node[n,right]{Đúng}(0,-5.6);\draw(-4.95,-5.6)--(4.95,-5.6);
+\foreach \x in {-4.95,-1.65,1.65,4.95}{\draw[mt](\x,-5.6)--(\x,-6.35);\draw(\x,-8.05)--(\x,-8.8);}
+\draw(-4.95,-8.8)--(4.95,-8.8);\draw[mt](0,-8.8)--(f.north);
+\draw[mt](f)--node[n,right]{Đúng}(g);
+\draw[mt](f.west)--node[n,above,pos=0.2]{Sai}(-6.9,-10.6)|-(b.west);
+\end{tikzpicture}
+\caption{Lưu đồ chế độ bằng tay}\label{fig:ld_tay}
+\end{figure}
+
+\subsection{Dừng máy và dừng khẩn}
+Khi nhấn STOP ở bất kỳ bước nào, băng và trục dừng, hệ thống về trạng thái dừng. Khi nhấn nút dừng khẩn, điện động lực bị cắt bằng mạch cứng và mọi lệnh đang chờ phải bị xóa. Nhả nút dừng khẩn không làm máy chạy lại; phải nhấn START và hệ thống về gốc lại từ đầu.
+
+Sau khi dừng giữa chừng, trên băng có thể còn hộp đã đi qua B1. Khi khởi động lại, hệ thống không còn thông tin về cỡ của hộp đó. Vì vậy quy định vận hành là lấy hết hộp ra khỏi băng trước khi nhấn START.
+
+\subsection{Chương trình điều khiển PLC}
+\canbosung{chương trình điều khiển PLC viết theo các lưu đồ ở mục này, chưa có tại thời điểm viết báo cáo}
+
+\subsection{Giao diện giám sát HMI}
+\canbosung{màn hình HMI chọn chế độ, chọn cỡ hộp, thao tác bằng tay, hiển thị số hộp đạt, số hộp loại và lỗi}
+
+\section{Kết luận chương 3}
+Chương này đã trình bày thiết kế từng cụm cơ khí, cách phân nhóm và in 27 tệp chi tiết, các sơ đồ mạch cần cho mô hình, trình tự lắp ráp 12 bước và lưu đồ vận hành của hai chế độ. Các cụm dùng chung rãnh khung nhôm làm chuẩn lắp nên chỉnh được vị trí mà không phải khoan lại. Chương trình PLC, giao diện HMI và hình ảnh thi công là các phần còn phải bổ sung.

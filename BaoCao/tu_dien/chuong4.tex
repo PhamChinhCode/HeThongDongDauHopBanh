@@ -1,0 +1,276 @@
+\chapter{THỬ NGHIỆM VÀ ĐÁNH GIÁ HỆ THỐNG}
+\label{ch:thunghiem}
+
+Tại thời điểm viết bản này, tủ chưa được chạy thử. Chương này đưa ra kế hoạch thử, tiêu chí đạt và mẫu ghi kết quả. Các ô màu đỏ chỉ được điền bằng số đo thật.
+
+\section{Mục đích, điều kiện và dụng cụ thử}
+\label{sec:mucdichthu}
+
+\subsection{Mục đích}
+
+\begin{itemize}
+\item Xác nhận tủ an toàn khi đóng điện và khi dừng khẩn.
+\item Thay các giá trị ước tính ở Chương 2 bằng số đo, rồi kiểm tra lại lựa chọn nguồn và dây.
+\item Chỉnh các thông số chưa biết: tốc độ băng, thời gian đưa hộp đến tay gạt, độ rộng xung servo, tốc độ trục dập.
+\item Đánh giá độ đúng khi phân loại và độ ổn định khi dập.
+\end{itemize}
+
+\subsection{Trình tự và điều kiện}
+
+Thử nghiệm chia làm bốn giai đoạn: nguồn và bảo vệ, từng mạch vào ra, dừng khẩn, vận hành cả chu kỳ. Chỉ chuyển sang giai đoạn sau khi giai đoạn trước đạt. Trước khi bắt đầu, tủ phải qua toàn bộ phép đo nguội ở mục \ref{sec:nguoi} và trình tự cấp điện ở mục \ref{sec:capdien}. Việc kiểm tra xác nhận hệ thống điện hạ áp nói chung được quy định trong TCVN 7447-6 \cite{tcvn6}.
+
+Khi thử phải có ít nhất hai người, một người luôn ở gần nút dừng khẩn. Không đưa tay vào vùng đầu dập khi QF1 đang đóng.
+
+\subsection{Dụng cụ}
+
+\begin{itemize}
+\item Đồng hồ vạn năng đo điện áp, điện trở, thông mạch; đồng hồ kẹp hoặc thang đo dòng một chiều đến 10 A.
+\item Máy hiện sóng để xem xung PUL, PWM và thời gian nhả relay. Nếu không có thì dùng chức năng ghi vết của PLC cho các tín hiệu chậm.
+\item Nhiệt kế có đầu dò đặt được trong tủ kín.
+\item Thước, đồng hồ bấm giây, hộp thấp và hộp cao.
+\item Máy tính có TIA Portal để theo dõi I/O.
+\end{itemize}
+
+\canbosung{tên, mã và độ chính xác của dụng cụ đo đã dùng; ngày thử, nhiệt độ phòng, người thử}
+
+\section{Thử nguồn và bảo vệ}
+\label{sec:thudien}
+
+Bảng \ref{tab:thunguon} là các hạng mục của giai đoạn thứ nhất. Dải điện áp cho phép của PLC là 20,4 đến 28,8 V \cite{s7ds}; tiêu chí trong bảng chặt hơn vì điện áp nguồn cần ổn định khi có tải.
+
+{\small
+\begin{longtable}{|c|p{2.9cm}|p{4.4cm}|p{3.5cm}|>{\raggedright\arraybackslash}p{2.3cm}|}
+\caption{Kế hoạch thử nguồn và bảo vệ}\label{tab:thunguon}\\
+\hline
+\dongdau \textbf{TT} & \textbf{Hạng mục} & \textbf{Cách làm} & \textbf{Tiêu chí đạt} & \textbf{Kết quả}\\\hline
+\endfirsthead
+\hline
+\dongdau \textbf{TT} & \textbf{Hạng mục} & \textbf{Cách làm} & \textbf{Tiêu chí đạt} & \textbf{Kết quả}\\\hline
+\endhead
+1 & Liên tục của PE & Đo từ chân PE của phích cắm tới vỏ tủ, cánh tủ, G1, PLC & Thông mạch tại mọi điểm & \canbosung{điện trở}\\\hline
+2 & Điện áp ra G1 không tải & Đo dây 100 và 0, đã tháo các dây tải khỏi X1 & 23,5 đến 24,5 V & \canbosung{điện áp}\\\hline
+3 & Điện áp ra G1 có tải & Cho băng chạy, trục dập giữ, servo giữ & Không dưới 23 V & \canbosung{điện áp}\\\hline
+4 & Điện áp G2 & Đo giữa dây 150 và 151 tại G2, lúc không tải và lúc tay gạt chạy & 5,0 V $\pm$ 0,1 V không tải; không dưới 4,8 V khi chạy & \canbosung{hai điện áp}\\\hline
+5 & Điện áp G3 & Đo giữa dây 160 và 161 khi băng chạy & 12,0 V $\pm$ 0,3 V & \canbosung{điện áp}\\\hline
+6 & Nhiệt độ trong tủ & Đóng kín cánh, chạy theo chu kỳ 60 phút, đo cạnh A2 và phía trên G1, ghi mỗi 10 phút & Không quá $45\,^\circ$C, các số đọc cuối gần như không tăng & \canbosung{nhiệt độ tủ, nhiệt độ phòng}\\\hline
+\end{longtable}}
+
+Dòng từng nhánh được đo bằng đồng hồ kẹp một chiều hoặc mắc nối tiếp đồng hồ tại điểm ghi trong Bảng \ref{tab:thudong}, rồi so với giá trị ước tính. Dòng tổng đo trên dây 100 từ G1 tới X1:1. Nếu dòng tổng ổn định vượt 5,2 A, tức 80\% dòng danh định của G1, thì phải tính lại nguồn.
+
+\begin{table}[!htb]
+\caption{Mẫu ghi dòng điện từng nhánh}\label{tab:thudong}
+\small
+\begin{tabularx}{\textwidth}{|p{2.2cm}|p{2.9cm}|Y|c|p{2.2cm}|p{2.2cm}|}
+\hline
+\dongdau \textbf{Nhánh} & \textbf{Điểm đo} & \textbf{Chế độ đo} & \textbf{Ước tính} & \textbf{Dòng ổn định} & \textbf{Dòng lớn nhất}\\\hline
+Điều khiển & Dây tới A1.L+ và dây 111 & KA1, KA2 cùng hút & 0,6 A & \canbosung{dòng đo} & \canbosung{dòng đo}\\\hline
+Động cơ bước & Dây 121 & Trục dập giữ và chạy & 2,0 A & \canbosung{dòng đo} & \canbosung{dòng đo}\\\hline
+Hạ áp & Dây 131 tại KA2 chân 8 & Băng chạy có hộp, tay gạt chạy & 1,6 A & \canbosung{dòng đo} & \canbosung{dòng đo}\\\hline
+Cảm biến & Ba dây nâu tại X1 & Ba cảm biến có vật & 0,1 A & \canbosung{dòng đo} & \canbosung{dòng đo}\\\hline
+Tổng & Dây G1 tới X1:1 & Chạy đủ chu kỳ & 4,3 A & \canbosung{dòng đo} & \canbosung{dòng đo}\\\hline
+\end{tabularx}
+\end{table}
+
+\section{Thử từng mạch vào và ra}
+\label{sec:thuio}
+
+Giai đoạn thứ hai kiểm tra từng tín hiệu và từng cơ cấu riêng lẻ theo Bảng \ref{tab:thuio}, điều khiển bằng bảng theo dõi của TIA Portal hoặc chế độ bằng tay.
+
+{\small
+\begin{longtable}{|c|p{2.9cm}|p{4.4cm}|p{3.5cm}|>{\raggedright\arraybackslash}p{2.3cm}|}
+\caption{Kế hoạch thử ngõ vào và ngõ ra}\label{tab:thuio}\\
+\hline
+\dongdau \textbf{TT} & \textbf{Hạng mục} & \textbf{Cách làm} & \textbf{Tiêu chí đạt} & \textbf{Kết quả}\\\hline
+\endfirsthead
+\hline
+\dongdau \textbf{TT} & \textbf{Hạng mục} & \textbf{Cách làm} & \textbf{Tiêu chí đạt} & \textbf{Kết quả}\\\hline
+\endhead
+1 & Ba nút nhấn & Nhấn và nhả mỗi nút 10 lần, xem I0.0 đến I0.2 & Đúng mức ở Bảng \ref{tab:io} cả 10 lần & \canbosung{số lần đúng}\\\hline
+2 & B1, B2 với hai loại hộp & Cho mỗi loại hộp đi qua 10 lần & Hộp thấp: B1 = 1, B2 = 0. Hộp cao: cả hai bằng 1 & \canbosung{số lần đúng}\\\hline
+3 & B3 & Đẩy hộp tới dưới đầu dập, đo vị trí tác động & Tác động khi hộp nằm gọn dưới con dấu & \canbosung{vị trí, độ lặp lại}\\\hline
+4 & SQ1 & Đưa trục lên chậm đến khi I0.6 = 0 & Tác động trước khi chạm tấm gắn động cơ & \canbosung{vị trí}\\\hline
+5 & I0.7 khi đóng & Bật Q0.5, đo thời gian đến khi I0.7 = 1 & Dưới 1 giây & \canbosung{thời gian}\\\hline
+6 & I0.7 khi cắt & Tắt Q0.5, đo thời gian đến khi I0.7 = 0 & Về 0; dùng số đo để đặt khoảng trễ giám sát & \canbosung{thời gian}\\\hline
+7 & Tín hiệu PUL & Đo dòng qua R1 khi Q0.0 bật tĩnh & 8 đến 15 mA & \canbosung{dòng}\\\hline
+8 & Tín hiệu PWM & Xem dây 312 so với dây 151 khi servo chạy & Đỉnh 4,5 đến 5,2 V, chu kỳ 20 ms & \canbosung{biên độ, chu kỳ}\\\hline
+9 & Hành trình trục & Phát 800 xung, đo quãng đường đầu dập đi & 37,7 mm $\pm$ 0,5 mm & \canbosung{quãng đường}\\\hline
+10 & Độ lặp lại điểm gốc & Về gốc 10 lần, đo vị trí bằng thước cặp hoặc đồng hồ so & Sai khác không quá 0,5 mm & \canbosung{10 giá trị}\\\hline
+11 & Góc tay gạt & Tăng dần độ rộng xung, ghi góc & Quay được $29^\circ$, không chạm khung & \canbosung{độ rộng xung nghỉ và gạt}\\\hline
+\end{longtable}}
+
+Hạng mục 9 đối chiếu trực tiếp với công thức (\ref{eq:xung}). Chỉ phát 800 xung vì 1600 xung ứng với 75,4 mm, vượt hành trình tối đa 57,5 mm của cụm dập. Phép thử phải làm khi dưới đầu dập không có hộp.
+
+\section{Thử mạch dừng khẩn và các tình huống lỗi}
+\label{sec:thuemg}
+
+Đây là nhóm thử bắt buộc phải đạt toàn bộ trước khi chạy tự động. Mỗi hạng mục trong Bảng \ref{tab:thuemg} làm ít nhất 5 lần.
+
+{\small
+\begin{longtable}{|c|p{3.1cm}|p{4.2cm}|p{3.5cm}|>{\raggedright\arraybackslash}p{2.3cm}|}
+\caption{Kế hoạch thử dừng khẩn và tình huống lỗi}\label{tab:thuemg}\\
+\hline
+\dongdau \textbf{TT} & \textbf{Tình huống} & \textbf{Cách làm} & \textbf{Tiêu chí đạt} & \textbf{Kết quả}\\\hline
+\endfirsthead
+\hline
+\dongdau \textbf{TT} & \textbf{Tình huống} & \textbf{Cách làm} & \textbf{Tiêu chí đạt} & \textbf{Kết quả}\\\hline
+\endhead
+1 & Dừng khẩn khi băng chạy & Nhấn S3 & Băng dừng, KA1 và KA2 nhả, PLC còn điện & \canbosung{đạt hay không}\\\hline
+2 & Dừng khẩn khi trục đang xuống & Đặt vật mềm dưới đầu dập, nhấn S3 & Trục mất lực; ghi lại quãng đường trôi & \canbosung{quãng trôi}\\\hline
+3 & CPU chuyển sang STOP khi đang chạy & Chuyển CPU sang STOP bằng TIA Portal & Mọi ngõ ra tắt, động lực bị cắt & \canbosung{đạt hay không}\\\hline
+4 & Dừng khẩn độc lập với chương trình & Ép Q0.5 = 1, Q0.4 = 1 bằng TIA Portal, nhấn S3 & Động lực vẫn bị cắt & \canbosung{đạt hay không}\\\hline
+5 & Nhả S3 & Nhả nút khi máy đang ở trạng thái dừng khẩn & Không cơ cấu nào tự chạy; phải nhấn START & \canbosung{đạt hay không}\\\hline
+6 & Đứt dây dừng khẩn & Cắt điện, tháo dây 111 ở S3 chân 12, đóng điện lại & Không cấp được động lực & \canbosung{đạt hay không}\\\hline
+7 & Mất tín hiệu I0.7 & Cắt điện, tháo dây 131 ở I0.7, đóng lại, nhấn START & Báo lỗi sau 1 giây, Q0.5 trở về 0 & \canbosung{đạt hay không}\\\hline
+8 & Công tắc gốc không nhả & Cắt điện, tháo dây 206 ở I0.6, đóng lại, cho về gốc & Báo lỗi, không chạy xuống dập & \canbosung{đạt hay không}\\\hline
+9 & Hộp không tới B3 & Nhấc hộp khỏi băng sau khi phân loại & Báo lỗi sau thời gian chờ & \canbosung{đạt hay không}\\\hline
+10 & Mất điện lưới rồi có lại & Cắt QF1 khi đang chạy, chờ 10 giây, đóng lại & Máy ở trạng thái dừng & \canbosung{đạt hay không}\\\hline
+11 & Thời gian cắt & Đo từ lúc dây 111 về 0 đến khi dây 121 và 132 mất điện & Ghi nhận; dùng để đánh giá ảnh hưởng của diode V2 & \canbosung{thời gian}\\\hline
+\end{longtable}}
+
+Hạng mục 4 là phép thử quan trọng nhất vì nó chứng minh dừng khẩn không phụ thuộc chương trình. Trước khi nhả S3 phải bỏ lệnh ép, nếu không băng tải sẽ chạy lại ngay.
+
+\section{Vận hành thử và hiệu chỉnh}
+\label{sec:vanhanh}
+
+\subsection{Hiệu chỉnh thông số}
+
+Các thông số được chỉnh theo thứ tự trong Bảng \ref{tab:chinh}, vì thông số sau phụ thuộc thông số trước.
+
+\begin{table}[!htb]
+\caption{Thứ tự hiệu chỉnh thông số}\label{tab:chinh}
+\small
+\begin{tabularx}{\textwidth}{|c|p{3.6cm}|Y|p{3.2cm}|}
+\hline
+\dongdau \textbf{TT} & \textbf{Thông số} & \textbf{Cách chỉnh} & \textbf{Giá trị}\\\hline
+1 & Tốc độ băng $v$ & Đánh dấu hai vạch cách nhau 300 mm, đo thời gian hộp đi qua 5 lần, lấy trung bình & \canbosung{mm/s}\\\hline
+2 & Tầm cảm biến & Chỉnh để thấy hộp ở mọi vị trí ngang cho phép, không bắt vật phía sau & \canbosung{cm}\\\hline
+3 & Thời gian đến tay gạt $T$ & Tính theo công thức (\ref{eq:tgat}), chạy thử rồi chỉnh tăng giảm & \canbosung{giây}\\\hline
+4 & Độ rộng xung servo & Lấy từ hạng mục 11 của Bảng \ref{tab:thuio} & \canbosung{ms}\\\hline
+5 & Tốc độ trục dập & Bắt đầu thấp, tăng dần đến khi có dấu hiệu mất bước rồi lùi lại & \canbosung{xung/s}\\\hline
+6 & Hành trình dập & Bắt đầu từ 1210 và 573 xung, chỉnh theo chất lượng dấu & \canbosung{xung}\\\hline
+\end{tabularx}
+\end{table}
+
+Để phát hiện mất bước, cho trục chạy 20 chu kỳ xuống -- lên rồi về gốc lại, so số xung thực tế tới khi chạm SQ1 với số xung dự kiến.
+
+\subsection{Thử phân loại}
+
+Cho máy chạy với hai lựa chọn hộp đạt. Ở mỗi lựa chọn, đặt 30 hộp thấp và 30 hộp cao theo thứ tự ngẫu nhiên, tổng 120 lượt. Kết quả ghi vào Bảng \ref{tab:phanloai}. Tỉ lệ đúng tính bằng số lượt ra đúng máng chia cho tổng số lượt.
+
+\begin{table}[!htb]
+\caption{Mẫu ghi kết quả phân loại}\label{tab:phanloai}
+\small
+\begin{tabularx}{\textwidth}{|p{2.3cm}|p{2.3cm}|c|Y|Y|Y|}
+\hline
+\dongdau \textbf{Hộp đạt đang chọn} & \textbf{Hộp đưa vào} & \textbf{Số lượt} & \textbf{Ra máng đạt} & \textbf{Ra máng loại} & \textbf{Kẹt, lỗi}\\\hline
+Hộp thấp & Thấp & 30 & \canbosung{số hộp} & \canbosung{số hộp} & \canbosung{số hộp}\\\hline
+Hộp thấp & Cao & 30 & \canbosung{số hộp} & \canbosung{số hộp} & \canbosung{số hộp}\\\hline
+Hộp cao & Thấp & 30 & \canbosung{số hộp} & \canbosung{số hộp} & \canbosung{số hộp}\\\hline
+Hộp cao & Cao & 30 & \canbosung{số hộp} & \canbosung{số hộp} & \canbosung{số hộp}\\\hline
+\end{tabularx}
+\end{table}
+
+Tiêu chí đề xuất là không có hộp ra sai máng trong 120 lượt và không quá 2 lượt kẹt. Khi đọc kết quả cần nhớ cỡ mẫu còn nhỏ: nếu thử $n$ lượt không có lỗi nào thì với độ tin cậy 95\% chỉ kết luận được tỉ lệ lỗi thật dưới khoảng $3/n$, tức 2,5\% với $n = 120$.
+
+\subsection{Thử dập logo và thời gian chu kỳ}
+
+Trong các lượt hộp đạt ở trên, chọn 20 hộp mỗi loại để đo độ lệch tâm logo so với tâm nắp theo hai phương và đánh giá nét in. Tiêu chí đề xuất là lệch không quá 2 mm và toàn bộ logo rõ nét. Thời gian chu kỳ tính từ lúc B1 thấy hộp đến lúc hộp ra khỏi băng. Kết quả ghi vào Bảng \ref{tab:dap}.
+
+\begin{table}[!htb]
+\caption{Mẫu ghi kết quả dập và thời gian chu kỳ}\label{tab:dap}
+\small
+\begin{tabularx}{\textwidth}{|c|c|Y|Y|Y|Y|}
+\hline
+\dongdau \textbf{Hộp} & \textbf{Số mẫu} & \textbf{Lệch dọc băng (mm)} & \textbf{Lệch ngang băng (mm)} & \textbf{Số dấu đủ nét} & \textbf{Chu kỳ trung bình (s)}\\\hline
+Thấp & 20 & \canbosung{trung bình, lớn nhất} & \canbosung{trung bình, lớn nhất} & \canbosung{số dấu} & \canbosung{thời gian}\\\hline
+Cao & 20 & \canbosung{trung bình, lớn nhất} & \canbosung{trung bình, lớn nhất} & \canbosung{số dấu} & \canbosung{thời gian}\\\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Thử chạy liên tục}
+
+Cho máy chạy theo chu kỳ trong 60 phút, kết hợp đo nhiệt độ ở Bảng \ref{tab:thunguon}. Ghi mọi lần dừng ngoài ý muốn, nguyên nhân và cách xử lý.
+
+\canbosung{nhật ký chạy 60 phút: số chu kỳ, số lần dừng, nguyên nhân}
+
+\section{Phân tích kết quả thử nghiệm}
+\label{sec:phantich}
+
+\canbosung{phân tích sau khi có số đo: so sánh dòng, nhiệt độ, tỉ lệ phân loại, chất lượng dấu với tiêu chí; nguyên nhân sai lệch và các hiệu chỉnh đã làm}
+
+Để việc phân tích có định hướng, Bảng \ref{tab:chandoan} liệt kê các hiện tượng có thể gặp và nơi kiểm tra đầu tiên, suy ra từ sơ đồ nguyên lý.
+
+\begin{table}[!htb]
+\caption{Hướng dẫn chẩn đoán một số hiện tượng}\label{tab:chandoan}
+\small
+\begin{tabularx}{\textwidth}{|p{4.6cm}|Y|}
+\hline
+\dongdau \textbf{Hiện tượng} & \textbf{Kiểm tra theo thứ tự}\\\hline
+Nhấn START, KA2 không hút & I0.2 và I0.1 có bằng 1 không; dây 111 có 24 V không; Q0.5 có sáng không; cực cuộn relay\\\hline
+KA2 hút nhưng báo lỗi động lực & Dây 100 tại X1:3; tiếp điểm 12--8; dây 131 về I0.7\\\hline
+Động cơ bước rung, không quay & Cặp cuộn 321--322 và 323--324; dòng đặt; tốc độ khởi động quá cao\\\hline
+Trục dập không nhận xung & Dòng qua R1; trạng thái Q0.3; nguồn trên dây 121\\\hline
+Servo giật hoặc khởi động lại & Điện áp giữa dây 150 và 151 khi chạy; tụ C1; chiều dài dây 150, 151\\\hline
+Cảm biến báo có hộp liên tục & Tầm phát hiện quá xa; vật phía sau; dây tín hiệu chạm nguồn dương\\\hline
+Đèn PLC tắt hoặc nhấp nháy & Cắt QF1; tháo từng dây 100 khỏi X1 để tìm nhánh ngắn mạch; đo lại với dây 0\\\hline
+Băng yếu khi có hộp & Biến trở hạn dòng của G3; điện áp giữa 160 và 161 khi có tải\\\hline
+\end{tabularx}
+\end{table}
+
+\section{Đánh giá thiết kế}
+\label{sec:danhgia}
+
+Phần này chỉ đánh giá thiết kế trên bản vẽ và phép tính, không thay cho kết quả thử.
+
+\subsection{Ưu điểm}
+
+\begin{itemize}
+\item Dừng khẩn tác động bằng mạch điện. Dòng qua nút chỉ khoảng 110 mA trong khi nhánh bị cắt có thể mang vài ampe.
+\item PLC vẫn có điện sau khi dừng khẩn nên ghi nhận được nguyên nhân dừng.
+\item Dùng lại cầu đấu 12 cọc có trong mô hình; ít điểm nối trung gian trên đường tín hiệu.
+\item Chỉ có một thiết bị biến đổi nối với lưới điện; thiết bị ngoài tủ dùng tối đa 24 VDC.
+\item Số dây, cầu đấu và bản vẽ thống nhất, kiểm tra được từng hàng.
+\item Còn 6 ngõ vào, 4 ngõ ra dự phòng.
+\end{itemize}
+
+\subsection{Nhược điểm}
+
+\begin{itemize}
+\item Mạch dừng khẩn một kênh, dùng relay thường, không có chứng nhận an toàn. Tiếp điểm KA2 9--5 chưa được giám sát.
+\item Phía 24 VDC không có cầu chì nhánh. Ngắn mạch một nhánh làm cả tủ mất 24 V, kể cả PLC, và phải khoanh vùng bằng tay.
+\item Việc chống tự khởi động lại sau khi nhả S3 còn dựa vào chương trình.
+\item Đầu dập có thể trôi xuống khi mất điện vì bộ truyền không tự hãm.
+\item Tủ kín có thể vượt $45\,^\circ$C trong trường hợp nặng nhất theo phép tính ở Chương 2.
+\item Mạch chia áp và các điện trở phải tự lắp trên một mạch nhỏ, độ tin cậy phụ thuộc tay nghề hàn.
+\item Trên mặt tủ chưa có đèn báo trạng thái; người vận hành phải nhìn giao diện hoặc đèn trên PLC.
+\item Trong tủ chưa có thiết bị chống dòng rò; phần này phụ thuộc vào hệ thống điện của phòng.
+\end{itemize}
+
+\section{Giải pháp cải tiến và hướng phát triển}
+\label{sec:caitien}
+
+Các cải tiến được xếp theo mức ưu tiên trong Bảng \ref{tab:caitien}. Ba mục đầu dùng được các ngõ I/O dự phòng sẵn có.
+
+\begin{table}[H]
+\caption{Đề xuất cải tiến}\label{tab:caitien}
+\small
+\begin{tabularx}{\textwidth}{|c|p{4.6cm}|Y|}
+\hline
+\dongdau \textbf{TT} & \textbf{Cải tiến} & \textbf{Tác dụng và cách làm}\\\hline
+1 & Giám sát tiếp điểm KA2 9--5 & Đưa dây 121 về I1.0; so với Q0.5 giống cách dùng I0.7\\\hline
+2 & Đèn báo và còi & Dùng Q0.6 đến Q1.0 cho đèn chạy, đèn lỗi, còi; cần thêm lỗ trên cánh tủ\\\hline
+3 & Thông gió & Khe gió và quạt 24 VDC điều khiển bằng Q1.1, nếu số đo nhiệt độ cho thấy cần thiết\\\hline
+4 & Cầu chì nhánh 24 VDC & Thêm bốn hộp cầu chì giữa X1 và các nhánh: khoảng 2 A cho điều khiển, 3 A cho động cơ bước, 4 A cho hạ áp, 1 A cho cảm biến\\\hline
+5 & Chống khởi động lại bằng mạch điện & Thêm mạch tự giữ cho KA2 có tiếp điểm nút khởi động, không chỉ dựa vào chương trình\\\hline
+6 & Relay an toàn hai kênh & Nút dừng khẩn hai tiếp điểm, relay an toàn, hai contactor nối tiếp có phản hồi\\\hline
+7 & Chống rơi đầu dập & Động cơ bước có phanh, hoặc lò xo, đối trọng giữ đầu dập ở trên khi mất điện\\\hline
+8 & Bảo vệ dòng rò & Thêm thiết bị chống dòng rò ở đầu vào tủ\\\hline
+9 & Nhiều hộp trên băng & Thêm cảm biến và theo dõi vị trí từng hộp, bỏ giả thiết một hộp mỗi lúc\\\hline
+10 & Cấp hộp tự động & Thêm cơ cấu cấp hộp, dùng ngõ I/O dự phòng hoặc mô-đun mở rộng\\\hline
+11 & Lưu dữ liệu sản xuất & Ghi số hộp đạt, hộp loại và lịch sử lỗi qua PROFINET\\\hline
+\end{tabularx}
+\end{table}
+
+\section{Kết luận chương 4}
+
+Chương 4 đã lập kế hoạch thử gồm bốn giai đoạn với cách làm và tiêu chí cụ thể, cùng mẫu bảng để ghi số đo. Kết quả đo chưa có nên chưa thể kết luận về độ chính xác và độ ổn định của hệ thống. Xét trên thiết kế, phần cứng có đủ ngõ vào ra và mạch động lực cho các chức năng đã nêu; các điểm cần cải tiến trước hết là giám sát đủ hai tiếp điểm KA2, chống khởi động lại bằng mạch điện và kiểm soát nhiệt độ trong tủ.

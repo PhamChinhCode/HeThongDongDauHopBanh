@@ -1,0 +1,95 @@
+% Cấu hình dùng chung cho hai báo cáo. Biên dịch bằng XeLaTeX hoặc Tectonic.
+% Định dạng theo báo cáo mẫu của khoa: A4, lề trái 3 cm, các lề khác 2 cm, Times New Roman 13, giãn dòng 1,5.
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage[a4paper,left=3cm,right=2cm,top=2cm,bottom=2cm,footskip=1cm]{geometry}
+\usepackage{setspace}\setstretch{1.3}
+\usepackage{indentfirst,etoolbox}
+\setlength{\parindent}{1cm}\setlength{\parskip}{6pt plus 1pt}
+\usepackage{amsmath,amssymb,graphicx,float,caption,array,booktabs,longtable,tabularx,multirow,pdflscape,afterpage,enumitem}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,shapes.misc,arrows.meta,positioning,calc}
+\graphicspath{{hinh/}}
+\setlist{nosep,leftmargin=1.6cm}
+\setlist[itemize]{label=-}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\topfraction}{.9}\renewcommand{\bottomfraction}{.8}\renewcommand{\textfraction}{.1}\renewcommand{\floatpagefraction}{.8}
+\makeatletter   % ô nhiều dòng trong bảng căn trái, không giãn chữ
+\newcommand{\ocantrai}{\appto\@arrayparboxrestore{\rightskip\@flushglue}}
+\AtBeginEnvironment{tabular}{\ocantrai}\AtBeginEnvironment{tabularx}{\ocantrai}\AtBeginEnvironment{longtable}{\ocantrai}
+\makeatother
+\emergencystretch=3em
+% ----- tiêu đề -----
+\setkomafont{disposition}{\rmfamily\bfseries}
+\setkomafont{chapter}{\fontsize{14}{20}\selectfont}
+\setkomafont{section}{\fontsize{13}{18}\selectfont}
+\setkomafont{subsection}{\fontsize{13}{18}\selectfont\itshape}
+\setcounter{secnumdepth}{2}\setcounter{tocdepth}{2}
+\KOMAoptions{chapterprefix=false,listof=nochaptergap,numbers=enddot}
+\renewcommand{\raggedchapter}{\centering}
+\RedeclareSectionCommand[beforeskip=0pt,afterskip=12pt]{chapter}
+\RedeclareSectionCommand[beforeskip=9pt,afterskip=6pt]{section}
+\RedeclareSectionCommand[beforeskip=6pt,afterskip=6pt]{subsection}
+\renewcommand*{\chapterformat}{CHƯƠNG \thechapter.\enskip}
+\renewcommand*{\sectionformat}{\thesection.\enskip}
+\renewcommand*{\subsectionformat}{\thesubsection.\enskip}
+% ----- mục lục -----
+\RedeclareSectionCommand[tocindent=0pt,tocnumwidth=0pt,tocbeforeskip=2pt,tocentryformat=\normalfont,tocpagenumberformat=\normalfont,toclinefill=\TOCLineLeaderFill,
+  tocentrynumberformat=\muclucchuong]{chapter}
+\newcommand{\muclucchuong}[1]{#1\enskip}
+\RedeclareSectionCommand[tocindent=0.6cm,tocdynnumwidth]{section}
+\RedeclareSectionCommand[tocindent=1.2cm,tocdynnumwidth]{subsection}
+\renewcommand*{\addchaptertocentry}[2]{\ifstr{#1}{}{\addtocentrydefault{chapter}{}{#2}}{\addtocentrydefault{chapter}{}{CHƯƠNG #1. #2}}}
+\AtBeginDocument{%
+\renewcommand{\contentsname}{MỤC LỤC}%
+\renewcommand{\listfigurename}{DANH MỤC CÁC HÌNH}%
+\renewcommand{\listtablename}{DANH MỤC CÁC BẢNG}%
+\renewcommand{\figurename}{Hình}%
+\renewcommand{\tablename}{Bảng}%
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}}
+\DeclareTOCStyleEntry[indent=0pt,numwidth=2.3cm,entrynumberformat={\tienhinh}]{tocline}{figure}
+\DeclareTOCStyleEntry[indent=0pt,numwidth=2.3cm,entrynumberformat={\tienbang}]{tocline}{table}
+\newcommand{\tienhinh}[1]{Hình #1\enskip}\newcommand{\tienbang}[1]{Bảng #1\enskip}
+% ----- chú thích: bảng đậm đặt trên, hình nghiêng đặt dưới -----
+\captionsetup{labelsep=space,justification=centering,skip=6pt}
+\captionsetup[table]{font=bf,labelfont=bf,position=top}
+\captionsetup[figure]{font=it,labelfont=it,position=bottom}
+\captionsetup[longtable]{font=bf,labelfont=bf,position=top}
+% ----- lệnh riêng -----
+\newcommand{\canbosung}[1]{\textcolor{red}{[Cần bổ sung: #1]}}     % chỗ chưa có số liệu thật, tác giả tự điền
+\newcommand{\choanh}[1]{\fbox{\parbox[c][4.5cm][c]{0.75\textwidth}{\centering\canbosung{#1}}}}   % khung chờ ảnh: thay bằng \includegraphics
+\newcommand{\dongdau}{\rowcolor{black!10}}                          % dòng tiêu đề bảng nền xám
+\newcommand{\phandau}[1]{\clearpage\begin{center}\fontsize{14}{20}\selectfont\bfseries #1\end{center}\vspace{6pt}}   % không vào mục lục
+\newcommand{\chuongkhongso}[1]{\addchap{#1}}                        % chương không số, có trong mục lục
+\newcommand{\kyten}[1]{\par\vspace{6pt}\noindent\hfill\begin{minipage}{8cm}\centering\textit{Thái Nguyên, ngày \dots\ tháng \dots\ năm 2026}\\\textbf{Sinh viên}\\[2cm]\textbf{#1}\end{minipage}}
+\newcommand{\trangnhanxet}{\phandau{NHẬN XÉT CỦA GIÁO VIÊN HƯỚNG DẪN}
+  {\noindent\foreach \i in {1,...,18}{\makebox[\linewidth]{\dotfill}\\[3pt]}}\par
+  \noindent\hfill\begin{minipage}{8cm}\centering\textit{Thái Nguyên, ngày \dots\ tháng \dots\ năm 2026}\\\textbf{Giáo viên hướng dẫn}\\\textit{(Ký và ghi rõ họ tên)}\end{minipage}}
+% \bangve{số tờ}{chú thích}{nhãn}: chèn một tờ bản vẽ CAD khổ A3 trên trang nằm ngang
+\newcommand{\bangve}[3]{\begin{landscape}\begin{figure}[p]\centering
+  \includegraphics[page=#1,width=\linewidth,height=0.93\textheight,keepaspectratio]{ban_ve.pdf}
+  \caption{#2}\label{#3}\end{figure}\end{landscape}}
+\newcommand{\bangvesau}[3]{\afterpage{\bangve{#1}{#2}{#3}}}   % như \bangve nhưng chữ phía sau chạy tiếp cho đầy trang; không đặt ngay trước longtable
+\tikzset{buoc/.style={draw,align=center,minimum height=8mm,text width=48mm,font=\small},
+  dk/.style={draw,diamond,aspect=2.4,align=center,inner sep=1pt,font=\small},
+  dau/.style={draw,rounded rectangle,align=center,minimum height=8mm,inner xsep=5mm,font=\small},
+  mt/.style={-{Latex[length=2mm]}}}
+\usepackage[unicode,hidelinks]{hyperref}
+% \bia{TÊN ĐỀ TÀI}{Họ tên}{Mã sinh viên}
+\newcommand{\bia}[3]{\begin{titlepage}\begin{tikzpicture}[remember picture,overlay]
+ \draw[line width=2.2pt]($(current page.north west)+(2.6cm,-1.3cm)$)rectangle($(current page.south east)+(-1.4cm,1.3cm)$);
+ \draw[line width=.6pt]($(current page.north west)+(2.72cm,-1.42cm)$)rectangle($(current page.south east)+(-1.52cm,1.42cm)$);\end{tikzpicture}%
+ \centering\setstretch{1.25}\vspace*{2mm}
+ {\fontsize{14}{20}\selectfont ĐẠI HỌC THÁI NGUYÊN\par}
+ {\bfseries TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG\par KHOA KỸ THUẬT VÀ CÔNG NGHỆ\par}
+ \rule{4.5cm}{.6pt}\par\vspace{1cm}
+ \includegraphics[width=4cm]{logo_truong}\par\vspace{1.2cm}
+ {\fontsize{20}{26}\selectfont\bfseries BÁO CÁO\par}\vspace{2mm}
+ {\fontsize{18}{24}\selectfont\bfseries ĐỒ ÁN / KHÓA LUẬN TỐT NGHIỆP\par}\vspace{1.2cm}
+ {\fontsize{14}{20}\selectfont\bfseries ĐỀ TÀI:\par}\vspace{2mm}
+ {\fontsize{16}{24}\selectfont\bfseries #1\par}\vspace{1.3cm}
+ \begin{tabular}{@{}l@{\hspace{6mm}}l@{}}Giáo viên hướng dẫn:&\textbf{ThS. Hoàng Thị Hải Yến}\\Sinh viên thực hiện:&\textbf{#2}\\Mã sinh viên:&\textbf{#3}\\Lớp:&\textbf{CN TĐH K22A}\end{tabular}
+ \vfill Thái Nguyên, tháng 12 năm 2026\par\vspace*{2mm}\end{titlepage}}

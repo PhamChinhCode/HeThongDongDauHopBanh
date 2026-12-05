@@ -1,0 +1,451 @@
+\chapter{PHÂN TÍCH YÊU CẦU VÀ LỰA CHỌN THIẾT BỊ SỬ DỤNG}
+\label{ch:thietbi}
+
+\section{Yêu cầu kỹ thuật đối với tủ điều khiển}
+\label{sec:yeucau}
+
+\subsection{Yêu cầu về chức năng}
+
+Từ quy trình ở mục \ref{sec:mohinh}, tín hiệu và cơ cấu cần quản lý được thống kê trong Bảng \ref{tab:nhucau}. Đây là căn cứ để chọn PLC và tính nguồn.
+
+\begin{table}[!htb]
+\caption{Nhu cầu tín hiệu và động lực của mô hình}\label{tab:nhucau}
+\begin{tabularx}{\textwidth}{|p{4cm}|c|Y|}
+\hline
+\dongdau \textbf{Nhóm} & \textbf{Số lượng} & \textbf{Thành phần}\\\hline
+Nút nhấn & 3 & START, STOP, dừng khẩn\\\hline
+Cảm biến hồng ngoại & 3 & B1 (hộp thấp), B2 (hộp cao), B3 (vị trí dập)\\\hline
+Công tắc hành trình & 1 & SQ1, vị trí gốc của đầu dập\\\hline
+Tín hiệu giám sát & 1 & Điện áp động lực sau relay KA2\\\hline
+Ngõ ra xung nhanh & 2 & Chuỗi xung cho động cơ bước, PWM cho servo\\\hline
+Ngõ ra số thường & 4 & Chiều quay, nhả động cơ bước, băng tải, cấp động lực\\\hline
+Động cơ & 3 & Băng tải 12 VDC, động cơ bước qua driver 24 VDC, servo 5 VDC\\\hline
+Truyền thông & 1 & Cổng mạng để lập trình và giám sát\\\hline
+\end{tabularx}
+\end{table}
+
+Như vậy cần ít nhất 8 ngõ vào số và 6 ngõ ra số, trong đó có hai ngõ ra phát được xung nhanh.
+
+\subsection{Yêu cầu về điện và an toàn}
+
+\begin{itemize}
+\item Nguồn vào 220 VAC, 50 Hz, một pha, có dây PE.
+\item Mọi thiết bị ngoài tủ dùng điện áp không quá 24 VDC. Điện áp 220 VAC chỉ có ở aptomat và đầu vào nguồn G1.
+\item Phía 24 VDC không có cầu chì nhánh, nên dây nguồn trong tủ phải chịu được dòng lớn nhất mà G1 có thể cấp.
+\item Nhấn nút dừng khẩn thì ba động cơ mất điện dù chương trình đang ở trạng thái nào.
+\item Nhả nút dừng khẩn không được làm máy tự chạy lại.
+\item STOP và dừng khẩn dùng tiếp điểm thường đóng để đứt dây cũng dẫn đến dừng.
+\item Vỏ tủ, cánh tủ, vỏ nguồn và PLC được nối PE. Dây này phải được kiểm tra trước khi cấp điện.
+\end{itemize}
+
+Với dừng khẩn, nguyên tắc chung là thao tác nhả nút chỉ cho phép khởi động lại, không được tự gây khởi động \cite{kollmorgen}. Tủ của đề tài áp dụng nguyên tắc này bằng cách kết hợp mạch điện và điều kiện trong chương trình.
+
+\subsection{Yêu cầu về kết cấu và thi công}
+
+\begin{itemize}
+\item Kích thước vỏ tủ $400 \times 300 \times 150$ mm (cao $\times$ rộng $\times$ sâu), khớp với vị trí dành sẵn trên đế mô hình.
+\item Thiết bị gắn trên ray DIN 35 mm hoặc bắt vít lên tấm lắp, dây đi trong máng.
+\item Dây 220 VAC và dây tín hiệu đi ở hai máng khác nhau.
+\item Hai đầu mỗi dây đeo cùng một số, trùng với số trên bản vẽ.
+\item Dùng cầu đấu 12 cọc có trong mô hình để chia +24 V và 0 V. Dây tín hiệu và dây động cơ đấu thẳng vào thiết bị, được kẹp chặt ở lỗ cáp.
+\item Có ngõ vào, ngõ ra dự phòng để mở rộng.
+\end{itemize}
+
+\section{Phân tích và lựa chọn phương án}
+\label{sec:phuongan}
+
+\subsection{Bộ điều khiển: PLC và vi điều khiển}
+
+Với số ngõ vào ra ít, bài toán có thể làm bằng bo vi điều khiển. Bảng \ref{tab:sosanhbdk} so sánh hai hướng theo các tiêu chí liên quan trực tiếp đến tủ điện.
+
+\begin{table}[!htb]
+\caption{So sánh PLC và bo vi điều khiển}\label{tab:sosanhbdk}
+\begin{tabularx}{\textwidth}{|p{3.2cm}|Y|Y|}
+\hline
+\dongdau \textbf{Tiêu chí} & \textbf{PLC S7-1200} & \textbf{Bo vi điều khiển}\\\hline
+Mức tín hiệu & 24 VDC, nối thẳng nút nhấn và cảm biến công nghiệp & 3,3 V hoặc 5 V, phải thêm mạch đổi mức và cách ly\\\hline
+Ngõ ra & Transistor 24 VDC, tới 0,5 A mỗi ngõ, đóng trực tiếp cuộn relay & Vài chục mA trở xuống, cần mạch đệm\\\hline
+Phát xung, PWM & Có bộ phát xung phần cứng & Có, linh hoạt\\\hline
+Lắp đặt & Gắn ray DIN, cầu đấu tháo được & Cần vỏ, đế và mạch phụ tự làm\\\hline
+Theo dõi lỗi & Xem trạng thái trực tuyến bằng TIA Portal, đèn báo từng I/O & Phụ thuộc phần mềm tự viết\\\hline
+Chi phí thiết bị & Cao hơn & Thấp hơn\\\hline
+\end{tabularx}
+\end{table}
+
+PLC được chọn vì nối trực tiếp được với thiết bị 24 VDC, giảm số mạch tự chế trong tủ và đúng yêu cầu của đề tài. Nhược điểm về chi phí chấp nhận được vì mô hình phục vụ học tập trên thiết bị công nghiệp.
+
+\subsection{Kiểu ngõ ra của PLC: transistor và relay}
+
+CPU 1214C có các phiên bản khác nhau về nguồn nuôi và kiểu ngõ ra. Phiên bản ngõ ra relay đóng được cả tải xoay chiều và dòng lớn hơn, nhưng tiếp điểm cơ khí không thể đóng cắt ở tần số của chuỗi xung, còn tuổi thọ sẽ giảm nhanh nếu phát PWM 50 Hz liên tục. Một hướng dẫn cấu hình PWM cho S7-1200 cũng nêu rằng bản DC/DC/Relay không dùng được ngõ ra PWM trên thân CPU \cite{dkpwm}.
+
+Đề tài cần một ngõ phát xung cho động cơ bước và một ngõ PWM cho servo, nên bắt buộc chọn DC/DC/DC. Tải lớn hơn khả năng của ngõ ra được đóng qua relay KA1, KA2 bên ngoài. Khi nhận thiết bị phải đọc nhãn CPU: nếu là AC/DC/RLY thì sơ đồ này không dùng được.
+
+\subsection{Kiểu cảm biến: PNP và NPN}
+
+Cảm biến PNP đóng cực dương 24 V lên dây tín hiệu khi có vật; cảm biến NPN đóng dây tín hiệu về 0 V. Loại PNP phải đi với ngõ vào kiểu nhận dòng, loại NPN đi với ngõ vào kiểu cấp dòng \cite{rspnp}. Ngõ vào của CPU 1214C làm việc được theo cả hai kiểu, tùy cách nối chân 1M.
+
+Phương án chọn là PNP, chân 1M nối 0 V, vì ba lý do:
+
+\begin{itemize}
+\item Nút nhấn, công tắc gốc và cảm biến đều đưa +24 V về PLC. Cả nhóm ngõ vào có chung một quy ước ``có điện là 1'', dễ dò lỗi bằng đồng hồ.
+\item Khi dây tín hiệu chạm vỏ máy đã nối PE, ngõ vào về 0 và không có tín hiệu giả ``có hộp''. Với NPN, chạm vỏ lại tạo ra tín hiệu ``có'' giả \cite{rspnp}.
+\item Tín hiệu giám sát I0.7 lấy thẳng từ dây +24 V động lực cũng cùng quy ước này.
+\end{itemize}
+
+Đổi lại, dây tín hiệu PNP chạm PE có thể gây quá dòng cho tầng ra của cảm biến. Dây tín hiệu vì vậy phải có vỏ cách điện tốt, được luồn ống ở chỗ qua mép kim loại và đo cách ly trước khi cấp điện.
+
+\subsection{Cấu trúc nguồn một chiều}
+
+Có hai cách cấp ba mức điện áp 24 V, 12 V và 5 V: dùng ba bộ nguồn 220 VAC riêng, hoặc dùng một nguồn 24 VDC rồi hạ áp tại chỗ. Cách thứ nhất tách biệt các tải nhưng tăng số dây 220 VAC và không đủ chỗ trong tủ. Cách thứ hai chỉ có một thiết bị nối lưới, việc cắt động lực khi dừng khẩn thực hiện được ở phía 24 VDC bằng một relay hai tiếp điểm.
+
+Đồ án chọn một nguồn 24 VDC, kèm hai mạch hạ áp xung: G2 tạo 5 V cho servo đặt trong tủ, G3 tạo 12 V cho băng tải đặt trong hộp in 3D cạnh động cơ. Mạch hạ áp xung được ưu tiên hơn ổn áp tuyến tính vì tổn hao. Nếu hạ từ 24 V xuống 5 V ở 2,5 A bằng mạch tuyến tính, công suất tỏa nhiệt là $(24-5)\times 2{,}5 = 47{,}5$ W, không thể chấp nhận trong tủ nhỏ.
+
+\subsection{Phương án cắt động lực khi dừng khẩn}
+\label{sec:paemg}
+
+Theo cách phân loại của EN 60204-1, dừng loại 0 là cắt ngay năng lượng của cơ cấu chấp hành; dừng loại 1 là dừng có điều khiển rồi mới cắt; dừng loại 2 vẫn giữ năng lượng sau khi dừng \cite{stopcat}. Chức năng dừng khẩn phải thuộc loại 0 hoặc loại 1 \cite{iso13850}. Các động cơ của mô hình có công suất nhỏ, quán tính thấp, nên dừng loại 0 là phù hợp. Bảng \ref{tab:emg} so sánh bốn cách thực hiện.
+
+\begin{table}[!htb]
+\caption{So sánh các cách thực hiện dừng khẩn}\label{tab:emg}
+\begin{tabularx}{\textwidth}{|p{3.6cm}|Y|Y|}
+\hline
+\dongdau \textbf{Phương án} & \textbf{Ưu điểm} & \textbf{Hạn chế}\\\hline
+A. Chỉ đưa nút về ngõ vào PLC & Ít dây & Mất tác dụng khi CPU treo hoặc chương trình sai\\\hline
+B. Nút cắt toàn bộ 24 VDC & Không phụ thuộc chương trình & Tiếp điểm nút phải chịu dòng toàn tủ; PLC mất điện nên không báo được nguyên nhân\\\hline
+C. Nút cắt nguồn ngõ ra 3L+ của PLC, relay KA2 nhả và cắt động lực & Không phụ thuộc chương trình; nút chỉ mang dòng nhỏ; PLC và cảm biến vẫn hoạt động & Một kênh, relay thường; tiếp điểm bị dính thì không cắt được nhánh đó\\\hline
+D. Relay an toàn và hai contactor nối tiếp & Có giám sát dính tiếp điểm, hai kênh & Thêm thiết bị, chi phí và diện tích tủ\\\hline
+\end{tabularx}
+\end{table}
+
+Phương án C được chọn cho mô hình học tập. Để giảm bớt hạn chế, dây +24 V sau KA2 được đưa về I0.7, nhờ đó PLC biết động lực có thật sự bị cắt hay không. Máy sản xuất thật phải đánh giá rủi ro và dùng phương án D hoặc tương đương.
+
+\section{Tính chọn PLC và các cơ cấu chấp hành}
+\label{sec:chonplc}
+
+\subsection{Chọn PLC}
+
+CPU được chọn là Siemens S7-1200 CPU 1214C DC/DC/DC, mã 6ES7214-1AG40-0XB0. Thông số dùng trong tính toán lấy từ tài liệu của hãng \cite{s7ds} và ghi trong Bảng \ref{tab:plc}.
+
+\begin{table}[!htb]
+\caption{Thông số chính của CPU 1214C DC/DC/DC}\label{tab:plc}
+\begin{tabularx}{\textwidth}{|p{6.6cm}|Y|}
+\hline
+\dongdau \textbf{Thông số} & \textbf{Giá trị}\\\hline
+Điện áp nuôi & 24 VDC, cho phép 20,4 đến 28,8 V\\\hline
+Dòng tiêu thụ danh định (riêng CPU) & 500 mA\\\hline
+Dòng khởi động lớn nhất & 12 A ở 28,8 V, $I^2t = 0{,}5$ A$^2$s\\\hline
+Tổn hao điển hình & 12 W\\\hline
+Ngõ vào số & 14; mức 1 từ 15 V ở 2,5 mA; mức 0 đến 5 V ở 1 mA\\\hline
+Ngõ ra số & 10 ngõ transistor, 0,5 A mỗi ngõ với tải trở\\\hline
+Ngõ ra xung & 4 ngõ, tới 100 kHz\\\hline
+Ngõ vào tương tự & 2 ngõ, 0 đến 10 V\\\hline
+Truyền thông & 1 cổng PROFINET\\\hline
+Kích thước & $110 \times 100 \times 75$ mm\\\hline
+\end{tabularx}
+\end{table}
+
+So với nhu cầu: ngõ vào dùng 8 trên 14, còn dự phòng 6 ngõ (43\%). Ngõ ra dùng 6 trên 10, còn dự phòng 4 ngõ (40\%). Không cần thêm mô-đun mở rộng.
+
+\subsection{Động cơ bước và driver TB6600}
+\label{sec:chondongco}
+
+Động cơ bước M2 cỡ $42 \times 42 \times 38$ mm, góc bước $1{,}8^\circ$, dòng khoảng 1,5 A mỗi pha (ước tính, phải đối chiếu nhãn động cơ). Driver TB6600 nhận nguồn 9 đến 42 VDC và cho đặt dòng từ 0,5 A đến 3,5 A bằng công tắc gạt \cite{tb6600}, nên cấp được từ nguồn 24 VDC chung.
+
+Với chế độ 1600 xung mỗi vòng (vi bước 1/8), quãng đường đầu dập đi trong một vòng là chu vi vòng chia của bánh răng:
+\begin{equation}
+p = \pi m z = \pi \times 1{,}5 \times 16 = 75{,}4\ \text{mm}
+\label{eq:buoc}
+\end{equation}
+
+Độ phân giải và số xung cần phát cho hành trình $s$:
+\begin{equation}
+\delta = \frac{75{,}4}{1600} = 0{,}0471\ \text{mm/xung}, \qquad N = \frac{s}{75{,}4}\times 1600
+\label{eq:xung}
+\end{equation}
+
+Thay số: hộp thấp $s=57$ mm cho $N \approx 1210$ xung; hộp cao $s=27$ mm cho $N \approx 573$ xung. Tần số xung ứng với vận tốc $v$ là $f = v/\delta$. Lấy ví dụ $v=50$ mm/s thì $f \approx 1061$ Hz, nhỏ hơn rất nhiều so với giới hạn 100 kHz của ngõ ra. Giới hạn tốc độ thực tế nằm ở mô-men động cơ và cơ khí, phải chọn khi chạy thử.
+
+Theo bảng in trong tài liệu driver \cite{tb6600}, chế độ 1600 xung/vòng ứng với S1 OFF, S2 ON, S3 OFF; dòng 1,5 A ứng với S4 ON, S5 ON, S6 OFF. Có nhiều nhà sản xuất cùng dùng tên TB6600, vì vậy khi lắp phải theo bảng in trên chính driver đã mua.
+
+\subsection{Servo tay gạt}
+
+Servo MG996R có dải điện áp 4,8 đến 7,2 V, dòng chạy 500 đến 900 mA và dòng kẹt 2,5 A ở 6 V \cite{mg996r}. Đồ án cấp 5 V. Dòng kẹt 2,5 A được dùng để tính nguồn và dây vì tay gạt có thể bị hộp chặn lại. Servo nhận tín hiệu PWM chu kỳ 20 ms; độ rộng xung nằm trong khoảng 0,5 đến 2,5 ms và phải chỉnh theo servo thật để tay gạt quay được khoảng $29^\circ$.
+
+\subsection{Động cơ băng tải}
+
+Động cơ M1 là loại một chiều có hộp giảm tốc, đường kính 37 mm, điện áp 12 V. Dòng dùng để tính là 1,8 A (ước tính). \canbosung{dòng định mức, dòng kẹt và tốc độ ghi trên nhãn động cơ M1 đã mua}
+
+\subsection{Cảm biến và công tắc gốc}
+
+Ba cảm biến hồng ngoại ren M18, nguồn 6 đến 36 VDC, ngõ ra PNP thường mở. Khi có vật, dây tín hiệu lên 24 V, vượt ngưỡng 15 V của ngõ vào PLC. Tầm phát hiện nên chỉnh khoảng 6 đến 8 cm để thấy hộp trên băng mà không bắt vào vật ở xa. \canbosung{mã hàng và dòng tiêu thụ trên tem cảm biến}
+
+Công tắc gốc SQ1 là công tắc hành trình nhỏ DM1 có cần gạt, dùng chân chung C và chân thường đóng NC. Dòng qua công tắc chỉ vài mA của ngõ vào PLC.
+
+\section{Tính chọn nguồn và thiết bị bảo vệ}
+\label{sec:chonnguon}
+
+\subsection{Nguồn 24 VDC}
+
+Các tải nối sau mạch hạ áp được quy đổi về phía 24 V theo công thức:
+\begin{equation}
+I_{24} = \frac{U_{ra}\, I_{ra}}{\eta \times 24}
+\label{eq:quydoi}
+\end{equation}
+trong đó $\eta$ là hiệu suất của mạch hạ áp, lấy 0,9 cho G3 và 0,85 cho G2. Đây là giá trị giả định. Áp dụng cho băng tải và servo:
+\begin{equation*}
+I_{M1} = \frac{12 \times 1{,}8}{0{,}9 \times 24} = 1{,}0\ \text{A}, \qquad I_{M3} = \frac{5 \times 2{,}5}{0{,}85 \times 24} \approx 0{,}6\ \text{A}
+\end{equation*}
+
+Bảng \ref{tab:nguon} cộng dòng của toàn bộ phụ tải.
+
+\begin{table}[!htb]
+\caption{Tính dòng phụ tải phía 24 VDC (giá trị ước tính)}\label{tab:nguon}
+\begin{tabularx}{\textwidth}{|Y|c|c|c|}
+\hline
+\dongdau \textbf{Phụ tải} & \textbf{Dòng (A)} & \textbf{Công suất (W)} & \textbf{Nhánh}\\\hline
+PLC CPU 1214C & 0,5 & 12,0 & Điều khiển\\\hline
+Cuộn KA1, KA2 và các ngõ vào & 0,1 & 2,4 & Điều khiển\\\hline
+TB6600 và động cơ bước M2 & 2,0 & 48,0 & Động cơ bước\\\hline
+Động cơ băng tải M1 qua G3 & 1,0 & 24,0 & Hạ áp\\\hline
+Servo M3 qua G2 & 0,6 & 14,4 & Hạ áp\\\hline
+Ba cảm biến hồng ngoại & 0,1 & 2,4 & Cảm biến\\\hline
+\textbf{Tổng} & \textbf{4,3} & \textbf{103,2} & \\\hline
+\end{tabularx}
+\end{table}
+
+Nhân hệ số dự phòng 1,25:
+\begin{equation}
+I_{G1} \geq 1{,}25 \times 4{,}3 \approx 5{,}4\ \text{A}
+\label{eq:nguon}
+\end{equation}
+
+Chọn nguồn tổ ong 220 VAC/24 VDC -- 6,5 A, cỡ 150 W, kích thước $150 \times 90 \times 40$ mm. Mức mang tải tính toán là $4{,}3/6{,}5 \approx 66\%$. Phép cộng trên giả thiết mọi tải làm việc cùng lúc. Trong quy trình, băng tải dừng khi dập và khi gạt, nên dòng thực tế thường thấp hơn. Nguồn loại 5 A vẫn lớn hơn tổng 4,3 A nhưng không đủ hệ số dự phòng 1,25.
+
+\subsection{Aptomat QF1}
+
+Dòng phía 220 VAC khi nguồn G1 đầy tải, lấy hiệu suất 0,85:
+\begin{equation}
+I_{1} = \frac{P}{\eta U} = \frac{150}{0{,}85 \times 220} \approx 0{,}8\ \text{A}
+\label{eq:dongac}
+\end{equation}
+
+Nguồn xung rẻ tiền có thể không có mạch hiệu chỉnh hệ số công suất. Nếu giả định hệ số công suất 0,6 thì dòng hiệu dụng vào khoảng $0{,}8/0{,}6 \approx 1{,}3$ A, vẫn rất nhỏ so với 10 A.
+
+Aptomat không chỉ chọn theo tải mà còn phải bảo vệ dây. Điều kiện phối hợp là:
+\begin{equation}
+I_B \leq I_n \leq I_z
+\label{eq:phoihop}
+\end{equation}
+với $I_B$ là dòng làm việc, $I_n$ là dòng định mức của aptomat và $I_z$ là dòng cho phép của dây. Dây đồng 1,5 mm$^2$ cách điện PVC, hai dây mang tải, đi trong ống hoặc máng có $I_z = 17{,}5$ A ở nhiệt độ môi trường $30\,^\circ$C \cite{bs4d1a}.
+
+\begin{itemize}
+\item Với C10: $1{,}3 \leq 10 \leq 17{,}5$, thỏa mãn.
+\item Với C25 ghi trong mô hình 3D ban đầu: $25 > 17{,}5$, không thỏa mãn. Dây 1,5 mm$^2$ có thể quá nhiệt mà aptomat chưa cắt.
+\end{itemize}
+
+Vì vậy thiết kế đổi từ C25 sang C10. Dòng NXB-63 của CHINT có dải dòng định mức 1 đến 63 A, đường cong B, C, D và theo tiêu chuẩn IEC/EN 60898-1 \cite{nxb}. Chọn loại 2 cực để cắt cả dây pha và trung tính. Đường cong C chịu được dòng nạp tụ khi đóng điện tốt hơn đường cong B.
+
+\subsection{Bảo vệ phía 24 VDC}
+
+Tủ không lắp cầu chì nhánh. Các tải lấy +24 V từ cùng một cầu đấu X1, việc bảo vệ dựa vào mạch hạn dòng và chống ngắn mạch có sẵn trong nguồn G1. Cách làm này bớt thiết bị, vừa với chỗ trống trong tủ, nhưng phải kiểm tra hai điều kiện.
+
+\textbf{Điều kiện thứ nhất: làm việc bình thường không chạm ngưỡng quá tải của G1.} Trường hợp nặng nhất của nhánh hạ áp là G3 làm việc ở giới hạn 5 A của mạch XL4015, đồng thời servo bị kẹt:
+\begin{equation}
+I_{ha,max} = \frac{12 \times 5}{0{,}9 \times 24} + 0{,}6 \approx 3{,}4\ \text{A}
+\label{eq:hamax}
+\end{equation}
+Cộng thêm động cơ bước 2,0 A, PLC và relay 0,6 A, cảm biến 0,1 A thì tổng dòng khoảng 6,1 A, vẫn nhỏ hơn 6,5 A.
+
+\textbf{Điều kiện thứ hai: dây chịu được dòng khi G1 quá tải.} Nguồn tổ ong thường bắt đầu hạn dòng ở khoảng 110 đến 150\% dòng danh định; giá trị đúng phải đọc trong tài liệu của nguồn đã mua. Lấy mức cao:
+\begin{equation}
+I_{G1,max} = 1{,}5 \times 6{,}5 \approx 9{,}8\ \text{A} < 13{,}5\ \text{A}
+\label{eq:g1max}
+\end{equation}
+với 13,5 A là dòng cho phép của dây 1,0 mm$^2$ \cite{bs4d1a}. Vì vậy dây +24 V và 0 V trong tủ dùng tiết diện 1,0 mm$^2$, cầu đấu X1 và thanh nối cầu có dòng ghi trên nhãn từ 10 A trở lên.
+
+Giải pháp này có ba hạn chế. Ngắn mạch ở bất kỳ nhánh nào cũng kéo sụt toàn bộ 24 V, kể cả PLC và cảm biến, nên chương trình không ghi lại được nguyên nhân. Việc khoanh vùng phải làm bằng tay, tháo từng dây tại X1. Dây cảm biến và dây tín hiệu 0,3 đến 0,5 mm$^2$ không được bảo vệ theo tiết diện: một sự cố chạm không hoàn toàn có thể làm dây nóng trong khi G1 chưa ngắt. Vì thế phải đo nguội trước khi cấp điện và cắt QF1 ngay khi thấy 24 V sụt. Thêm cầu chì nhánh được đưa vào phần cải tiến ở Chương 4.
+
+\section{Tính chọn relay, điện trở và mạch phụ}
+\label{sec:chonphu}
+
+\subsection{Relay KA1, KA2}
+
+Relay MY2N cuộn 24 VDC, hai cặp tiếp điểm, tiếp điểm 5 A, dòng cuộn khoảng 36,3 mA ứng với điện trở cuộn 662 $\Omega$ theo thông tin của nhà phân phối \cite{my2n}. Kiểm tra hai phía:
+
+\begin{itemize}
+\item Phía cuộn: $36{,}3$ mA nhỏ hơn nhiều so với 0,5 A của ngõ ra PLC, nên PLC đóng trực tiếp được.
+\item Phía tiếp điểm KA2: cặp 9--5 mang 2,0 A của driver; cặp 12--8 mang 1,6 A, trường hợp nặng nhất 3,4 A theo công thức (\ref{eq:hamax}). Cả hai đều nhỏ hơn 5 A.
+\item Phía tiếp điểm KA1: cặp 9--5 mang dòng vào G3 là 1,0 A, trường hợp nặng nhất 2,8 A.
+\end{itemize}
+
+Dòng 5 A là giá trị với tải trở. Tải của KA2 có tụ đầu vào, dòng nạp khi đóng có thể làm tiếp điểm mòn hoặc dính. Vì vậy chương trình nên đóng KA2 trước, đợi nguồn ổn định rồi mới đóng KA1, và tín hiệu I0.7 phải được kiểm tra cả khi đóng lẫn khi cắt.
+
+\subsection{Dòng qua nút dừng khẩn}
+
+Nút S3 cấp nguồn cho toàn bộ ngõ ra PLC. Khi mọi ngõ ra cùng bật, dòng qua nút gồm hai cuộn relay, ba ngõ tín hiệu của driver, mạch chia áp servo và ngõ vào I0.2:
+\begin{equation}
+I_{S3} \approx 2\times 36{,}3 + 3\times 9{,}4 + 4{,}9 + 4 \approx 110\ \text{mA}
+\label{eq:is3}
+\end{equation}
+Trị số 4 mA của ngõ vào là giá trị gần đúng. Dòng này nhỏ, nên nút dừng khẩn thông thường \O{}22 mm với một tiếp điểm thường đóng là đủ. Đây là ưu điểm của phương án C ở mục \ref{sec:paemg}.
+
+\subsection{Điện trở hạn dòng R1, R2, R3}
+
+Ngõ tín hiệu của TB6600 là LED của bộ cách ly quang. Tài liệu driver nêu ngõ vào nối thẳng được với 5 V; điện áp cao hơn phải thêm điện trở nối tiếp để dòng ở mức 8 đến 15 mA \cite{tb6600}. Ngõ ra PLC là 24 V nên cần tính điện trở ngoài. Giả định điện trở có sẵn trong driver là 220 $\Omega$ và điện áp rơi trên LED là 1,2 V:
+\begin{equation}
+I = \frac{24 - 1{,}2}{2200 + 220} \approx 9{,}4\ \text{mA}
+\label{eq:r1}
+\end{equation}
+
+Giá trị này nằm trong khoảng yêu cầu. Công suất trên điện trở:
+\begin{equation}
+P_{R1} = I^2 R = (9{,}4\times 10^{-3})^2 \times 2200 \approx 0{,}19\ \text{W}
+\end{equation}
+Chọn loại 2,2 k$\Omega$, 1/2 W, dự trữ khoảng 2,6 lần. Nếu nhãn driver ghi ngõ vào chấp nhận 24 V thì nối thẳng và bỏ R1 đến R3; giữ lại điện trở trong trường hợp đó làm dòng qua LED bị thiếu.
+
+\subsection{Mạch chia áp cho tín hiệu servo}
+
+Servo nhận tín hiệu mức 5 V, trong khi Q0.2 phát xung 24 V. Điện trở R4 = 3,9 k$\Omega$ và R5 = 1 k$\Omega$ tạo thành mạch chia:
+\begin{equation}
+U_{PWM} = 24 \times \frac{R_5}{R_4 + R_5} = 24 \times \frac{1}{3{,}9 + 1} \approx 4{,}9\ \text{V}
+\label{eq:pwm}
+\end{equation}
+
+Dòng qua mạch là $24/4900 \approx 4{,}9$ mA, công suất trên R4 khoảng 0,09 W nên loại 1/4 W là đủ. Zener VZ1 loại 5,1 V song song với R5 chặn điện áp khi nguồn tăng. Xét nguồn ở mức cao nhất mà PLC cho phép là 28,8 V, nếu không có zener thì điện áp ra là 5,9 V; có zener thì điện áp bị ghim quanh 5,1 V với dòng qua zener:
+\begin{equation}
+I_{VZ1} = \frac{28{,}8 - 5{,}1}{3900} - \frac{5{,}1}{1000} \approx 1{,}0\ \text{mA}
+\end{equation}
+Dòng này rất nhỏ, zener công suất 1/2 W thông dụng dùng được. R5 còn giữ dây tín hiệu ở 0 V khi ngõ ra PLC ngắt.
+
+Phương án khác là dùng mạch đổi mức bằng transistor. Cách đó cho sườn xung dốc hơn nhưng thêm linh kiện và có thể đảo pha. Với tần số 50 Hz, mạch điện trở đơn giản là đủ.
+
+\subsection{Mạch hạ áp G2, G3 và tụ C1}
+
+IC XL4015 có dải điện áp vào 8 đến 36 V, dòng ra tới 5 A và tần số đóng cắt 180 kHz \cite{xl4015}. Dải này chứa điện áp 24 V của tủ. G2 đặt 5,0 V với tải nặng nhất 2,5 A, bằng một nửa khả năng danh định. G3 đặt 12,0 V cho động cơ băng tải, biến trở hạn dòng chỉnh đủ lớn để động cơ khởi động được.
+
+Mô-đun loại CC-CV đo dòng bằng điện trở đặt giữa Vin$-$ và Vout$-$. Nếu nối âm của động cơ thẳng về 0 V chung, dòng tải đi tắt qua điện trở này và chức năng hạn dòng mất tác dụng. Vì vậy âm của M1 và M3 chỉ được lấy từ Vout$-$ của G3 và G2.
+
+Tụ C1 = 1000 $\mu$F/16 V đặt ở ngõ ra G2 để đỡ các đỉnh dòng ngắn của servo. Ví dụ dòng tải tăng thêm 1 A trong 0,1 ms trước khi mạch hạ áp kịp đáp ứng thì sụt áp trên tụ là:
+\begin{equation}
+\Delta U = \frac{I\,t}{C} = \frac{1 \times 0{,}1\times10^{-3}}{1000\times10^{-6}} = 0{,}1\ \text{V}
+\end{equation}
+
+\subsection{Diode bảo vệ}
+
+Cuộn relay và động cơ là tải cảm. Khi ngắt, dòng không về 0 ngay mà tạo điện áp ngược. V1 và V2 loại 1N4007 mắc ngược song song với cuộn KA1, KA2 để dòng này tự tắt, bảo vệ ngõ ra transistor. V3 mắc song song với động cơ băng tải; chọn 1N5408 loại 3 A, 1000 V \cite{in5408} vì dòng động cơ 1,8 A vượt khả năng 1 A của 1N4007. Nhược điểm của diode trên cuộn relay là làm relay nhả chậm hơn một chút; thời gian này được đưa vào hạng mục thử ở Chương 4.
+
+\section{Tính chọn dây dẫn, cầu đấu và vỏ tủ}
+\label{sec:chonday}
+
+\subsection{Tiết diện dây}
+
+Dây được kiểm tra theo hai điều kiện: dòng cho phép và sụt áp. Dòng cho phép tra bảng cho dây đồng PVC đi trong ống hoặc máng là 13,5 A với 1,0 mm$^2$ và 17,5 A với 1,5 mm$^2$ \cite{bs4d1a}. Các dòng trong tủ đều thấp hơn nhiều, kể cả khi bó nhiều dây làm giảm khả năng tải. Với mạch điện áp thấp, sụt áp mới là điều kiện đáng chú ý:
+\begin{equation}
+\Delta U = \frac{2\,\rho\, L\, I}{S}, \qquad \rho \approx 0{,}018\ \Omega\,\text{mm}^2/\text{m}
+\label{eq:sutap}
+\end{equation}
+
+Lấy chiều dài một chiều $L = 1{,}5$ m (ước tính từ kích thước đế mô hình), kết quả ghi trong Bảng \ref{tab:sutap}.
+
+\begin{table}[!htb]
+\caption{Kiểm tra sụt áp trên các tuyến dây ra hiện trường ($L = 1{,}5$ m, ước tính)}\label{tab:sutap}
+\begin{tabularx}{\textwidth}{|Y|c|c|c|c|}
+\hline
+\dongdau \textbf{Tuyến dây} & \textbf{Dòng} & \textbf{Tiết diện} & \textbf{Sụt áp} & \textbf{Tỉ lệ}\\\hline
+24 V từ tủ đến G3 & 1,0 A & 1,0 mm$^2$ & 0,054 V & 0,2\%\\\hline
+5 V từ G2 đến servo & 2,5 A & 1,0 mm$^2$ & 0,135 V & 2,7\%\\\hline
+Cuộn động cơ bước & 1,5 A & 0,5 mm$^2$ & 0,162 V & 0,7\%\\\hline
+24 V đến ba cảm biến & 0,1 A & 0,3 mm$^2$ & 0,018 V & 0,1\%\\\hline
+\end{tabularx}
+\end{table}
+
+Tuyến 5 V là tuyến cần chú ý nhất. Khi servo kẹt, điện áp tại servo còn khoảng $5{,}0 - 0{,}135 \approx 4{,}87$ V, vẫn trên mức 4,8 V tối thiểu. Từ công thức (\ref{eq:sutap}), chiều dài lớn nhất để sụt áp không quá 0,2 V là:
+\begin{equation}
+L_{max} = \frac{0{,}2 \times 1{,}0}{2\times 0{,}018 \times 2{,}5} \approx 2{,}2\ \text{m}
+\end{equation}
+Phép tính chưa kể dây nhỏ có sẵn của servo và điện trở tiếp xúc, nên tuyến này phải đi ngắn. Đây cũng là lý do G3 được đặt cạnh động cơ: dòng trên đoạn dây dài là dòng phía 24 V, nhỏ hơn dòng phía 12 V.
+
+Tiết diện và màu dây cuối cùng ghi trong Bảng \ref{tab:day}.
+
+\begin{table}[!htb]
+\caption{Tiết diện và màu dây}\label{tab:day}
+\begin{tabularx}{\textwidth}{|Y|c|Y|}
+\hline
+\dongdau \textbf{Mạch} & \textbf{Tiết diện} & \textbf{Màu}\\\hline
+220 VAC: L / N / PE & 1,5 mm$^2$ & nâu / xanh dương / vàng-xanh\\\hline
+24 VDC và 0 V trong tủ & 1,0 mm$^2$ & đỏ / đen\\\hline
+12 VDC từ G3 đến động cơ & 1,0 mm$^2$ & cam / đen\\\hline
+5 VDC servo & 1,0 mm$^2$ & cam / đen\\\hline
+Điều khiển, ngõ vào ra PLC & 0,5 mm$^2$ & xanh dương đậm\\\hline
+Cảm biến, xung, PWM & 0,3 đến 0,5 mm$^2$ & cáp nhiều lõi, nên có lưới chống nhiễu\\\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Cầu đấu}
+
+Tủ dùng cầu đấu 12 cọc bắt vít có trong mô hình, ký hiệu X1. Mỗi cọc có hai vít. X1 chỉ làm nhiệm vụ chia nguồn: cọc 1 đến 4 nối cầu với nhau làm +24 V, cọc 5 đến 10 nối cầu với nhau làm 0 V, cọc 11 và 12 dự phòng. Hàng vít trên nối với thiết bị trong tủ và cánh tủ, hàng vít dưới nối ra ngoài và ra vỏ tủ.
+
+Các dây tín hiệu, dây động cơ và dây nguồn 220 VAC đấu thẳng vào PLC, driver, mạch hạ áp và aptomat. Cách này không cần thêm cầu đấu, số điểm nối ít hơn. Đổi lại, khi tháo rời tủ khỏi mô hình phải tháo dây ngay tại thiết bị, nên số dây ở hai đầu phải rõ ràng.
+
+\subsection{Vỏ tủ: diện tích lắp đặt và nhiệt}
+
+Diện tích tấm lắp trong khung máng khoảng $270 \times 360 = 97\,200$ mm$^2$. Cộng diện tích chiếm chỗ của thiết bị theo tỉ lệ bản vẽ bố trí được khoảng $33\,600$ mm$^2$, tức 35\%; máng dây chiếm thêm khoảng $27\,200$ mm$^2$, tức 28\%. Phần còn lại khoảng 37\% dùng để thoát nhiệt, thao tác và lắp thêm vài thiết bị nhỏ.
+
+Tổn hao nhiệt trong tủ được ước tính ở trường hợp mọi tải chạy liên tục, theo Bảng \ref{tab:nhiet}.
+
+\begin{table}[!htb]
+\caption{Ước tính tổn hao nhiệt trong tủ}\label{tab:nhiet}
+\begin{tabularx}{\textwidth}{|p{3.2cm}|Y|c|}
+\hline
+\dongdau \textbf{Thiết bị} & \textbf{Cách tính} & \textbf{Tổn hao (W)}\\\hline
+Nguồn G1 & $103{,}2\times(1/0{,}85 - 1)$ & 18,2\\\hline
+PLC A1 & Giá trị điển hình của hãng & 12,0\\\hline
+Driver A2 & Giả định 10\% của 48 W & 4,8\\\hline
+Mạch hạ áp G2 & $12{,}5\times(1/0{,}85 - 1)$ & 2,2\\\hline
+Cuộn KA1, KA2 & $2 \times 24 \times 0{,}0363$ & 1,8\\\hline
+\textbf{Tổng} & & \textbf{39,0}\\\hline
+\end{tabularx}
+\end{table}
+
+Độ tăng nhiệt trung bình của không khí trong tủ kín được ước lượng bằng:
+\begin{equation}
+\Delta T = \frac{P}{k A}
+\label{eq:nhiet}
+\end{equation}
+với $k = 5{,}5$ W/m$^2$K cho vỏ thép tấm \cite{rittal}. Diện tích $A$ chỉ tính mặt trước, hai mặt bên và mặt trên, bỏ qua mặt sau và mặt đáy:
+\begin{equation*}
+A = 0{,}4\times0{,}3 + 2\times0{,}4\times0{,}15 + 0{,}3\times0{,}15 = 0{,}285\ \text{m}^2
+\end{equation*}
+\begin{equation*}
+\Delta T = \frac{39{,}0}{5{,}5\times0{,}285} \approx 25\ \text{K}
+\end{equation*}
+
+Nếu phòng $30\,^\circ$C thì trong tủ có thể tới $55\,^\circ$C. Tài liệu driver TB6600 giới hạn nhiệt độ làm việc ở $45\,^\circ$C \cite{tb6600}. Như vậy ở trường hợp nặng nhất, tủ kín không đạt. Tổn hao cho phép để giữ $45\,^\circ$C là $5{,}5\times0{,}285\times15 \approx 23{,}5$ W. Khi chạy theo quy trình, tải không làm việc liên tục cùng lúc nên tổn hao trung bình nhỏ hơn 39 W, nhưng chưa thể khẳng định nhỏ hơn 23,5 W. Từ đây rút ra hai yêu cầu: chừa khe thoáng quanh G1 và A2, đồng thời đo nhiệt độ trong tủ khi chạy thử. Nếu vượt $45\,^\circ$C thì khoét khe thông gió và lắp quạt nhỏ 24 VDC, dùng một ngõ ra dự phòng.
+
+\canbosung{vật liệu và chiều dày vỏ tủ thực tế; nếu vỏ bằng nhựa thì phải tính lại theo hệ số truyền nhiệt khác và không cần nối PE vào phần nhựa}
+
+\section{Tổng hợp thiết bị đã chọn}
+\label{sec:tonghop}
+
+Bảng \ref{tab:tonghop} tóm tắt kết quả chọn và căn cứ chính. Danh mục đầy đủ có số lượng nằm ở Bảng \ref{tab:danhmuc} trong phụ lục.
+
+\begin{table}[!htb]
+\caption{Tổng hợp thiết bị chính và căn cứ chọn}\label{tab:tonghop}
+\begin{tabularx}{\textwidth}{|c|p{5.6cm}|Y|}
+\hline
+\dongdau \textbf{Ký hiệu} & \textbf{Thiết bị} & \textbf{Căn cứ}\\\hline
+A1 & S7-1200 CPU 1214C DC/DC/DC & 8 DI, 6 DQ, cần PTO và PWM\\\hline
+A2 & Driver TB6600 & Động cơ bước 1,5 A/pha, nguồn 24 V\\\hline
+G1 & Nguồn 24 VDC -- 6,5 A & Dòng tính có dự phòng 5,4 A\\\hline
+QF1 & Aptomat 2P NXB-63 C10 & $I_B \leq I_n \leq I_z$ với dây 1,5 mm$^2$\\\hline
+KA1, KA2 & Relay MY2N 24 VDC, đế PYF08A & Cuộn 36,3 mA, tiếp điểm 5 A\\\hline
+G2, G3 & Mạch hạ áp XL4015 & 5 V -- 2,5 A và 12 V -- 1,8 A\\\hline
+R1 -- R3 & 2,2 k$\Omega$, 1/2 W & Dòng LED 9,4 mA\\\hline
+R4, R5, VZ1 & 3,9 k$\Omega$, 1 k$\Omega$, zener 5,1 V & Hạ xung 24 V còn 4,9 V\\\hline
+X1 & Cầu đấu 12 cọc bắt vít, từ 10 A & Chia +24 V (4 cọc) và 0 V (6 cọc)\\\hline
+\end{tabularx}
+\end{table}
+
+\section{Kết luận chương 2}
+
+Chương 2 đã chuyển mô tả bài toán thành yêu cầu đo đếm được: 8 ngõ vào, 6 ngõ ra, ba mức điện áp một chiều và mạch dừng khẩn cắt năng lượng ngay. Các phương án được chọn là PLC ngõ ra transistor, cảm biến PNP, một nguồn 24 VDC kèm hạ áp tại chỗ và dừng khẩn cắt nguồn ngõ ra. Phép tính cho thấy nguồn 6,5 A và aptomat C10 là phù hợp, C25 không phù hợp với dây 1,5 mm$^2$. Hai điểm cần theo dõi khi có tủ thật là nhiệt độ trong tủ và điện áp tại servo. Các giá trị ước tính về dòng động cơ phải được thay bằng số trên nhãn và số đo.

@@ -1,0 +1,421 @@
+\chapter{THIẾT KẾ TỦ ĐIỆN VÀ LẬP TRÌNH ĐIỀU KHIỂN HỆ THỐNG}
+\label{ch:thietke}
+
+\section{Sơ đồ khối hệ thống}
+\label{sec:sodokhoi}
+
+Sơ đồ khối ở Hình \ref{fig:bv1} chia hệ thống thành ba vùng: thiết bị vào ở hiện trường và mặt tủ, thiết bị trong tủ, cơ cấu chấp hành ở hiện trường. Có ba dòng chảy cần phân biệt:
+
+\begin{itemize}
+\item \textbf{Đường nguồn.} Lưới 220 VAC qua aptomat QF1 vào nguồn G1, ra 24 VDC rồi chia tại cầu đấu X1. PLC, nút nhấn và cảm biến luôn có điện khi QF1 đóng. Driver động cơ bước và hai mạch hạ áp chỉ có điện khi relay KA2 hút.
+\item \textbf{Tín hiệu vào.} Ba nút nhấn, ba cảm biến và công tắc gốc đưa mức 24 V về PLC từ I0.0 đến I0.6. Ngõ I0.7 nhận điện áp động lực sau KA2.
+\item \textbf{Tín hiệu ra.} Q0.0, Q0.1 và Q0.3 điều khiển driver TB6600. Q0.2 phát PWM cho servo qua mạch chia áp. Q0.4 đóng KA1 cho băng tải. Q0.5 đóng KA2 cấp điện động lực.
+\end{itemize}
+
+PLC nối với máy tính hoặc màn hình giám sát bằng một cáp mạng qua cổng PROFINET. Đường này chỉ truyền dữ liệu, không tham gia vào mạch dừng khẩn.
+
+\section{Địa chỉ ngõ vào và ngõ ra}
+\label{sec:io}
+
+Bảng \ref{tab:io} là bảng phân công địa chỉ dùng chung cho sơ đồ nguyên lý, danh sách dây và phần lập trình sau này.
+
+\begin{longtable}{|c|l|p{5.0cm}|p{4.7cm}|}
+\caption{Địa chỉ ngõ vào, ngõ ra của PLC}\label{tab:io}\\
+\hline
+\dongdau \textbf{Địa chỉ} & \textbf{Tên tag} & \textbf{Thiết bị} & \textbf{Mức tác động}\\\hline
+\endfirsthead
+\hline
+\dongdau \textbf{Địa chỉ} & \textbf{Tên tag} & \textbf{Thiết bị} & \textbf{Mức tác động}\\\hline
+\endhead
+I0.0 & \texttt{START} & S1, nút xanh, NO & nhấn = 1\\\hline
+I0.1 & \texttt{STOP} & S2, nút đỏ, NC & nhấn = 0\\\hline
+I0.2 & \texttt{EMG\_OK} & S3, nút dừng khẩn, NC & bình thường = 1, nhấn = 0\\\hline
+I0.3 & \texttt{CB\_THAP} & B1, cảm biến dưới & có hộp = 1\\\hline
+I0.4 & \texttt{CB\_CAO} & B2, cảm biến trên & hộp cao = 1\\\hline
+I0.5 & \texttt{CB\_DAP} & B3, cảm biến vị trí dập & có hộp dưới đầu dập = 1\\\hline
+I0.6 & \texttt{GOC\_DAP} & SQ1, công tắc gốc, NC & chạm gốc = 0\\\hline
+I0.7 & \texttt{DL\_OK} & Dây 131 sau KA2 & động lực có điện = 1\\\hline
+I1.0 -- I1.5 & & Dự phòng 6 ngõ & \\\hline
+Q0.0 & \texttt{DAP\_PUL} & TB6600, PUL+ & chuỗi xung PTO1\\\hline
+Q0.1 & \texttt{DAP\_DIR} & TB6600, DIR+ & chiều lên / xuống\\\hline
+Q0.2 & \texttt{SERVO\_PWM} & Servo M3 qua R4, R5 & PWM 20 ms, 0,5 đến 2,5 ms\\\hline
+Q0.3 & \texttt{DAP\_ENA} & TB6600, ENA+ & 1 = nhả động cơ, 0 = giữ\\\hline
+Q0.4 & \texttt{BANG\_TAI} & KA1 & 1 = băng chạy\\\hline
+Q0.5 & \texttt{DONG\_LUC} & KA2 & 1 = cấp điện động lực\\\hline
+Q0.6 -- Q1.1 & & Dự phòng 4 ngõ & đèn báo, còi, quạt\\\hline
+\end{longtable}
+
+Q0.0 và Q0.1 là cặp địa chỉ mặc định cho xung và chiều của bộ phát thứ nhất trên thân CPU; Q0.2 thuộc bộ phát thứ hai \cite{s7man}. Chọn theo mặc định giúp cấu hình đơn giản và hai bộ phát không tranh nhau ngõ ra.
+
+Tag của ngõ dừng khẩn đặt là \texttt{EMG\_OK} để thể hiện mức 1 nghĩa là an toàn. Cách đặt tên này tránh nhầm khi lập trình với tiếp điểm thường đóng.
+
+\bangve{1}{Sơ đồ khối phần cứng (tờ 1)}{fig:bv1}
+
+\section{Mạch nguồn và mạch dừng khẩn}
+\label{sec:machnguon}
+
+\subsection{Mạch 220 VAC và phân phối 24 VDC}
+
+Hình \ref{fig:bv2} là sơ đồ nguyên lý. Cáp nguồn lưới vào thẳng QF1 (dây L0, N0), sau QF1 là dây L1, N1 tới nguồn G1. Dây PE của cáp bắt vào vít nối đất trên vỏ tủ, không qua thiết bị đóng cắt.
+
+Cực dương của G1 là dây số 100, vào X1:1 và được chia ở các cọc X1:1 đến X1:4. Cực âm là dây số 0, vào X1:5 và được chia ở các cọc X1:5 đến X1:10. PLC, driver, G2, G3, cảm biến và relay đều lấy 0 V từ điểm chung này.
+
+\subsection{Nguyên lý dừng khẩn}
+
+PLC có hai đầu nguồn riêng. Đầu L+ nuôi CPU và lấy từ dây 100. Đầu 3L+ nuôi tầng ngõ ra và lấy từ dây 111, tức là phía sau tiếp điểm thường đóng của nút S3. Nhờ cách tách này, nút dừng khẩn tác động lên ngõ ra mà không làm tắt CPU.
+
+\begin{figure}[!htb]\centering
+\begin{tikzpicture}[node distance=5mm]
+\node[buoc,text width=105mm](a){Nhấn S3: tiếp điểm 11--12 mở, dây 111 mất điện};
+\node[buoc,text width=105mm,below=of a](b){3L+ mất điện: mọi ngõ ra Q bằng 0, bất kể lệnh trong chương trình};
+\node[buoc,text width=105mm,below=of b](c){Cuộn KA2 mất điện, hai tiếp điểm 9--5 và 12--8 mở};
+\node[buoc,text width=105mm,below=of c](d){TB6600, G2 và G3 mất nguồn: động cơ bước, servo, băng tải dừng};
+\node[buoc,text width=105mm,below=of d](e){I0.2 = 0 và I0.7 = 0 báo về CPU; CPU và cảm biến vẫn có điện};
+\draw[mt](a)--(b);\draw[mt](b)--(c);\draw[mt](c)--(d);\draw[mt](d)--(e);
+\end{tikzpicture}
+\caption{Chuỗi tác động khi nhấn nút dừng khẩn}\label{fig:chuoiemg}
+\end{figure}
+
+Hình \ref{fig:chuoiemg} cho thấy bốn bước đầu hoàn toàn là mạch điện. Chương trình chỉ tham gia ở bước cuối để ghi nhận trạng thái.
+
+Khi nhả nút S3, dây 111 có điện trở lại. Nếu lúc đó chương trình vẫn giữ Q0.5 = 1 thì KA2 sẽ hút ngay. Vì vậy có yêu cầu bắt buộc cho phần lập trình: khi I0.2 = 0 phải xóa Q0.4, Q0.5 và lệnh chạy trục; chỉ bật lại Q0.5 sau khi người vận hành nhấn START.
+
+\subsection{Phân tích các hỏng hóc}
+
+Bảng \ref{tab:honghoc} xét hậu quả của một số hỏng hóc đơn lẻ để thấy mạch xử lý được đến đâu.
+
+\begin{table}[!htb]
+\caption{Hậu quả của một số hỏng hóc đơn lẻ}\label{tab:honghoc}
+\small
+\begin{tabularx}{\textwidth}{|p{4cm}|Y|Y|}
+\hline
+\dongdau \textbf{Hỏng hóc} & \textbf{Hậu quả} & \textbf{Cách nhận biết}\\\hline
+Đứt dây 111 hoặc dây tới S3 & Giống như nhấn dừng khẩn, máy dừng & I0.2 = 0\\\hline
+Đứt dây STOP (201) & Máy dừng, không khởi động được & I0.1 = 0 liên tục\\\hline
+Đứt dây công tắc gốc (206) & PLC hiểu là đang ở gốc; trục không chạy lên nhưng điểm gốc sai & Sau khi lùi khỏi gốc 1 đến 2 mm mà I0.6 vẫn bằng 0\\\hline
+Dính tiếp điểm KA2 12--8 & Servo vẫn có nguồn khi đã ra lệnh cắt; băng tải còn được KA1 ngắt & Q0.5 = 0 nhưng I0.7 = 1\\\hline
+Dính tiếp điểm KA2 9--5 & Driver vẫn có nguồn. Động cơ bước không chạy vì không có xung, nhưng vẫn giữ mô-men & \textbf{Không nhận biết được} bằng I0.7\\\hline
+Dính tiếp điểm KA1 & Băng tải chạy khi KA2 đóng & Băng chạy khi Q0.4 = 0; KA2 vẫn cắt được\\\hline
+Đứt dây 100 tới KA2 & Không cấp được điện động lực & Q0.5 = 1 nhưng I0.7 = 0\\\hline
+Đứt dây nâu của cảm biến & Không phát hiện được hộp & Đèn cảm biến tắt; chờ hộp quá lâu\\\hline
+Ngắn mạch phía 24 VDC & G1 hạn dòng, cả tủ mất 24 V kể cả PLC; mọi cơ cấu dừng & Đèn của G1 và PLC tắt hoặc nhấp nháy\\\hline
+\end{tabularx}
+\end{table}
+
+Dòng thứ năm là hạn chế còn lại của mạch một kênh. Có thể khắc phục bằng cách đưa thêm dây 121 về một ngõ vào dự phòng, ví dụ I1.0. Bản vẽ hiện tại chưa có đường này; nó được đề xuất ở phần hướng cải tiến.
+
+\bangvesau{2}{Mạch nguồn 220 VAC, phân phối 24 VDC và dừng khẩn (tờ 2)}{fig:bv2}
+
+\section{Mạch động lực}
+\label{sec:dongluc}
+
+Hình \ref{fig:bv3} trình bày mạch động lực. Cả ba động cơ đều nằm sau relay KA2 nên cùng mất điện khi dừng khẩn.
+
+\begin{itemize}
+\item \textbf{Nhánh động cơ bước:} X1:3 -- dây 100 -- KA2 (9--5) -- dây 121 -- VCC của TB6600. Bốn dây pha 321 đến 324 đi thẳng từ driver ra động cơ.
+\item \textbf{Nhánh băng tải:} X1:3 -- dây 100 -- KA2 (12--8) -- dây 131 -- KA1 (9--5) -- dây 132 -- G3 -- động cơ M1.
+\item \textbf{Nhánh servo:} dây 131 -- G2 -- dây 150, 151 -- servo M3.
+\end{itemize}
+
+KA1 nằm sau KA2 nên băng tải cần cả hai relay cùng hút. Servo được cấp nguồn ngay khi KA2 đóng, vì tay gạt phải được giữ ở vị trí nghỉ trong suốt thời gian băng chạy.
+
+Dây 131 còn được đưa về I0.7. Sau khi KA2 cắt, tụ trong các mạch hạ áp phóng điện nên I0.7 có thể xuống 0 chậm hơn relay. Chương trình cần cho phép một khoảng trễ trước khi kết luận tiếp điểm bị dính; khoảng trễ này phải đo trên tủ thật.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.55\textwidth]{hop_ha_ap}
+\caption{Hộp in 3D chứa mạch hạ áp G3 gắn cạnh động cơ băng tải}\label{fig:hopg3}
+\end{figure}
+
+Hộp G3 (Hình \ref{fig:hopg3}) có ký hiệu IN 24V và OUT 12V trên nắp để tránh đấu ngược, kèm khe thoáng. Đoạn dây 160, 161 từ G3 đến động cơ rất ngắn và nằm ngoài tủ.
+
+Ba lưu ý khi làm việc với mạch này:
+
+\begin{itemize}
+\item Không nối dây 151 hoặc 161 với dây 0, vì sẽ bỏ qua phần hạn dòng của mạch hạ áp.
+\item Không tháo dây động cơ bước khi TB6600 đang có điện, vì điện áp cảm ứng có thể làm hỏng driver.
+\item Đầu dập có thể trôi xuống khi mất điện. Không để tay dưới đầu dập, kể cả sau khi đã nhấn dừng khẩn.
+\end{itemize}
+
+\bangvesau{3}{Mạch động lực: động cơ bước, băng tải, servo (tờ 3)}{fig:bv3}
+
+\section{Mạch ngõ vào PLC}
+\label{sec:ngovao}
+
+Trên Hình \ref{fig:bv4}, chân chung 1M nối 0 V nên ngõ vào tác động khi nhận +24 V. Nút nhấn, công tắc gốc và ba cảm biến đều lấy +24 V từ dây 100 tại X1. Một dây từ X1:4 ra cánh tủ rồi nối chuyền qua S1, S2, S3.
+
+Cách chọn tiếp điểm cho từng phần tử dựa trên câu hỏi: nếu đứt dây thì máy nên làm gì?
+
+\begin{itemize}
+\item START dùng tiếp điểm thường mở: đứt dây thì không khởi động được.
+\item STOP và dừng khẩn dùng tiếp điểm thường đóng: đứt dây thì máy dừng.
+\item SQ1 dùng tiếp điểm thường đóng: đứt dây thì trục không tiếp tục chạy lên, tránh đâm vào tấm gắn động cơ.
+\end{itemize}
+
+Cảm biến nối ba dây theo màu thường gặp: nâu là nguồn dương, xanh dương là 0 V, đen là tín hiệu. Dây nâu và dây xanh dương bắt vào X1, dây đen vào thẳng ngõ vào PLC. Màu dây phải so với tem của cảm biến trước khi đấu.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.62\textwidth]{cong_tac_goc}
+\caption{Công tắc gốc SQ1 gắn phía trên cụm con dấu}\label{fig:sq1}
+\end{figure}
+
+Công tắc SQ1 (Hình \ref{fig:sq1}) tác động khi đầu dập cao hơn vị trí gốc khoảng 0,3 đến 1,8 mm. Sau khi chạm công tắc, trục lùi xuống 1 đến 2 mm và lấy điểm đó làm 0. Lúc này công tắc phải nhả; nếu không nhả thì coi là lỗi dây hoặc lỗi công tắc.
+
+\section{Mạch ngõ ra PLC}
+\label{sec:ngora}
+
+Hình \ref{fig:bv5} gồm ba nhóm mạch.
+
+\begin{itemize}
+\item \textbf{Driver động cơ bước.} Q0.0, Q0.1, Q0.3 qua R1, R2, R3 vào PUL+, DIR+, ENA+. Ba chân âm nối 0 V. Ngõ ra PLC cấp dòng dương nên phải đấu kiểu chung cực âm. Khi ENA có điện, động cơ ở trạng thái tự do \cite{tb6600}; vì vậy Q0.3 = 0 ứng với giữ trục và mất tín hiệu ENA không làm đầu dập rơi khi driver còn nguồn.
+\item \textbf{Servo.} Q0.2 qua mạch chia áp R4, R5, VZ1 ra dây 312, tới dây tín hiệu của servo.
+\item \textbf{Relay.} Q0.4 và Q0.5 đóng cuộn KA1, KA2. Đầu 14 là cực dương, đầu 13 nối 0 V. Diode V1, V2 mắc ngược, catốt ở phía ngõ ra PLC.
+\end{itemize}
+
+Tín hiệu PWM lấy mốc là dây 0, trong khi âm của servo là dây 151. Hai dây này chênh nhau đúng bằng điện áp rơi trên điện trở đo dòng của G2. Mức chênh phải nhỏ so với 4,9 V; đây là một hạng mục cần đo khi servo chạy.
+
+Khi động lực đã cắt, PWM cũng phải tắt. Nếu Q0.2 vẫn phát xung trong lúc servo không có nguồn, dòng có thể chảy ngược qua chân tín hiệu vào mạch của servo. Khi nhấn dừng khẩn, điều này tự được bảo đảm vì 3L+ mất điện. Khi cắt bằng chương trình, cần xóa lệnh PWM trước khi xóa Q0.5.
+
+\bangvesau{4}{Đấu dây ngõ vào PLC (tờ 4)}{fig:bv4}
+\bangvesau{5}{Đấu dây ngõ ra PLC (tờ 5)}{fig:bv5}
+
+\section{Bố trí thiết bị trong tủ và mặt cánh tủ}
+\label{sec:botri}
+
+\subsection{Nguyên tắc bố trí}
+
+Hình \ref{fig:bv6} là bản vẽ bố trí theo đúng tỉ lệ. Các nguyên tắc đã áp dụng:
+
+\begin{itemize}
+\item \textbf{Chia tầng theo chức năng.} Tầng trên là PLC, hai relay và driver. Tầng giữa là cầu đấu X1 và aptomat. Phía dưới là nguồn G1, dưới cùng là mạch hạ áp G2 và mạch điện trở E1, sát lỗ cáp.
+\item \textbf{Tách điện lưới và tín hiệu.} Aptomat nằm bên phải, dây 220 VAC đi máng phải. Dây cảm biến và xung đi máng trái. Hai nhóm không bó chung.
+\item \textbf{Đường dây ngắn.} Relay KA2 nằm cạnh driver. Mạch chia áp PWM nằm cạnh G2 để dây servo ra chung một chỗ.
+\item \textbf{Chừa chỗ cho nhiệt.} Quanh G1 có khe thoáng. Driver đặt riêng ở góc phải, cánh tản nhiệt không bị che.
+\end{itemize}
+
+Nguồn G1 cao 40 mm, dài 150 mm và sâu 90 mm, PLC sâu 75 mm. Cả hai đều nằm trong chiều sâu 150 mm của tủ. Phần đuôi nút nhấn trên cánh tủ lấn vào trong, nên khi đóng cánh phải kiểm tra nút không chạm thiết bị tầng trên.
+
+\subsection{Mặt cánh tủ}
+
+Ba nút nhấn nằm trên một hàng, tâm cách đáy tủ 340 mm và cách nhau 75 mm. Lỗ khoét \O{}22 mm cho cả ba nút. Thứ tự từ trái sang phải là START, STOP, EMG. Nút dừng khẩn là loại nấm đỏ tự giữ, đặt ở phía ngoài cùng để dễ thao tác khi có sự cố.
+
+\bangve{6}{Bố trí thiết bị trong tủ và mặt cánh tủ (tờ 6)}{fig:bv6}
+
+\subsection{So sánh với mô hình 3D ban đầu}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.52\textwidth]{trong_tu_3d}
+\caption{Bên trong tủ ở phiên bản 3D ban đầu, chưa có G2 và E1}\label{fig:tu3d}
+\end{figure}
+
+Hình \ref{fig:tu3d} là phiên bản 3D đầu tiên. So với hình này, bản vẽ hiện hành thay aptomat C25 bằng C10 và thêm hai mạch nhỏ ở khoảng trống dưới nguồn: mạch hạ áp G2 và mạch điện trở E1. Vị trí PLC, relay, driver, aptomat, nguồn và cầu đấu 12 cọc giữ nguyên.
+
+\section{Cầu đấu, đánh số dây và nối đất}
+\label{sec:caudau}
+
+\subsection{Sơ đồ cầu đấu}
+
+Hình \ref{fig:bv7} gồm sơ đồ cầu đấu X1 và bảng các dây đi thẳng vào thiết bị. X1 chia +24 V ở bốn cọc đầu và 0 V ở sáu cọc tiếp theo, mỗi nhóm được nối bằng một thanh nối cầu. Nội dung từng cọc ghi trong Bảng \ref{tab:caudau}, các dây còn lại ghi trong Bảng \ref{tab:daythang} ở phụ lục.
+
+Mỗi vít chỉ nên kẹp tối đa hai đầu cos. Chân cần nhiều điểm 0 V như PLC (M, 1M, 3M) hoặc driver (GND, PUL$-$, DIR$-$, ENA$-$) được nối chuyền ngay tại thiết bị rồi đưa một dây về X1. Dây ra cánh tủ phải dùng dây mềm nhiều sợi, có đoạn chùng ở bản lề để không bị gập khi mở cánh.
+
+\subsection{Quy tắc đánh số dây}
+
+Mỗi điểm điện mang một số duy nhất. Dây nối qua cầu đấu không đổi số; dây đi qua tiếp điểm hoặc điện trở thì đổi số. Tủ có 35 số dây, chia nhóm như Bảng \ref{tab:nhomday}. Danh sách đầy đủ nằm ở Bảng \ref{tab:dsday}.
+
+\begin{table}[!htb]
+\caption{Quy ước nhóm số dây}\label{tab:nhomday}
+\begin{tabularx}{\textwidth}{|p{4.4cm}|Y|}
+\hline
+\dongdau \textbf{Nhóm số} & \textbf{Ý nghĩa}\\\hline
+L0, N0, L1, N1, PE & Mạch 220 VAC và nối đất\\\hline
+0 & 0 V chung của nguồn G1\\\hline
+100 đến 161 & Các đường nguồn một chiều; hàng chục cho biết nhánh\\\hline
+200 đến 206 & Tín hiệu vào PLC\\\hline
+300 đến 313 & Tín hiệu ra PLC; số 31x là dây phía sau điện trở\\\hline
+321 đến 324 & Dây pha động cơ bước\\\hline
+\end{tabularx}
+\end{table}
+
+Ví dụ, khi gặp dây mang số 131, người kiểm tra biết ngay đó là dây nguồn của nhánh hạ áp và nằm sau tiếp điểm KA2.
+
+\bangve{7}{Cầu đấu X1 và các dây ra ngoài tủ (tờ 7)}{fig:bv7}
+
+\subsection{Nối đất}
+
+Dây PE màu vàng-xanh, tiết diện 1,5 mm$^2$, đi từ vít nối đất trên vỏ tủ tới vỏ nguồn G1, chân PE của PLC và cánh tủ. Cánh tủ phải có dây PE mềm riêng, không trông vào bản lề. Các yêu cầu về bảo vệ chống điện giật và bố trí nối đất được quy định trong TCVN 7447-4-41 \cite{tcvn441} và TCVN 7447-5-54 \cite{tcvn554}.
+
+Cầu nối XB1 nối 0 V với PE tại đúng một điểm. Mục đích là giữ 0 V ở điện thế đất và biến sự cố +24 V chạm vỏ thành ngắn mạch, nhờ đó nguồn tự hạn dòng và sự cố lộ ra ngay. Nếu có hai điểm nối trở lên, dòng tải có thể chạy qua vỏ tủ và dây PE, gây nhiễu tín hiệu.
+
+\section{Quy trình lắp đặt phần cứng}
+\label{sec:lapdat}
+
+Quy trình dưới đây là hướng dẫn thi công theo bản vẽ, chưa phải nhật ký thi công. Ảnh và ghi chú thực tế cần được bổ sung khi lắp tủ.
+
+\subsection{Chuẩn bị}
+
+\begin{itemize}
+\item Đối chiếu từng thiết bị với danh mục ở Bảng \ref{tab:danhmuc}, đọc nhãn và ghi lại thông số thật.
+\item Kiểm tra riêng bốn mục quyết định: nhãn PLC ghi DC/DC/DC; cảm biến ghi PNP, NO; nguồn G1 có dòng ra từ 5 A trở lên, ưu tiên 6,5 A; sơ đồ chân relay khớp với đế.
+\item Chỉnh G2 ra 5,0 V và G3 ra 12,0 V trên bàn thử, chưa nối tải. Dán nhãn điện áp lên từng mạch.
+\item Làm sẵn số dây theo danh sách, mỗi sợi hai số giống nhau.
+\end{itemize}
+
+\subsection{Lắp cơ khí và đi dây}
+
+\begin{enumerate}
+\item Lấy dấu theo Hình \ref{fig:bv6}, khoan tấm lắp, khoét ba lỗ \O{}22 mm trên cánh tủ và hai lỗ cáp \O{}40 mm. Làm sạch phoi trước khi gắn thiết bị điện.
+\item Gắn máng dây, ray DIN, rồi gắn thiết bị. Đo lại kích thước G2 và mạch chia áp vì các mạch này thay đổi theo loại mua.
+\item Nối PE trước tiên. Cạo sơn tại điểm bắt PE vào vỏ để tiếp xúc kim loại.
+\item Đấu mạch 220 VAC, sau đó các dây nguồn 24 VDC và 0 V, rồi mạch động lực, cuối cùng là tín hiệu.
+\item Bấm đầu cos cho mọi đầu dây mềm. Kéo nhẹ từng dây sau khi siết để kiểm tra.
+\item Lắp ốc siết cáp tại lỗ cáp; lực kéo từ bên ngoài không được truyền tới cọc đấu.
+\end{enumerate}
+
+\canbosung{ảnh thi công thật: tấm lắp sau khi gắn thiết bị, tủ sau khi đi dây, cánh tủ, cầu đấu X1 và nhãn số dây}
+
+\canbosung{các thay đổi so với bản vẽ phát sinh khi lắp, nếu có}
+
+\subsection{Kiểm tra nguội trước khi cấp điện}
+\label{sec:nguoi}
+
+Kiểm tra nguội thực hiện khi phích cắm đã rút, QF1 ở vị trí cắt và hai relay đã rút khỏi đế. Dụng cụ là đồng hồ vạn năng. Bảng \ref{tab:nguoi} nêu giá trị cần thấy. Các điện trở lấy từ thiết kế, cho phép sai lệch theo dung sai linh kiện.
+
+\begin{longtable}{|c|p{6.9cm}|p{6.9cm}|}
+\caption{Các phép đo nguội và giá trị mong đợi}\label{tab:nguoi}\\
+\hline
+\dongdau \textbf{TT} & \textbf{Phép đo} & \textbf{Giá trị mong đợi}\\\hline
+\endfirsthead
+\hline
+\dongdau \textbf{TT} & \textbf{Phép đo} & \textbf{Giá trị mong đợi}\\\hline
+\endhead
+1 & Chân PE của phích cắm tới vỏ tủ, cánh tủ, vỏ G1, chân PE của PLC & Thông mạch, gần 0 $\Omega$\\\hline
+2 & QF1 chân 1 tới chân 3, QF1 cắt rồi đóng & QF1 cắt: hở mạch. QF1 đóng: không chập (giá trị tùy mạch vào của G1)\\\hline
+3 & QF1 chân 1 và chân 3 tới PE, QF1 đóng & Không thông mạch\\\hline
+4 & Dây 0 tới PE, trước khi lắp XB1 & Không thông mạch, chứng tỏ không có điểm nối thứ hai\\\hline
+5 & Dây 0 tới PE, sau khi lắp XB1 & Thông mạch\\\hline
+6 & Dây 100, 121, 131 với nhau & Không thông trực tiếp\\\hline
+7 & Từng dây 100, 121, 131, 132 với dây 0 & Không chập; số đo có thể tăng dần do tụ nạp\\\hline
+8 & Dây 100 tới dây 111, nhả rồi nhấn S3 & Nhả: thông. Nhấn: hở và giữ nguyên khi bỏ tay\\\hline
+9 & Dây 100 tới 200, nhả rồi nhấn S1 & Nhả: hở. Nhấn: thông\\\hline
+10 & Dây 100 tới 201, nhả rồi nhấn S2 & Nhả: thông. Nhấn: hở\\\hline
+11 & Dây 100 tới 206, nhả rồi gạt SQ1 & Nhả: thông. Gạt: hở\\\hline
+12 & Dây 300 tới 310, 301 tới 311, 303 tới 313 & Khoảng 2,2 k$\Omega$\\\hline
+13 & Dây 302 tới 312 & Khoảng 3,9 k$\Omega$\\\hline
+14 & Dây 312 tới 0, que dương ở 312, chưa nối servo & Khoảng 1 k$\Omega$\\\hline
+15 & Dây 321 tới 322, 323 tới 324, đã tháo khỏi driver & Hai cuộn bằng nhau; giữa hai cuộn không thông\\\hline
+16 & Dây 151 và 161 tới dây 0 & Chỉ có điện trở rất nhỏ của mạch đo dòng trong G2, G3; không có dây nối tắt bên ngoài\\\hline
+17 & Từng hàng trong danh sách dây & Mọi điểm cùng số thông nhau, khác số không thông trực tiếp\\\hline
+\end{longtable}
+
+Phép đo số 16 không phân biệt được chắc chắn bằng đồng hồ thường vì điện trở đo dòng quá nhỏ, nên phải kết hợp quan sát đường dây.
+
+\subsection{Cấp điện lần đầu}
+\label{sec:capdien}
+
+Nguyên tắc là cấp từng nhánh, từ phần ít rủi ro nhất. Phần 220 VAC phải được giảng viên hoặc người có chuyên môn điện kiểm tra trước khi đóng.
+
+\begin{enumerate}
+\item Giữ nguyên trạng thái tháo relay. Tháo khỏi X1 mọi dây số 100, trừ dây từ G1 ở cọc 1; bọc cách điện các đầu dây đã tháo. Đóng QF1. Đo dây 100 so với dây 0: phải khoảng 24 V. Cắt QF1.
+\item Lắp lại dây tới PLC (X1:2) và dây ra cánh tủ (X1:4), đóng QF1. PLC sáng đèn. Nhấn từng nút và quan sát đèn I0.0, I0.1, I0.2.
+\item Cắt QF1, lắp dây nâu của ba cảm biến và dây của SQ1, đóng lại. Đưa hộp qua từng cảm biến, quan sát đèn I0.3, I0.4, I0.5. Gạt SQ1 bằng tay, quan sát I0.6.
+\item Cắt QF1, lắp KA1 và KA2 vào đế, chưa nối dây X1:3. Đóng lại, bật Q0.5 rồi Q0.4 bằng bảng theo dõi trong TIA Portal. Nghe tiếng relay và kiểm tra S3 làm cả hai relay nhả.
+\item Cắt QF1, tháo dây 121 khỏi driver và bọc đầu dây, tháo động cơ băng tải và servo, rồi lắp dây X1:3. Bật Q0.5, đo lại 5,0 V tại ngõ ra G2. Bật Q0.4, đo lại 12,0 V tại ngõ ra G3.
+\item Cắt QF1, nối servo và động cơ băng tải. Thử từng cơ cấu riêng.
+\item Cắt QF1, kiểm tra công tắc gạt của driver, nối động cơ bước, lắp lại dây 121. Đưa đầu dập về giữa hành trình bằng tay trước khi đóng điện. Chạy thử với số xung nhỏ và tốc độ thấp.
+\end{enumerate}
+
+Sau mỗi bước, nếu 24 V sụt hoặc đèn của G1 nhấp nháy thì cắt QF1 ngay. Nhánh vừa nối thêm là nơi kiểm tra đầu tiên.
+
+\section{Yêu cầu công nghệ đối với điều khiển}
+\label{sec:quytrinh}
+
+Mục này mô tả quy trình mà hệ thống phải thực hiện. Đây là đầu bài cho phần lập trình, chưa phải chương trình. Trình tự chung ở Hình \ref{fig:luudo}.
+
+\begin{figure}[H]\centering
+\resizebox{!}{0.74\textheight}{%
+\begin{tikzpicture}[node distance=6mm]
+\node[dau](a){Nhấn START, dừng khẩn đã nhả};
+\node[buoc,below=of a](b){Cấp điện động lực};
+\node[dk,below=of b](c){Động lực có điện\\trong 1 giây?};
+\node[buoc,below=of c](d){Đưa đầu dập về gốc,\\tay gạt về vị trí nghỉ};
+\node[buoc,below=10mm of d](e){Chạy băng tải, chờ hộp};
+\node[dk,below=of e](f){B1 thấy hộp?};
+\node[buoc,below=of f](g){Ghi nhận loại hộp theo B2};
+\node[dk,below=of g](h){Đúng loại\\đang chọn?};
+\node[buoc,below=12mm of h,xshift=-34mm](i){Chạy băng đến khi B3 thấy hộp, dừng băng};
+\node[buoc,below=of i](j){Dập theo hành trình của loại hộp, giữ 0,5 giây, về gốc};
+\node[buoc,below=of j](k){Đếm hộp đạt, chạy băng đưa hộp ra máng thành phẩm};
+\node[buoc,below=12mm of h,xshift=34mm](l){Chạy băng đủ 104 mm từ lúc B1 thấy hộp, dừng băng};
+\node[buoc,below=of l](m){Tay gạt quay $29^\circ$\\rồi về vị trí nghỉ};
+\node[buoc](n) at (k-|m) {Đếm hộp loại};
+\node[buoc,right=20mm of c,text width=34mm](x){Cắt động lực, báo lỗi};
+\draw[mt](a)--(b);\draw[mt](b)--(c);
+\draw[mt](c)--node[right]{có}(d);\draw[mt](c)--node[above]{không}(x);
+\draw[mt](d)--(e);\draw[mt](e)--(f);
+\draw[mt](f)--node[right]{có}(g);\draw[mt](g)--(h);
+\draw[mt](h.west)-|node[above,pos=0.25]{đúng}(i.north);
+\draw[mt](h.east)-|node[above,pos=0.25]{sai}(l.north);
+\draw[mt](i)--(j);\draw[mt](j)--(k);\draw[mt](l)--(m);\draw[mt](m)--(n);
+\draw[mt](f.west)--node[above]{không}++(-20mm,0)|-(e.west);
+\coordinate(t) at ($(k.south)+(0,-7mm)$);
+\coordinate(p) at ($(n.east)+(9mm,0)$);
+\draw[mt](k.south)--(t)-|(p)|-($(d.south)!0.5!(e.north)$);
+\draw(n.south)--(n.south|-t);
+\end{tikzpicture}}
+\caption{Lưu đồ công nghệ ở chế độ tự động}\label{fig:luudo}
+\end{figure}
+
+\subsection{Chế độ và lựa chọn của người vận hành}
+
+Hệ thống có hai chế độ. Ở chế độ tự động, máy chạy theo lưu đồ Hình \ref{fig:luudo}. Ở chế độ bằng tay, từng cơ cấu được thử riêng khi chỉnh máy. Người vận hành còn chọn loại hộp đạt là hộp thấp hoặc hộp cao. Hai lựa chọn này đặt từ giao diện giám sát vì cánh tủ chỉ có ba nút nhấn.
+
+\subsection{Lưu đồ công nghệ}
+
+Lưu đồ Hình \ref{fig:luudo} dựa trên giả thiết mỗi lúc chỉ có một hộp trên băng. Nếu đặt hộp thứ hai khi hộp trước chưa ra khỏi băng, hệ thống có thể bỏ sót hoặc nhận nhầm. Người vận hành phải chờ hộp trước ra máng.
+
+\subsection{Các trạng thái và điều kiện chuyển}
+
+Bảng \ref{tab:trangthai} liệt kê các trạng thái công nghệ và hoạt động tương ứng.
+
+\begin{longtable}{|c|p{2.8cm}|p{5.6cm}|p{4.9cm}|}
+\caption{Trạng thái công nghệ và điều kiện chuyển}\label{tab:trangthai}\\
+\hline
+\dongdau \textbf{Mã} & \textbf{Trạng thái} & \textbf{Hoạt động} & \textbf{Điều kiện chuyển}\\\hline
+\endfirsthead
+\hline
+\dongdau \textbf{Mã} & \textbf{Trạng thái} & \textbf{Hoạt động} & \textbf{Điều kiện chuyển}\\\hline
+\endhead
+0 & Dừng & Mọi ngõ ra tắt & Nhấn START, I0.1 = 1, I0.2 = 1: sang 10\\\hline
+10 & Cấp động lực & Q0.5 = 1 & I0.7 = 1: sang 20; quá 1 giây: sang 90\\\hline
+20 & Về gốc & Trục dập chạy lên chậm đến khi I0.6 = 0, lùi 1 đến 2 mm, lấy làm điểm 0; tay gạt về nghỉ & Xong: sang 30; quá thời gian: sang 90\\\hline
+30 & Chờ hộp & Q0.4 = 1; ghi nhận B2 trong suốt thời gian B1 = 1 & Đã xác định loại hộp: sang 40\\\hline
+40 & Phân loại & So loại hộp với lựa chọn & Đúng: sang 50; sai: sang 70\\\hline
+50 & Đưa đến đầu dập & Băng chạy & B3 = 1: dừng băng, sang 60; quá thời gian: sang 90\\\hline
+60 & Dập logo & Xuống 1210 xung (hộp thấp) hoặc 573 xung (hộp cao), giữ 0,5 giây, về 0, chạy băng đưa hộp ra & B3 = 0: sang 30\\\hline
+70 & Đưa đến tay gạt & Băng chạy tới khi mép trước hộp đi đủ 104 mm kể từ tia B1 rồi dừng & Đủ thời gian: sang 80\\\hline
+80 & Gạt hộp & Tay gạt quay $29^\circ$, giữ, về nghỉ & Xong: sang 30\\\hline
+90 & Lỗi & Tắt băng và động lực, báo lỗi & Đã xử lý, nhấn START: sang 10\\\hline
+\end{longtable}
+
+Từ mọi trạng thái, nhấn dừng khẩn (I0.2 = 0) thì xóa Q0.5, Q0.4, dừng trục và về trạng thái 0. Nhấn STOP (I0.1 = 0) thì dừng băng và trục, cũng về trạng thái 0.
+
+Thời gian chạy băng ở trạng thái 70 phụ thuộc tốc độ băng $v$:
+\begin{equation}
+T = \frac{104}{v}
+\label{eq:tgat}
+\end{equation}
+với $v$ tính bằng mm/s và mốc thời gian là lúc mép trước của hộp chạm tia B1. \canbosung{tốc độ băng tải đo được và thời gian T sau khi chỉnh}
+
+\section{Chương trình điều khiển}
+\label{sec:chuongtrinh}
+
+\canbosung{chương trình PLC S7-1200: cấu hình phần cứng, bảng tag, cấu trúc khối và nội dung chương trình viết theo yêu cầu công nghệ ở mục trên}
+
+\section{Giao diện giám sát}
+\label{sec:giaodien}
+
+\canbosung{giao diện giám sát, điều khiển: phần mềm hoặc màn hình sử dụng, ảnh các màn hình và bảng liên kết biến}
+
+\section{Kết luận chương 3}
+
+Chương 3 đã trình bày thiết kế tủ từ sơ đồ khối đến cầu đấu qua bảy tờ bản vẽ. Mạch dừng khẩn cắt nguồn ngõ ra và làm relay KA2 nhả nên không phụ thuộc chương trình; điểm yếu là một tiếp điểm của KA2 chưa được giám sát. Danh sách 35 số dây, bảng cầu đấu và 17 phép đo nguội là căn cứ để thi công và kiểm tra. Yêu cầu công nghệ đã được mô tả thành 10 trạng thái. Phần chương trình, giao diện và ảnh thi công còn phải bổ sung.

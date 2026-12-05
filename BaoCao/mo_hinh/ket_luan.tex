@@ -1,0 +1,22 @@
+\chuongkhongso{KẾT LUẬN VÀ KIẾN NGHỊ}
+\addsec*{Kết quả đạt được}
+Đồ án đã hoàn thành phần thiết kế của mô hình phân loại và in logo hộp bánh, gồm:
+\begin{itemize}
+\item Phân tích bài toán, đặt yêu cầu kỹ thuật và so sánh phương án cho từng chức năng. Kết quả chọn hai cảm biến ở hai độ cao, trục dập dùng động cơ bước với bánh răng -- thanh răng, tay gạt servo và thanh dẫn hướng thụ động.
+\item Tính toán bộ truyền mô-đun 1,5 với 16 răng, hành trình 57~mm (1210 xung) cho hộp thấp và 27~mm (573 xung) cho hộp cao; kiểm tra lực dập, bền răng, lực gạt, điều kiện trượt trên thanh dẫn hướng $38^\circ$ và máng dốc $32^\circ$.
+\item Mô hình 3D hoàn chỉnh, 27 tệp STL để in, thông số in đề nghị và trình tự lắp ráp.
+\item Sơ đồ khối, sơ đồ mạch động lực và điều khiển cùng bảng địa chỉ vào ra.
+\item Lưu đồ vận hành cho chế độ tự động và bằng tay, kế hoạch thử nghiệm với tiêu chí đánh giá.
+\end{itemize}
+
+\addsec*{Hạn chế}
+Bản báo cáo này chưa có số liệu chạy thử. Vận tốc băng, lực dập, thời gian chu kỳ và tỉ lệ phân loại đúng đều chưa đo. Chương trình PLC và giao diện HMI chưa có. Một số giá trị như độ cứng lò xo, mô-men động cơ, hệ số ma sát được giả định để tính toán. Về thiết kế, mô hình còn cấp hộp bằng tay, xử lý từng hộp một và trục dập không tự hãm.
+\canbosung{cập nhật kết quả thi công, kết quả thử nghiệm và mức độ hoàn thành so với mục tiêu}
+
+\addsec*{Kiến nghị}
+\begin{itemize}
+\item Hoàn thiện thi công và thực hiện đủ mười phép thử ở chương~4 trước khi thay đổi thiết kế, để các cải tiến dựa trên số liệu.
+\item Ưu tiên bổ sung cơ cấu cấp hộp tự động và lò xo cân bằng cho trục dập.
+\item Thêm encoder cho băng tải để cho phép nhiều hộp cùng lúc trên băng.
+\item Nghiên cứu đo chiều cao liên tục để tự tính hành trình dập cho cỡ hộp bất kỳ.
+\end{itemize}

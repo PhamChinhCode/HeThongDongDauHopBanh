@@ -1,0 +1,301 @@
+\chapter{TỔNG QUAN VỀ HỆ THỐNG}
+\section{Tổng quan về đề tài}\label{sec:baitoan}
+\subsection{Đặt vấn đề}
+Một cơ sở làm bánh thường bán cùng lúc nhiều quy cách hộp. Hộp của các quy cách có thể giống nhau về mặt đáy, màu sắc, chỉ khác chiều cao theo số lớp bánh bên trong. Khi các hộp này đi chung một đường ra khỏi khâu đóng nắp, cần có người đứng chọn riêng từng loại rồi đóng dấu nhãn hiệu. Công việc không nặng nhưng liên tục, và lỗi chỉ lộ ra khi hàng đã vào thùng.
+
+Với sản lượng lớn, nhà máy giải quyết bằng các máy chuyên dụng. Những máy này có giá cao, chiếm chỗ và thường được đặt làm riêng cho từng dây chuyền. Khoảng trống nằm ở quy mô nhỏ: cần một hệ thống gọn, đổi được cỡ hộp, dùng linh kiện dễ mua. Mô hình của đồ án được xây dựng theo hướng đó.
+
+\subsection{Mục đích và ý nghĩa}
+Mục đích của đồ án là làm ra một mô hình chạy được cả chuỗi vận chuyển, nhận biết, in logo và tách dòng, qua đó kiểm chứng các tính toán cơ khí và trình tự điều khiển. Đồ án có ý nghĩa ở ba mặt:
+\begin{itemize}
+\item \textbf{Học tập:} vận dụng các môn cơ ứng dụng, cảm biến, truyền động điện và PLC vào cùng một sản phẩm; mô hình có thể dùng lại làm thiết bị thực hành.
+\item \textbf{Kỹ thuật:} thử phương án cụm dập nhẹ dùng bánh răng -- thanh răng in 3D và phương án tách hộp đạt bằng thanh dẫn hướng không cần động cơ.
+\item \textbf{Ứng dụng:} cấu trúc của mô hình mở rộng được cho các sản phẩm dạng hộp khác như mỹ phẩm, dược phẩm, quà tặng bằng cách đổi con dấu và chỉnh độ cao cụm dập.
+\end{itemize}
+
+\subsection{Mô tả bài toán}
+Đầu vào của hệ thống là các hộp bánh đã đóng nắp, có cùng tiết diện đáy nhưng khác chiều cao. Người vận hành chọn trước cỡ hộp cần in logo. Hệ thống phải làm ba việc với mỗi hộp: xác định hộp thuộc cỡ nào, loại hộp không đúng cỡ đã chọn ra khỏi dòng sản phẩm, và dập logo lên nắp các hộp còn lại trước khi đưa về khay chứa.
+
+Trong mô hình, hộp có đáy vuông 70 $\times$ 70~mm, góc bo bán kính 10~mm và gồm hai cỡ: hộp thấp cao 35~mm, hộp cao 65~mm. Hai cỡ khác nhau đúng 30~mm, đủ lớn để phân biệt bằng cảm biến thông thường, nhưng cũng đủ lớn để cụm dập không thể dùng một hành trình cố định cho cả hai cỡ. Đây là điểm kỹ thuật chính của bài toán: kết quả nhận biết chiều cao không chỉ quyết định hướng đi của hộp mà còn quyết định hành trình dập.
+
+Các khó khăn cần giải quyết gồm:
+\begin{itemize}
+\item Hộp đặt bằng tay nên vị trí ngang trên băng và thời điểm vào băng không cố định.
+\item Đầu dập phải chạm nắp hộp với lực vừa đủ. Thiếu hành trình thì mất nét, thừa hành trình thì làm hỏng hộp hoặc kẹt động cơ.
+\item Hộp phải đứng yên và nằm trong vùng dập khi đầu dập đi xuống.
+\item Hộp rời băng sang hai hướng ra khác nhau mà không cần thêm nhiều cơ cấu chấp hành.
+\end{itemize}
+
+\section{Các hệ thống phân loại và in nhãn trong thực tế}
+\subsection{Cấu trúc chung của hệ thống phân loại trên băng tải}
+Phần lớn hệ thống phân loại trên băng tải có năm khâu: cấp sản phẩm, vận chuyển, nhận biết, xử lý tín hiệu và tách dòng. Bảng~\ref{tab:nam_khau} đối chiếu năm khâu này với mô hình của đồ án. Khâu in logo được chèn giữa hai khâu tách dòng: hộp sai cỡ được tách trước khi tới đầu dập, nên đầu dập chỉ gặp hộp cần in.
+
+\begin{table}[!htb]
+\caption{Các khâu của hệ thống phân loại và giải pháp trong mô hình}\label{tab:nam_khau}
+\begin{tabularx}{\textwidth}{|p{2.6cm}|Y|Y|}
+\hline\dongdau \textbf{Khâu} & \textbf{Nhiệm vụ} & \textbf{Trong mô hình}\\\hline
+Cấp sản phẩm & Đưa từng hộp vào băng với khoảng cách kiểm soát được & Người vận hành đặt từng hộp\\\hline
+Vận chuyển & Di chuyển hộp qua các vị trí làm việc & Băng tải dài 600~mm, động cơ một chiều có hộp giảm tốc\\\hline
+Nhận biết & Phát hiện hộp và xác định cỡ hộp & Hai cảm biến hồng ngoại đặt ở hai độ cao\\\hline
+Xử lý & Quyết định hộp được dập hay bị loại & PLC S7-1200\\\hline
+In logo & Dập dấu lên nắp hộp đúng cỡ & Động cơ bước, bánh răng -- thanh răng\\\hline
+Tách dòng & Đưa hộp vào hai khay riêng & Tay gạt servo cho hộp loại, thanh dẫn hướng cố định cho hộp đạt\\\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Các kiểu cơ cấu tách dòng}\label{sec:tachdong}
+Cơ cấu tách dòng quyết định tốc độ và hình dạng của cả hệ thống. Các kiểu thường gặp trong kho hàng và nhà máy được vẽ trên Hình~\ref{fig:tachdong}.
+
+\begin{figure}[!htb]\centering\setstretch{1}
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=1cm,h/.style={draw,fill=black!12}]
+\foreach \x/\y in {0/0,8.2/0,0/-4.6,8.2/-4.6}{\draw(\x,\y)--(\x+7,\y)(\x,\y+1.5)--(\x+7,\y+1.5);\draw[mt](\x+0.1,\y+0.75)--(\x+0.8,\y+0.75);}
+% a pusher
+\draw[h](1.2,0.35)rectangle(2,1.15);\draw[h](3.9,-0.9)rectangle(4.7,-0.1);
+\draw[fill=black!45](3.8,1.6)rectangle(4.8,1.75);\draw[thick](4.3,1.75)--(4.3,2.15);\draw(4.05,2.15)rectangle(4.55,2.75);\draw[mt](4.3,1.5)--(4.3,0.1);\node[right] at (4.6,2.45){xy lanh};
+\node at (3.5,-1.35){a) Thanh đẩy};
+% b arm
+\begin{scope}[shift={(8.2,0)}]\draw[h](1.2,0.35)rectangle(2,1.15);\fill(3.2,1.7)circle(2.5pt);\draw[line width=2pt](3.2,1.7)--(5.1,0.1);\draw[dashed](3.2,1.7)--(5.7,1.7);\draw[{Latex}-](4.6,0.6)arc(-38:0:1.75);
+\draw[h,rotate around={-40:(3.2,-0.4)}](2.8,-0.8)rectangle(3.6,0);\node[above] at (3.2,1.75){trục quay};\node at (3.5,-1.35){b) Tay gạt};\end{scope}
+% c popup wheels
+\begin{scope}[shift={(0,-4.6)}]\draw[h](1.2,0.35)rectangle(2,1.15);\foreach \x in {3.3,3.8,4.3}\foreach \y in {0.3,0.75,1.2}\draw[line width=2.2pt,rotate around={-45:(\x,\y)}](\x-0.13,\y)--(\x+0.13,\y);
+\draw[mt](4.6,0.3)--(5.5,-0.6);\draw[h,rotate around={-45:(5.9,-0.75)}](5.5,-1.1)rectangle(6.3,-0.35);\node at (3.2,-1.35){c) Con lăn trồi};\end{scope}
+% d fixed guide
+\begin{scope}[shift={(8.2,-4.6)}]\draw[h](1.2,0.35)rectangle(2,1.15);\draw[line width=2pt](3,1.6)--(5.2,-0.1);\draw[mt](2.1,0.75)--(3.2,0.75)--(4.1,-0.6);\draw[h,rotate around={-38:(4.4,-0.75)}](4.05,-1.1)rectangle(4.85,-0.35);\node at (1.6,-1.35){d) Thanh dẫn hướng cố định};\end{scope}
+\end{tikzpicture}
+\caption{Một số cơ cấu tách dòng, nhìn từ trên xuống; mũi tên ở đầu băng là chiều chạy}\label{fig:tachdong}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Thanh đẩy:} đặt bên hông băng, đẩy vật ra theo phương vuông góc khi vật tới điểm chia. Cơ cấu đơn giản nhưng va đập mạnh với hàng dễ vỡ.
+\item \textbf{Tay gạt:} một cánh quay chắn ngang băng, vừa đẩy vừa dẫn vật ra. Cần khoảng cách đủ lớn giữa các vật.
+\item \textbf{Con lăn trồi:} hàng con lăn nằm dưới mặt băng, nhô lên và hướng vật sang nhánh. Phù hợp với hộp cứng, đáy phẳng.
+\item \textbf{Guốc trượt, băng chéo:} nhiều phần tử nhỏ chạy cùng băng và đẩy vật sang bên, dùng cho trung tâm phân phối lớn.
+\item \textbf{Thanh dẫn hướng cố định:} không có phần tử chuyển động, chỉ dùng khi mọi vật tới đó đều đi một hướng.
+\end{itemize}
+
+Theo tạp chí Modern Materials Handling, thanh đẩy và tay gạt thuộc nhóm tốc độ thấp, dưới khoảng 30 thùng mỗi phút; nhóm trung bình từ 30 đến 200 vật mỗi phút; guốc trượt và băng chéo thuộc nhóm cao hơn \cite{mmhsort}. Mô hình xử lý từng hộp một nên nhóm tốc độ thấp là đủ.
+
+\begin{figure}[!htb]\centering
+\choanh{ảnh băng tải phân loại hộp trong nhà máy hoặc kho hàng, ghi nguồn ảnh}
+\caption{Băng tải phân loại trong thực tế}\label{fig:anh_bangtai}
+\end{figure}
+
+\subsection{Các phương pháp nhận biết chiều cao}\label{sec:pp_phanloai}
+\textbf{\textit{a) Cảm biến phát hiện đặt ở nhiều độ cao}}
+
+Nguyên lý là đặt các cảm biến có ngõ ra đóng/cắt ở những độ cao khác nhau bên cạnh băng tải. Với $n$ cỡ hộp cần $n$ ngưỡng, kể cả ngưỡng phát hiện có hộp. Hộp thấp chỉ che cảm biến dưới, hộp cao che cả hai. Cách này rẻ, xử lý đơn giản và không cần tính toán trong bộ điều khiển. Nhược điểm là không cho biết giá trị chiều cao, và mỗi lần đổi cỡ phải chỉnh lại vị trí cảm biến.
+
+Cảm biến có thể là loại thu phát độc lập, loại phản xạ gương hoặc loại phản xạ khuếch tán. Loại khuếch tán chỉ cần lắp ở một phía băng nhưng khoảng phát hiện thay đổi theo màu và độ bóng của vật. Loại có triệt nền dùng phép đo tam giác nên ít bị ảnh hưởng hơn \cite{bgs}.
+
+\textbf{\textit{b) Cảm biến đo khoảng cách từ trên xuống}}
+
+Một cảm biến siêu âm hoặc laser gắn phía trên băng đo khoảng cách $d$ tới nắp hộp. Nếu cảm biến cách mặt băng $h_c$ thì chiều cao hộp là $H=h_c-d$. Phương pháp này phân biệt được nhiều cỡ bằng cách đổi ngưỡng trong chương trình và có thể dùng trực tiếp $H$ để tính hành trình dập. Đổi lại, cảm biến đắt hơn, cần ngõ vào tương tự hoặc truyền thông, và tín hiệu ở mép hộp cần được lọc.
+
+\textbf{\textit{c) Xử lý ảnh}}
+
+Camera đặt cạnh băng cho phép xác định chiều cao, hướng xoay, màu sắc và cả lỗi in. Đây là phương pháp linh hoạt nhất nhưng cần chiếu sáng ổn định, máy tính xử lý và thời gian hiệu chuẩn. Với bài toán chỉ có hai cỡ hộp, chi phí và độ phức tạp của camera không tương xứng.
+
+\textbf{\textit{d) Cữ cơ khí}}
+
+Một thanh ngang đặt cao hơn hộp thấp và thấp hơn hộp cao có thể tự gạt hộp cao sang bên khi băng chạy. Cách này không cần cảm biến nhưng không đổi được cỡ hộp cần chọn bằng lệnh, dễ làm xước hộp và không cung cấp thông tin cho khâu dập. Bảng~\ref{tab:ss_caodo} tóm tắt các phương pháp.
+
+\begin{table}[!htb]
+\caption{So sánh các phương pháp nhận biết chiều cao hộp}\label{tab:ss_caodo}
+\begin{tabularx}{\textwidth}{|p{3cm}|Y|Y|p{2.6cm}|}
+\hline\dongdau \textbf{Phương pháp} & \textbf{Ưu điểm} & \textbf{Nhược điểm} & \textbf{Phù hợp}\\\hline
+Nhiều cảm biến đóng/cắt & Đơn giản, đáp ứng nhanh, ngõ vào số & Số cỡ bị giới hạn bởi số cảm biến & Hai, ba cỡ cố định\\\hline
+Đo khoảng cách & Biết giá trị chiều cao & Cần ngõ vào tương tự, lọc tín hiệu & Nhiều cỡ, đổi cỡ thường xuyên\\\hline
+Xử lý ảnh & Nhiều thông tin, kiểm tra được chất lượng in & Phức tạp, cần chiếu sáng & Dây chuyền cần kiểm tra ngoại quan\\\hline
+Cữ cơ khí & Không cần điện & Không đổi cỡ bằng lệnh & Một cỡ cố định\\\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Các phương pháp đưa logo lên hộp}\label{sec:pp_in}
+\textbf{\textit{a) Dập dấu mực trực tiếp}}
+
+Con dấu có bề mặt nổi được thấm mực rồi ép lên hộp, giống nguyên lý con dấu văn phòng. Cơ cấu chỉ cần một chuyển động tịnh tiến. Chất lượng dấu phụ thuộc vào lượng mực, lực ép và độ song song giữa mặt dấu và nắp hộp. Nội dung in cố định theo con dấu.
+
+\textbf{\textit{b) In tampon}}
+
+Mực nằm trong phần lõm của bản khắc, được đầu silicone mềm nhấc lên rồi ép sang vật cần in \cite{padprint}. Nhờ đầu silicone biến dạng, phương pháp này in được trên mặt cong. Đổi lại, máy cần hai chuyển động (giữa bản khắc và vật) cùng cơ cấu gạt mực, phức tạp hơn nhiều so với dập trực tiếp.
+
+\textbf{\textit{c) In phun}}
+
+Đầu phun không chạm vào sản phẩm và nội dung in thay đổi được theo từng hộp. Hai nhóm phổ biến là phun liên tục và phun nhiệt. Phương pháp này phù hợp với hạn sử dụng, mã lô, mã vạch. Đầu phun công nghiệp đắt và cần bảo dưỡng, vượt phạm vi của mô hình.
+
+\textbf{\textit{d) Dập nóng và khắc laser}}
+
+Dập nóng dùng khuôn được gia nhiệt ép qua lớp màng màu. Khuôn bền và chi phí đầu tư ban đầu thấp, phù hợp nội dung cố định, nhưng phải dừng máy để thay khuôn hoặc thay cuộn màng \cite{videojet}. Khắc laser không dùng mực nhưng cần che chắn bức xạ và hút khói. Cả hai phương pháp đều thêm nguy cơ bỏng hoặc tổn thương mắt, không phù hợp với mô hình đặt trong phòng học.
+
+\begin{table}[!htb]
+\caption{So sánh các phương pháp in logo}\label{tab:ss_in}
+\begin{tabularx}{\textwidth}{|p{2.7cm}|p{2.8cm}|Y|Y|}
+\hline\dongdau \textbf{Phương pháp} & \textbf{Đổi nội dung} & \textbf{Cơ cấu cần có} & \textbf{Hạn chế với mô hình}\\\hline
+Dập dấu mực & Thay con dấu & Một trục tịnh tiến & Phải cấp mực định kỳ\\\hline
+In tampon & Thay bản khắc & Hai trục và bộ gạt mực & Cơ cấu phức tạp\\\hline
+In phun & Bằng phần mềm & Giữ khoảng cách, vận tốc ổn định & Đầu phun đắt\\\hline
+Dập nóng & Thay khuôn & Một trục và bộ gia nhiệt, cấp màng & Nguy cơ bỏng\\\hline
+Khắc laser & Bằng phần mềm & Nguồn laser, che chắn, hút khói & Yêu cầu an toàn cao\\\hline
+\end{tabularx}
+\end{table}
+
+Từ Bảng~\ref{tab:ss_in}, dập dấu mực trực tiếp được chọn vì chỉ cần một trục chuyển động, an toàn và vẫn thể hiện đủ bài toán định vị hộp, điều khiển hành trình và kiểm soát lực ép. Con dấu được in bằng nhựa dẻo TPU để tự ép sát vào mặt nắp.
+
+\begin{figure}[!htb]\centering
+\choanh{ảnh máy in hoặc máy dập logo lên hộp trong thực tế, ghi nguồn ảnh}
+\caption{Thiết bị in nhãn hiệu lên bao bì trong thực tế}\label{fig:anh_in}
+\end{figure}
+
+\subsection{Một số đề tài đã thực hiện trong nước}
+Thư viện số của Trường Đại học Bà Rịa -- Vũng Tàu có đồ án về hệ thống phân loại sản phẩm theo chiều cao dùng PLC S7-300, giám sát bằng TIA Portal \cite{bvu}. Nhóm tác giả Trường Đại học Kỹ thuật -- Công nghệ Cần Thơ chế tạo robot SCARA song song phân loại sản phẩm theo màu sắc và hình dáng bằng xử lý ảnh \cite{ctut}. Các công trình này tập trung vào khâu phân loại. Đồ án kế thừa cách phân loại trên băng tải và bổ sung khâu dập logo có hành trình thay đổi theo chiều cao hộp vừa nhận biết.
+
+\section{Cơ sở lý thuyết}\label{sec:lythuyet}
+Mục này nêu các quan hệ vật lý và nguyên lý thiết bị được dùng khi tính toán. Việc thay số cho mô hình được thực hiện ở mục~\ref{sec:tinhtoan}.
+
+\subsection{Băng tải và truyền động bằng ma sát}
+Băng tải đai gồm tang chủ động, tang bị động, dây băng và tấm đỡ. Nếu dây không trượt trên tang thì vận tốc băng là:
+\begin{equation}\label{eq:vbang}
+v=\frac{\pi D\,n}{60},
+\end{equation}
+với $D$ là đường kính tang tính cả chiều dày băng (mm), $n$ là tốc độ tang (vòng/phút) và $v$ tính bằng mm/s.
+
+Dây băng được kéo nhờ ma sát trên cung ôm $\varphi$ (rad). Theo công thức Euler \cite{capstan}, dây chưa trượt khi lực căng nhánh kéo $F_1$ và nhánh chùng $F_2$ thỏa mãn:
+\begin{equation}\label{eq:euler}
+\frac{F_1}{F_2}\le e^{\mu_d\varphi},\qquad F_k=F_1-F_2,
+\end{equation}
+trong đó $\mu_d$ là hệ số ma sát giữa băng và tang, $F_k$ là lực kéo có ích. Muốn tăng lực kéo có thể căng băng hơn, tăng góc ôm hoặc bọc nhám tang. Công suất cần ở tang là $P=F_k v$.
+
+Hộp đi theo băng nhờ ma sát nghỉ. Khi băng tăng hoặc giảm tốc, hộp không trượt nếu gia tốc $a\le\mu g$. Điều kiện này giải thích vì sao băng nhẹ nên dừng êm khi cần định vị hộp dưới đầu dập.
+
+\subsection{Cảm biến quang điện}\label{sec:lt_cambien}
+Cảm biến quang phát một chùm sáng và đánh giá lượng sáng nhận về. Ba cách bố trí cơ bản được vẽ trên Hình~\ref{fig:cbquang}. Loại thu phát cho khoảng cách xa và ít phụ thuộc màu, độ bóng của vật. Loại phản xạ gương chỉ cần đi dây một phía. Loại khuếch tán lấy chính vật làm mặt phản xạ, nên lắp gọn nhất nhưng khoảng phát hiện thay đổi theo bề mặt vật \cite{omronguide}.
+
+\begin{figure}[!htb]\centering\setstretch{1}
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=1cm,c/.style={draw,minimum width=13mm,minimum height=9mm,align=center},v/.style={draw,fill=black!15,minimum width=8mm,minimum height=13mm}]
+\node[c](a) at (0,0){Phát};\node[c](b) at (6,0){Thu};\node[v](x) at (3,0){};\draw[mt](a)--(x);\draw[mt,dashed](x)--(b);\node[right] at (7.2,0){a) Thu phát độc lập: vật chắn tia};
+\node[c](a2) at (0,-1.9){Phát\\Thu};\node[draw,minimum width=2mm,minimum height=11mm,fill=black!40](g) at (6,-1.9){};\node[v](y) at (3,-1.9){};\draw[mt]($(a2.east)+(0,.2)$)--($(y.west)+(0,.2)$);\draw[mt,dashed]($(y.east)+(0,.2)$)--($(g.west)+(0,.2)$);\draw[mt,dashed]($(g.west)+(0,-.2)$)--($(y.east)+(0,-.2)$);\node[right] at (7.2,-1.9){b) Phản xạ gương: vật chắn tia};
+\node[c](a3) at (0,-3.8){Phát\\Thu};\node[v](z) at (3,-3.8){};\draw[mt]($(a3.east)+(0,.25)$)--($(z.west)+(0,.05)$);\draw[mt]($(z.west)+(0,-.05)$)--($(a3.east)+(0,-.25)$);\node[right] at (7.2,-3.8){c) Khuếch tán: vật phản xạ tia};
+\end{tikzpicture}
+\caption{Ba cách bố trí cảm biến quang}\label{fig:cbquang}
+\end{figure}
+
+Hai đặc tính cần chú ý khi lắp là độ trễ giữa khoảng cách tác động và khoảng cách nhả, và thời gian đáp ứng. Với băng chạy vận tốc $v$, thời gian đáp ứng $t_{cb}$ làm điểm phát hiện lệch một đoạn $v\,t_{cb}$.
+
+\subsection{Truyền động bánh răng -- thanh răng}
+Thanh răng có thể coi là bánh răng có bán kính vô cùng lớn. Khi ăn khớp, vòng chia của bánh răng lăn không trượt trên đường chia của thanh răng, nên chuyển động quay đổi thành tịnh tiến (Hình~\ref{fig:lt_thanhrang}):
+\begin{equation}\label{eq:lt_thanhrang}
+s=\frac{d}{2}\,\theta=\frac{mz}{2}\,\theta,\qquad v_t=\frac{mz}{2}\,\omega,
+\end{equation}
+với $m$ là mô-đun, $z$ là số răng, $\theta$ là góc quay (rad). Lực tác dụng giữa hai mặt răng nghiêng góc áp lực $\alpha$ so với phương chuyển động, nên phân thành hai thành phần:
+\begin{equation}\label{eq:lt_luc}
+F_t=\frac{2M}{d},\qquad F_r=F_t\tan\alpha .
+\end{equation}
+$F_t$ đẩy thanh răng dọc trục, $F_r$ đẩy thanh răng ra xa bánh răng. Vì có $F_r$, thanh răng luôn cần một gối tỳ phía lưng.
+
+\begin{figure}[!htb]\centering\setstretch{1}
+\begin{tikzpicture}[font=\footnotesize,x=1cm,y=1cm]
+\draw(0,0)circle(1.6);\draw[dashed](0,0)circle(1.35);\fill(0,0)circle(2pt);\draw[mt](130:0.75)arc(130:30:0.75);\node at (80:1.02){$M,\ \theta$};
+\foreach \a in {0,30,...,330}\draw(\a:1.2)--(\a:1.6);
+\draw(1.45,-2.3)\foreach \i in {0,...,8}{--++(0,0.12)--++(0.3,0.08)--++(0,0.14)--++(-0.3,0.08)--++(0,0.1)}--++(0.95,0)--++(0,-4.68)--cycle;
+\draw[dashed](1.35,-2.6)--(1.35,2.6);\node[above] at (1.35,2.6){đường chia};
+\draw[mt,very thick](2.05,0.3)--(2.05,-1.5)node[below]{$F_t$};
+\draw[mt,very thick](2.05,0.3)--(3.5,0.3)node[right]{$F_r$};
+\draw(2.6,1.35)circle(0.2)(2.6,-1.6)circle(0.2);\draw[-](2.9,1.35)--(4.4,1.35)node[right]{gối tỳ lưng};\draw(2.9,-1.6)--(4.4,-1.6)node[right]{gối tỳ lưng};
+\draw[{Latex}-{Latex}](0,-1.95)--node[below]{$d/2$}(1.35,-1.95);\draw[dotted](0,0)--(0,-2.1);
+\end{tikzpicture}
+\caption{Bánh răng -- thanh răng và các lực tác dụng lên thanh răng}\label{fig:lt_thanhrang}
+\end{figure}
+
+Bộ truyền này có hiệu suất cao và không tự hãm: tải có thể kéo thanh răng làm bánh răng quay ngược khi động cơ mất điện. Khe hở cạnh răng gây sai lệch khi đảo chiều, nên vị trí làm việc cần được tiếp cận luôn từ một phía.
+
+\subsection{Động cơ bước và định vị vòng hở}
+Rôto của động cơ bước lai có các răng từ hóa, dừng tại vị trí từ trở nhỏ nhất ứng với trạng thái dòng hai pha. Đổi trạng thái dòng theo thứ tự thì rôto nhích từng góc bước, và sai số góc bước không cộng dồn qua nhiều bước \cite{omstep}. Quãng đường của trục dập vì vậy chỉ phụ thuộc số xung đã phát, miễn là động cơ không mất bước.
+
+Mất bước xảy ra khi mô-men tải cộng mô-men quán tính lớn hơn mô-men động cơ ở tốc độ đó:
+\begin{equation}\label{eq:lt_matbuoc}
+M_t+J\frac{d\omega}{dt}>M_{dc}(\omega).
+\end{equation}
+Ba cách phòng tránh là giảm khối lượng phần chuyển động, hạn chế gia tốc và chọn tốc độ ở vùng mô-men còn lớn. Vì không có cảm biến phản hồi, sau khi cấp điện phải có bước về gốc: trục chạy chậm tới khi công tắc gốc tác động, lùi ra một đoạn ngắn rồi lấy điểm đó làm 0.
+
+\subsection{Servo RC}
+Servo RC gồm động cơ một chiều nhỏ, hộp số, chiết áp gắn với trục ra và mạch điều khiển. Mạch so độ rộng xung nhận được với điện áp chiết áp và quay động cơ theo chiều làm giảm sai lệch \cite{rcservo}. Khi tới vị trí, servo tiếp tục giữ nếu có lực ngoài đẩy lệch. Mô-men ghi trên nhãn là mô-men dừng; khi dùng với cánh tay dài $R$, lực lớn nhất ở đầu tay chỉ còn $M_s/R$.
+
+\subsection{Ma sát khô và mặt phẳng nghiêng}
+Lực ma sát nghỉ tự điều chỉnh theo lực tác dụng, tối đa bằng $\mu_n N$. Khi vật đã trượt, lực ma sát có độ lớn $\mu N$ và ngược chiều với vận tốc tương đối, thường $\mu<\mu_n$. Trên mặt phẳng nghiêng góc $\gamma$, vật bắt đầu trượt khi thành phần trọng lực dọc mặt nghiêng vượt ma sát nghỉ cực đại:
+\begin{equation}\label{eq:lt_nghieng}
+mg\sin\gamma>\mu_n mg\cos\gamma\quad\Leftrightarrow\quad \tan\gamma>\mu_n .
+\end{equation}
+Kết quả không phụ thuộc khối lượng, nên hộp rỗng và hộp đầy cùng vật liệu đáy trượt như nhau. Đây là cơ sở để chọn góc máng dốc. Tính chất ``ngược chiều vận tốc tương đối'' được dùng để tính thanh dẫn hướng: băng vẫn chạy dưới đáy hộp trong khi hộp trượt dọc thanh.
+
+\subsection{Lò xo và lực ép của con dấu}
+Trong giới hạn đàn hồi, lò xo nén tuân theo định luật Hooke $F=k\delta$. Các lò xo đặt song song cùng bị nén một đoạn như nhau nên độ cứng cộng lại:
+\begin{equation}\label{eq:lt_loxo}
+F=\Big(\sum_{i=1}^{n}k_i\Big)\delta,\qquad p=\frac{F}{A},
+\end{equation}
+trong đó $A$ là diện tích phần nổi của con dấu và $p$ là áp suất in. Đặt lò xo giữa trục dẫn động và con dấu biến sai lệch vị trí thành sai lệch lực nhỏ. Bố trí bốn lò xo ở bốn góc còn cho con dấu tự xoay nhẹ để áp đều lên nắp.
+
+\subsection{Công nghệ in 3D FDM}
+Máy in FDM nung chảy sợi nhựa, đùn qua đầu phun và đắp thành từng lớp. Phương pháp này hợp với mô hình đơn chiếc vì không cần khuôn. Khi thiết kế chi tiết cần tính đến các đặc điểm sau:
+\begin{itemize}
+\item \textbf{Cơ tính không đều theo hướng:} liên kết giữa các lớp yếu hơn trong mặt lớp \cite{doitpoms}. Chi tiết chịu uốn, chịu kéo nên được đặt sao cho lực nằm trong mặt lớp.
+\item \textbf{Phần nhô ra:} mặt nghiêng quá thoải hoặc nằm ngang không có gì đỡ phải thêm giá đỡ, làm bề mặt xấu đi.
+\item \textbf{Dung sai:} lỗ in thường nhỏ hơn thiết kế, cần chừa khe hở cho trục, vòng bi và đai ốc.
+\item \textbf{Độ đặc:} phần ruột in rỗng một phần để tiết kiệm nhựa; vùng chịu lực như răng và lỗ bắt vít cần nhiều lớp vỏ hoặc in đặc.
+\end{itemize}
+Nhựa PLA cứng và dễ in nhưng mềm ở nhiệt độ cao; PETG dai và chịu nhiệt hơn; TPU đàn hồi như cao su nên hợp làm con dấu.
+
+\subsection{PLC và điều khiển tuần tự}
+PLC đọc ngõ vào, thực hiện chương trình rồi cập nhật ngõ ra, lặp lại liên tục. Quy trình của mô hình là chuỗi bước nối tiếp có rẽ nhánh, nên được mô tả thuận tiện bằng máy trạng thái (Hình~\ref{fig:lt_trangthai}). Mỗi thời điểm chỉ có một trạng thái hoạt động. Mỗi trạng thái quy định ngõ ra nào bật, và chỉ chuyển sang trạng thái khác khi điều kiện chuyển đúng.
+
+\begin{figure}[!htb]\centering\setstretch{1}
+\begin{tikzpicture}[font=\footnotesize,o/.style={draw,rounded corners,align=center,text width=26mm,minimum height=11mm}]
+\node[o](a) at (0,0){Trạng thái $i$\\ngõ ra: băng chạy};
+\node[o](b) at (5.7,0){Trạng thái $i+1$\\ngõ ra: băng dừng};
+\node[o](c) at (11.4,0){Trạng thái $i+2$\\ngõ ra: trục chạy};
+\node[o](e) at (5.7,-2.4){Trạng thái lỗi\\ngõ ra: tắt hết};
+\draw[mt](a)--node[above]{cảm biến = 1}(b);\draw[mt](b)--node[above]{đủ thời gian}(c);
+\draw[mt](a)|-node[pos=0.25,left]{quá thời gian}(e);\draw[mt](c)|-node[pos=0.25,right]{trục báo lỗi}(e);
+\end{tikzpicture}
+\caption{Ví dụ mô tả quy trình bằng máy trạng thái}\label{fig:lt_trangthai}
+\end{figure}
+
+Cách mô tả này có hai lợi ích. Người vận hành biết ngay máy đang chờ điều kiện nào. Mỗi bước có thể kèm thời gian giám sát, nếu quá thời gian mà cảm biến chưa tác động thì máy chuyển sang trạng thái lỗi thay vì chạy mãi.
+
+\section{Quy trình công nghệ của mô hình}\label{sec:quytrinh}
+Trình tự các vị trí theo chiều chạy của băng tải được vẽ trên Hình~\ref{fig:quytrinh}. Hình~\ref{fig:tongthe} là mô hình 3D tổng thể của phiên bản thiết kế hiện tại.
+
+\begin{figure}[!htb]\centering\setstretch{1}
+\begin{tikzpicture}[o/.style={draw,align=center,text width=23mm,minimum height=15mm,font=\footnotesize}]
+\node[o](a) at (0,0){Đặt hộp\\(bằng tay)};
+\node[o](b) at (3.2,0){Nhận biết cỡ\\B1, B2};
+\node[o](c) at (6.4,0){Gạt hộp loại\\tay gạt servo};
+\node[o](d) at (9.6,0){Dập logo\\B3, trục dập};
+\node[o](e) at (12.8,0){Dẫn hướng\\cố định};
+\node[o](f) at (6.4,-2.6){Máng và khay\\hộp loại};
+\node[o](g) at (12.8,-2.6){Máng và khay\\hộp đạt};
+\draw[mt](a)--(b);\draw[mt](b)--(c);\draw[mt](c)--(d);\draw[mt](d)--(e);
+\draw[mt](c)--node[right,font=\footnotesize]{sai cỡ}(f);\draw[mt](e)--(g);
+\draw[mt,dashed](-1.2,1.3)--node[above,font=\footnotesize]{chiều chạy của băng tải}(14,1.3);
+\end{tikzpicture}
+\caption{Trình tự các vị trí công nghệ trên băng tải}\label{fig:quytrinh}
+\end{figure}
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.92\textwidth]{tong_the}
+\caption{Mô hình 3D tổng thể: băng tải chạy từ phía tủ điện (bên phải) sang trái}\label{fig:tongthe}
+\end{figure}
+
+Quy trình gồm các bước sau.
+\begin{enumerate}
+\item Người vận hành chọn cỡ hộp cần in, khởi động máy rồi đặt một hộp lên đầu băng, phía gần tủ điện.
+\item Hộp đi qua cặp cảm biến. Cảm biến thấp B1 báo có hộp, cảm biến cao B2 cho biết hộp thuộc cỡ nào.
+\item Nếu hộp sai cỡ, băng chạy tiếp một quãng xác định rồi dừng, tay gạt đẩy hộp sang máng loại màu vàng.
+\item Nếu hộp đúng cỡ, tay gạt đứng yên, hộp đi qua tới cảm biến vị trí dập B3 thì băng dừng.
+\item Trục dập đi xuống theo hành trình ứng với cỡ hộp, giữ một khoảng ngắn để mực bám rồi trở về.
+\item Băng chạy lại. Thanh dẫn hướng đặt chéo trên băng đẩy hộp đã dập sang máng đạt màu xanh. Hệ thống chờ hộp tiếp theo.
+\end{enumerate}
+
+Điểm đáng chú ý của quy trình là chỉ cần ba cơ cấu chấp hành (băng tải, trục dập, tay gạt) cho bốn việc: vận chuyển, dập, tách hộp loại, tách hộp đạt. Việc thứ tư lấy năng lượng từ chính băng tải nhờ thanh dẫn hướng, còn việc đưa hộp xuống khay dùng trọng lực.
+
+\section{Kết luận chương 1}
+Chương này đã nêu lý do và mục đích của đồ án, khảo sát các cơ cấu tách dòng, phương pháp nhận biết chiều cao và phương pháp in nhãn trong thực tế. Qua so sánh, hai cảm biến đóng/cắt ở hai độ cao và phương pháp dập dấu mực trực tiếp phù hợp với quy mô mô hình. Điểm kỹ thuật chính của bài toán là kết quả nhận biết vừa quyết định hướng đi của hộp vừa quyết định hành trình dập. Phần lý thuyết đã chuẩn bị các quan hệ về băng tải, bánh răng -- thanh răng, động cơ bước, ma sát và lò xo. Cùng với quy trình ở mục~\ref{sec:quytrinh}, đây là cơ sở để đặt yêu cầu kỹ thuật và tính toán ở chương sau.

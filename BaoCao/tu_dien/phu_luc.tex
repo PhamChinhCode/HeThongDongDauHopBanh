@@ -1,0 +1,141 @@
+\renewcommand{\thetable}{PL.\arabic{table}}\setcounter{table}{0}
+\renewcommand{\theHtable}{PL.\arabic{table}}
+\chuongkhongso{PHỤ LỤC}
+
+\addsec{Phụ lục 1. Danh sách dây}
+
+Bảng \ref{tab:dsday} dùng để đeo số và kiểm tra thông mạch. Ký hiệu A1.Q0.0 là chân Q0.0 của PLC A1; X1:3 là cọc 3 của cầu đấu X1; KA2.9 là chân 9 của relay KA2. Mọi điểm trên cùng một hàng phải thông nhau. Dây 0 và PE chỉ gặp nhau qua cầu nối XB1. Dây 151 và 161 không được gộp vào dây 0.
+
+{\small
+\begin{longtable}{|c|p{2.8cm}|p{8.1cm}|p{2.6cm}|}
+\caption{Danh sách 35 số dây}\label{tab:dsday}\\
+\hline
+\dongdau \textbf{Số} & \textbf{Chức năng} & \textbf{Các điểm nối} & \textbf{mm$^2$, màu}\\\hline
+\endfirsthead
+\hline
+\dongdau \textbf{Số} & \textbf{Chức năng} & \textbf{Các điểm nối} & \textbf{mm$^2$, màu}\\\hline
+\endhead
+L0 & Pha vào & Cáp nguồn L -- QF1.1 & 1,5 nâu\\\hline
+N0 & Trung tính vào & Cáp nguồn N -- QF1.3 & 1,5 xanh dương\\\hline
+L1 & Pha sau QF1 & QF1.2 -- G1.L & 1,5 nâu\\\hline
+N1 & Trung tính sau QF1 & QF1.4 -- G1.N & 1,5 xanh dương\\\hline
+PE & Nối đất bảo vệ & Cáp nguồn PE -- vít trên vỏ tủ -- cánh tủ -- G1.PE -- A1.PE -- XB1.1 & 1,5 vàng-xanh\\\hline
+0 & 0 V chung & G1.V$-$ -- X1:5 đến X1:10 -- A1.M -- A1.1M -- A1.3M -- A2.GND -- A2.PUL$-$ -- A2.DIR$-$ -- A2.ENA$-$ -- G2.Vin$-$ -- G3.Vin$-$ -- B1.xanh -- B2.xanh -- B3.xanh -- KA1.13 -- KA2.13 -- V1.A -- V2.A -- R5.2 -- VZ1.A -- XB1.2 & 1,0 đen\\\hline
+100 & +24 V chung & G1.V+ -- X1:1 đến X1:4 -- A1.L+ -- KA2.9 -- KA2.12 -- S1.13 -- S2.11 -- S3.11 -- SQ1.C -- B1.nâu -- B2.nâu -- B3.nâu & 1,0 đỏ\\\hline
+111 & Sau nút dừng khẩn & S3.12 -- A1.3L+ -- A1.I0.2 & 0,5 xanh đậm\\\hline
+121 & Cấp TB6600 & KA2.5 -- A2.VCC & 1,0 đỏ\\\hline
+131 & +24 V sau KA2 & KA2.8 -- KA1.9 -- G2.Vin+ -- A1.I0.7 & 1,0 đỏ\\\hline
+132 & 24 V vào G3 & KA1.5 -- G3.Vin+ & 1,0 đỏ\\\hline
+150 & +5 V servo & G2.Vout+ -- C1.+ -- M3.đỏ & 1,0 cam\\\hline
+151 & Âm 5 V servo & G2.Vout$-$ -- C1.$-$ -- M3.nâu & 1,0 đen\\\hline
+160 & +12 V băng tải & G3.Vout+ -- V3.K -- M1.+ & 1,0 cam\\\hline
+161 & Âm 12 V băng tải & G3.Vout$-$ -- V3.A -- M1.$-$ & 1,0 đen\\\hline
+200 & START & S1.14 -- A1.I0.0 & 0,5 xanh đậm\\\hline
+201 & STOP & S2.12 -- A1.I0.1 & 0,5 xanh đậm\\\hline
+203 & Cảm biến thấp & B1.đen -- A1.I0.3 & 0,3--0,5 tín hiệu\\\hline
+204 & Cảm biến cao & B2.đen -- A1.I0.4 & 0,3--0,5 tín hiệu\\\hline
+205 & Cảm biến dập & B3.đen -- A1.I0.5 & 0,3--0,5 tín hiệu\\\hline
+206 & Công tắc gốc & SQ1.NC -- A1.I0.6 & 0,5 xanh đậm\\\hline
+300 & Xung & A1.Q0.0 -- R1.1 & 0,3--0,5 tín hiệu\\\hline
+310 & Xung sau R1 & R1.2 -- A2.PUL+ & 0,3--0,5 tín hiệu\\\hline
+301 & Chiều & A1.Q0.1 -- R2.1 & 0,3--0,5 tín hiệu\\\hline
+311 & Chiều sau R2 & R2.2 -- A2.DIR+ & 0,3--0,5 tín hiệu\\\hline
+303 & Nhả động cơ & A1.Q0.3 -- R3.1 & 0,3--0,5 tín hiệu\\\hline
+313 & ENA sau R3 & R3.2 -- A2.ENA+ & 0,3--0,5 tín hiệu\\\hline
+302 & PWM 24 V & A1.Q0.2 -- R4.1 & 0,3--0,5 tín hiệu\\\hline
+312 & PWM 5 V & R4.2 -- R5.1 -- VZ1.K -- M3.cam & 0,3--0,5 tín hiệu\\\hline
+304 & Cuộn KA1 & A1.Q0.4 -- KA1.14 -- V1.K & 0,5 xanh đậm\\\hline
+305 & Cuộn KA2 & A1.Q0.5 -- KA2.14 -- V2.K & 0,5 xanh đậm\\\hline
+321 & Cuộn A & A2.A+ -- M2.A+ & 0,5 theo động cơ\\\hline
+322 & Cuộn A & A2.A$-$ -- M2.A$-$ & 0,5 theo động cơ\\\hline
+323 & Cuộn B & A2.B+ -- M2.B+ & 0,5 theo động cơ\\\hline
+324 & Cuộn B & A2.B$-$ -- M2.B$-$ & 0,5 theo động cơ\\\hline
+\end{longtable}}
+
+\addsec{Phụ lục 2. Bảng cầu đấu và dây ra ngoài tủ}
+
+Bảng \ref{tab:caudau} ghi nội dung từng cọc của X1. Bảng \ref{tab:daythang} ghi các dây từ ngoài tủ hoặc cánh tủ đấu thẳng vào thiết bị. Hai bảng dùng kèm Hình \ref{fig:bv7}.
+
+\begin{table}[H]
+\caption{Nối dây tại cầu đấu X1}\label{tab:caudau}
+\small
+\begin{tabularx}{\textwidth}{|c|c|Y|Y|}
+\hline
+\dongdau \textbf{Cọc} & \textbf{Số dây} & \textbf{Vít trên: trong tủ, cánh tủ} & \textbf{Vít dưới: ngoài tủ, vỏ tủ}\\\hline
+1 & 100 & G1 V+ & B1, dây nâu\\\hline
+2 & 100 & PLC, chân L+ & B2, dây nâu\\\hline
+3 & 100 & KA2, chân 9 và 12 & B3, dây nâu\\\hline
+4 & 100 & S1 chân 13, S2 chân 11, S3 chân 11 & SQ1, chân C\\\hline
+5 & 0 & G1 V$-$ & B1, dây xanh dương\\\hline
+6 & 0 & PLC, chân M, 1M, 3M & B2, dây xanh dương\\\hline
+7 & 0 & TB6600, chân GND, PUL$-$, DIR$-$, ENA$-$ & B3, dây xanh dương\\\hline
+8 & 0 & KA1 chân 13, KA2 chân 13 & G3 Vin$-$\\\hline
+9 & 0 & G2 Vin$-$ & XB1, sang vít PE của vỏ tủ\\\hline
+10 & 0 & E1 (R5, VZ1) & --\\\hline
+11, 12 & -- & Dự phòng & --\\\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\caption{Dây đấu thẳng vào thiết bị}\label{tab:daythang}
+\small
+\begin{tabularx}{\textwidth}{|c|Y|Y|}
+\hline
+\dongdau \textbf{Số dây} & \textbf{Đầu ngoài tủ hoặc cánh tủ} & \textbf{Đầu trong tủ}\\\hline
+L0, N0 & Cáp nguồn, dây L và N & QF1 chân 1 và 3\\\hline
+PE & Cáp nguồn, dây PE & Vít nối đất trên vỏ tủ\\\hline
+200 & S1 chân 14 & PLC, I0.0\\\hline
+201 & S2 chân 12 & PLC, I0.1\\\hline
+111 & S3 chân 12 & PLC, 3L+ và I0.2\\\hline
+203 & B1, dây đen & PLC, I0.3\\\hline
+204 & B2, dây đen & PLC, I0.4\\\hline
+205 & B3, dây đen & PLC, I0.5\\\hline
+206 & SQ1, chân NC & PLC, I0.6\\\hline
+132 & G3 Vin+ & KA1 chân 5\\\hline
+150 & Servo, dây đỏ & G2 Vout+\\\hline
+151 & Servo, dây nâu & G2 Vout$-$\\\hline
+312 & Servo, dây cam & E1 (R4, R5, VZ1)\\\hline
+321, 322 & Động cơ bước, cuộn A & TB6600 A+, A$-$\\\hline
+323, 324 & Động cơ bước, cuộn B & TB6600 B+, B$-$\\\hline
+\end{tabularx}
+\end{table}
+
+\addsec{Phụ lục 3. Danh mục thiết bị điện}
+
+Bảng \ref{tab:danhmuc} liệt kê thiết bị theo ký hiệu trên bản vẽ. Cột ghi chú cho biết thiết bị đã có trong mô hình thiết kế hay phải mua thêm so với mô hình ban đầu, không phải biên bản nhận thiết bị.
+
+{\small
+\begin{longtable}{|p{2.1cm}|p{7.85cm}|c|p{3.45cm}|}
+\caption{Danh mục thiết bị điện}\label{tab:danhmuc}\\
+\hline
+\dongdau \textbf{Ký hiệu} & \textbf{Thiết bị} & \textbf{SL} & \textbf{Ghi chú}\\\hline
+\endfirsthead
+\hline
+\dongdau \textbf{Ký hiệu} & \textbf{Thiết bị} & \textbf{SL} & \textbf{Ghi chú}\\\hline
+\endhead
+A1 & PLC S7-1200 CPU 1214C DC/DC/DC, 6ES7214-1AG40-0XB0 & 1 & Có trong mô hình\\\hline
+A2 & Driver động cơ bước TB6600, 9 đến 42 VDC & 1 & Có trong mô hình\\\hline
+G1 & Nguồn tổ ong 220 VAC/24 VDC, 6,5 A & 1 & Xem dòng trên tem, tối thiểu 5 A\\\hline
+QF1 & Aptomat 2P CHINT NXB-63, C10 & 1 & Thay loại C25\\\hline
+KA1, KA2 & Relay MY2N 24 VDC, đế PYF08A & 2 & Có trong mô hình\\\hline
+S1, S2 & Nút nhấn nhả \O{}22: xanh 1NO, đỏ 1NC & 2 & Có trong mô hình\\\hline
+S3 & Nút dừng khẩn \O{}22, tự giữ, 1NC & 1 & Có trong mô hình\\\hline
+B1, B2, B3 & Cảm biến tiệm cận hồng ngoại M18, 6 đến 36 VDC, PNP, NO & 3 & Có trong mô hình\\\hline
+SQ1 & Công tắc hành trình DM1 có cần gạt & 1 & Có trong cụm dập\\\hline
+M1 & Động cơ DC giảm tốc \O{}37, 12 V & 1 & Có trong mô hình\\\hline
+M2 & Động cơ bước $42\times42\times38$ & 1 & Có trong cụm dập\\\hline
+M3 & Servo MG996R & 1 & Có trong cụm tay gạt\\\hline
+G2 & Mạch hạ áp XL4015, đặt ra 5 V & 1 & Mua thêm\\\hline
+G3 & Mạch hạ áp XL4015 có chỉnh dòng, đặt ra 12 V & 1 & Mua thêm, hộp in 3D\\\hline
+R1, R2, R3 & Điện trở 2,2 k$\Omega$, 1/2 W & 3 & Mua thêm\\\hline
+R4, R5 & Điện trở 3,9 k$\Omega$ và 1 k$\Omega$ & 2 & Mua thêm\\\hline
+VZ1 & Diode zener 5,1 V & 1 & Mua thêm\\\hline
+V1, V2 & Diode 1N4007 & 2 & Mua thêm\\\hline
+V3 & Diode 1N5408 & 1 & Mua thêm\\\hline
+C1 & Tụ hóa 1000 $\mu$F/16 V & 1 & Mua thêm\\\hline
+X1 & Cầu đấu 12 cọc bắt vít, từ 10 A, kèm thanh nối cầu & 1 & Có trong mô hình\\\hline
+ & Vỏ tủ $400\times300\times150$ mm & 1 & Có trong mô hình\\\hline
+ & Ray DIN 35 mm, máng dây 25 mm, đầu cos, số dây, ốc siết cáp & 1 bộ & Mua thêm\\\hline
+\end{longtable}}
+
+\canbosung{mã hàng, nhà cung cấp và tình trạng thực tế của từng thiết bị sau khi mua}
