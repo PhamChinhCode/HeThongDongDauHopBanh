@@ -1,0 +1,19 @@
+<section id="phuongan" lang="vi">
+<p class="eyebrow">CHƯƠNG 2 · LỰA CHỌN PHƯƠNG ÁN</p>
+<h2>Các phương án được chọn</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px">
+<div class="card" style="padding:22px 30px"><p class="lbl">Bộ điều khiển</p><p><b>PLC S7-1200</b> thay vì vi điều khiển: nối thẳng thiết bị 24 VDC, gắn ray DIN, theo dõi trực tuyến</p></div>
+<div class="card" style="padding:22px 30px"><p class="lbl">Kiểu ngõ ra</p><p><b>DC/DC/DC transistor</b>: bắt buộc để phát xung và PWM; tải lớn đóng qua relay</p></div>
+<div class="card" style="padding:22px 30px"><p class="lbl">Kiểu cảm biến</p><p><b>PNP</b>, chân 1M nối 0 V: mọi ngõ vào cùng quy ước có điện là 1</p></div>
+<div class="card" style="padding:22px 30px"><p class="lbl">Cấu trúc nguồn</p><p><b>Một nguồn 24 VDC</b>, hạ áp 12 V và 5 V đặt cạnh tải trên mô hình</p></div>
+</div>
+<table class="tbl" style="font-size:26px">
+<tr><th style="width:36%">Phương án dừng khẩn</th><th style="width:32%">Ưu điểm</th><th>Hạn chế</th></tr>
+<tr><td>A. Chỉ đưa nút về ngõ vào PLC</td><td>Ít dây</td><td>Mất tác dụng khi CPU treo</td></tr>
+<tr><td>B. Nút cắt toàn bộ 24 VDC</td><td>Không phụ thuộc chương trình</td><td>Nút chịu dòng lớn, PLC mất điện</td></tr>
+<tr style="background:#DCE7F2"><td><b>C. Cắt nguồn ngõ ra 3L+ (chọn)</b></td><td>Nút chỉ mang ≈ 110 mA, PLC vẫn chạy</td><td>Một kênh, relay thường</td></tr>
+<tr><td>D. Relay an toàn, 2 contactor</td><td>Hai kênh, giám sát tiếp điểm</td><td>Đắt, tốn diện tích</td></tr>
+</table>
+<div class="foot"><p>Lã Thị Thuận · Tủ điều khiển mô hình phân loại và in logo hộp bánh</p><p class="pg"></p></div>
+<aside>Phương án C được chọn cho mô hình học tập: nút dừng khẩn nối tiếp nguồn 3L+ của toàn bộ ngõ ra, nhấn nút thì relay KA2 nhả và cắt động lực mà không cần chương trình. Dòng qua nút chỉ khoảng 110 mA. Dây +24 V sau KA2 được đưa về I0.7 để PLC biết động lực có thật sự bị cắt hay không.</aside>
+</section>

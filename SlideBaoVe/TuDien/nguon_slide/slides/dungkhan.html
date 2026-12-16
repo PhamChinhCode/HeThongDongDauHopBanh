@@ -1,0 +1,18 @@
+<section id="dungkhan" lang="vi">
+<p class="eyebrow">CHƯƠNG 3 · BẢN VẼ TỦ ĐIỆN</p>
+<h2>Mạch nguồn và mạch dừng khẩn</h2>
+<div class="row" style="gap:40px">
+<img class="dia" src="/_blob/b0e69ee086fcdcdf3217d31f3688653f" alt="Bản vẽ tờ 2: mạch nguồn 220 VAC, phân phối 24 VDC và dừng khẩn" style="width:900px;height:620px;border:2px solid #D5D0C4">
+<div class="col" style="gap:0">
+<div class="step in" style="--i:0;flex:0"><p class="n">1</p><p>Nhấn S3: nguồn 3L+ của ngõ ra PLC mất</p></div>
+<x-shape kind="arrow-down" style="width:24px;height:32px;background:#9AA3B2;align-self:center;margin:6px 0"></x-shape>
+<div class="step in" style="--i:1;flex:0"><p class="n">2</p><p>Mọi ngõ ra về 0, KA2 nhả</p></div>
+<x-shape kind="arrow-down" style="width:24px;height:32px;background:#9AA3B2;align-self:center;margin:6px 0"></x-shape>
+<div class="step in" style="--i:2;flex:0"><p class="n">3</p><p>TB6600, G2, G3 mất điện, không phụ thuộc chương trình</p></div>
+<x-shape kind="arrow-down" style="width:24px;height:32px;background:#9AA3B2;align-self:center;margin:6px 0"></x-shape>
+<div class="step in" style="--i:3;flex:0;border-color:#1F5E99"><p class="n">4</p><p>PLC, cảm biến vẫn chạy; nhả S3 phải nhấn START</p></div>
+</div>
+</div>
+<div class="foot"><p>Lã Thị Thuận · Tủ điều khiển mô hình phân loại và in logo hộp bánh</p><p class="pg"></p></div>
+<aside>Điện lưới qua aptomat QF1 tới nguồn G1. Phía 24 V chia tại cầu đấu X1. Nút dừng khẩn S3 nối tiếp đường 3L+ cấp cho mọi ngõ ra PLC; nhấn S3 thì KA2 nhả, cắt động lực cả ba cơ cấu. PLC vẫn có điện nên ghi nhận được nguyên nhân, và chương trình chỉ cho chạy lại khi có sườn lên của START. Khi thử, thời gian cắt đo được khoảng 200 ms.</aside>
+</section>

@@ -1,0 +1,28 @@
+<section id="yeucau" lang="vi">
+<p class="eyebrow">CHƯƠNG 2 · PHÂN TÍCH YÊU CẦU</p>
+<h2>Nhu cầu tín hiệu và động lực</h2>
+<div class="row">
+<div class="col" style="flex:1.15">
+<table class="tbl" style="font-size:28px">
+<tr><th style="width:34%">Nhóm</th><th style="width:12%">SL</th><th>Thành phần</th></tr>
+<tr><td>Nút nhấn</td><td>3</td><td>START, STOP, dừng khẩn</td></tr>
+<tr><td>Cảm biến</td><td>3</td><td>B1 thấp, B2 cao, B3 vị trí dập</td></tr>
+<tr><td>Công tắc gốc</td><td>1</td><td>SQ1, gốc đầu dập</td></tr>
+<tr><td>Giám sát</td><td>1</td><td>Điện áp sau relay KA2</td></tr>
+<tr><td>Xung nhanh</td><td>2</td><td>Xung động cơ bước, PWM servo</td></tr>
+<tr><td>Ngõ ra số</td><td>4</td><td>Chiều, nhả động cơ, băng tải, động lực</td></tr>
+<tr><td>Truyền thông</td><td>1</td><td>Cổng mạng lập trình, giám sát</td></tr>
+</table>
+</div>
+<div class="col" style="flex:0.85;gap:20px">
+<div style="display:flex;gap:20px">
+<div class="card" style="flex:1;align-items:center"><p class="big">8</p><p>ngõ vào</p></div>
+<div class="card" style="flex:1;align-items:center"><p class="big">6</p><p>ngõ ra</p></div>
+</div>
+<div class="card"><p class="lbl">Ba mức điện áp một chiều</p><p>24 V động cơ bước · 12 V băng tải · 5 V servo</p></div>
+<div class="card"><p class="lbl">An toàn</p><p>Dừng khẩn cắt động lực bằng mạch cứng; nhả nút không tự chạy lại; STOP, dừng khẩn dùng tiếp điểm NC</p></div>
+</div>
+</div>
+<div class="foot"><p>Lã Thị Thuận · Tủ điều khiển mô hình phân loại và in logo hộp bánh</p><p class="pg"></p></div>
+<aside>Từ quy trình của mô hình, tủ cần quản lý 8 ngõ vào và 6 ngõ ra, trong đó có một ngõ phát xung cho động cơ bước và một ngõ PWM cho servo. Ba mức điện áp một chiều lấy từ một nguồn 24 VDC. Dừng khẩn phải cắt năng lượng ngay, không phụ thuộc chương trình.</aside>
+</section>

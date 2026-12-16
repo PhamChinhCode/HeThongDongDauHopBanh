@@ -1,0 +1,33 @@
+<section id="io" lang="vi">
+<p class="eyebrow">CHƯƠNG 3 · BẢN VẼ TỦ ĐIỆN</p>
+<h2>Bảng địa chỉ ngõ vào và ngõ ra</h2>
+<div class="row" style="gap:40px">
+<div class="col">
+<table class="tbl" style="font-size:26px">
+<tr><th style="width:18%">Địa chỉ</th><th style="width:32%">Tag</th><th>Thiết bị · mức</th></tr>
+<tr><td>I0.0</td><td>START</td><td>S1 xanh, NO</td></tr>
+<tr><td>I0.1</td><td>STOP</td><td>S2 đỏ, NC · nhấn = 0</td></tr>
+<tr><td>I0.2</td><td>EMG_OK</td><td>S3 nấm, NC · nhấn = 0</td></tr>
+<tr><td>I0.3</td><td>CB_THAP</td><td>B1 · có hộp = 1</td></tr>
+<tr><td>I0.4</td><td>CB_CAO</td><td>B2 · hộp cao = 1</td></tr>
+<tr><td>I0.5</td><td>CB_DAP</td><td>B3 · hộp dưới dập = 1</td></tr>
+<tr><td>I0.6</td><td>GOC_DAP</td><td>SQ1, NC · chạm gốc = 0</td></tr>
+<tr><td>I0.7</td><td>DL_OK</td><td>Dây 131 sau KA2</td></tr>
+</table>
+</div>
+<div class="col">
+<table class="tbl" style="font-size:26px">
+<tr><th style="width:18%">Địa chỉ</th><th style="width:34%">Tag</th><th>Thiết bị · chức năng</th></tr>
+<tr><td>Q0.0</td><td>DAP_PUL</td><td>TB6600 PUL+ · PTO</td></tr>
+<tr><td>Q0.1</td><td>DAP_DIR</td><td>TB6600 DIR+ · chiều</td></tr>
+<tr><td>Q0.2</td><td>SERVO_PWM</td><td>Servo · PWM 20 ms</td></tr>
+<tr><td>Q0.3</td><td>DAP_ENA</td><td>TB6600 ENA+ · 1 = nhả</td></tr>
+<tr><td>Q0.4</td><td>BANG_TAI</td><td>KA1 · 1 = chạy</td></tr>
+<tr><td>Q0.5</td><td>DONG_LUC</td><td>KA2 · cấp động lực</td></tr>
+</table>
+<div class="card" style="margin-top:8px"><p class="lbl">Vì sao dùng tiếp điểm NC?</p><p>Đứt dây STOP, dừng khẩn hoặc SQ1 thì máy hiểu là đang nhấn hoặc chạm gốc và dừng, an toàn hơn NO</p></div>
+</div>
+</div>
+<div class="foot"><p>Lã Thị Thuận · Tủ điều khiển mô hình phân loại và in logo hộp bánh</p><p class="pg"></p></div>
+<aside>Tám ngõ vào và sáu ngõ ra. STOP, dừng khẩn và SQ1 dùng tiếp điểm thường đóng, chương trình đọc thẳng các ngõ này, không đảo. Ba tín hiệu xung, chiều và nhả động cơ đi qua điện trở 2,2 kΩ tới driver; tín hiệu PWM đi ra mô hình, qua mạch chia áp E1 đặt cạnh servo.</aside>
+</section>

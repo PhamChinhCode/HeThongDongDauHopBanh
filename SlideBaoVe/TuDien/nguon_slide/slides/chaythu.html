@@ -1,0 +1,17 @@
+<section id="chaythu" lang="vi">
+<p class="eyebrow">CHƯƠNG 4 · CHẠY THỬ</p>
+<h2>Bốn lỗi gặp khi chạy thử thật và cách xử lý</h2>
+<table class="tbl" style="font-size:26px">
+<tr><th style="width:5%">TT</th><th style="width:30%">Hiện tượng</th><th style="width:35%">Nguyên nhân</th><th>Cách xử lý</th></tr>
+<tr><td>1</td><td>Máy luôn hiểu đang nhấn STOP, dừng khẩn, chạm gốc</td><td>STOP, dừng khẩn, SQ1 đấu vào tiếp điểm NO thay vì NC</td><td>Đấu lại theo bản vẽ (NC)</td></tr>
+<tr><td>2</td><td>Lỗi 4 khi về gốc, ErrorID 16#8402</td><td>Tốc độ khởi động 10 mm/s lớn hơn tốc độ về gốc 5 mm/s</td><td>Giảm còn 2 mm/s, STOP rồi RUN CPU</td></tr>
+<tr><td>3</td><td>Trục đi xuống khi lệnh đi lên</td><td>Đang chọn đảo tín hiệu chiều</td><td>Bỏ chọn “Invert direction signal”</td></tr>
+<tr><td>4</td><td>Lệnh 100 mm, trục chỉ đi 20 mm</td><td>Công tắc vi bước khác 1600 xung/vòng</td><td>Đặt S1 OFF, S2 ON, S3 OFF</td></tr>
+</table>
+<div class="row" style="flex:0;gap:28px;margin-top:24px">
+<div class="card" style="flex:1;justify-content:center"><p class="lbl">Nhận xét</p><p>Không lỗi nào nằm ở logic chương trình; chiều quay và vi bước phải khớp giữa driver, cấu hình trục và chương trình</p></div>
+<div class="card" style="flex:1;justify-content:center"><p class="lbl">Bài học</p><p>Kiểm tra nguội phải đo trạng thái ngõ vào cả khi chưa nhấn nút; bước này đã thêm vào trình tự cấp điện</p></div>
+</div>
+<div class="foot"><p>Lã Thị Thuận · Tủ điều khiển mô hình phân loại và in logo hộp bánh</p><p class="pg"></p></div>
+<aside>Chương trình được nạp xuống CPU 1214C qua cáp mạng, phần mềm giám sát kết nối được và đèn PLC nhận lệnh từ máy tính sáng. Bốn lỗi được sửa tại chỗ. Lỗi 2 chỉ tìm ra được nhờ hai biến chẩn đoán loiTrucKhoi và loiTrucId.</aside>
+</section>

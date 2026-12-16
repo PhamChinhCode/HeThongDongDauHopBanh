@@ -1,0 +1,18 @@
+<section id="baove" lang="vi">
+<p class="eyebrow">CHƯƠNG 2 · TÍNH CHỌN THIẾT BỊ</p>
+<h2>Bảo vệ, mạch phụ và nhiệt độ tủ</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1">
+<div class="card" style="flex-direction:row;gap:24px;align-items:center">
+<img class="pic" src="/_blob/e64fe4fae99867ab823be27cd7300a5c" alt="Aptomat CHINT NXB-63 C10 hai cực lắp trong tủ" style="width:130px;height:175px">
+<div style="display:flex;flex-direction:column;gap:6px"><p class="lbl">Aptomat QF1: C10 thay C25</p><p>I_B ≤ I_n ≤ I_z: 1,3 ≤ 10 ≤ 17,5 A</p><p>C25 &gt; 17,5 A: không bảo vệ được dây 1,5 mm²</p></div>
+</div>
+<div class="card" style="flex-direction:row;gap:24px;align-items:center">
+<img class="pic" src="/_blob/00e99b012ecd55336f335e66d2848f6d" alt="Relay OMRON MY2N có đèn báo trên đế" style="width:130px;height:175px">
+<div style="display:flex;flex-direction:column;gap:6px"><p class="lbl">Relay KA1, KA2: MY2N 24 VDC</p><p>Cuộn 36,3 mA, tiếp điểm 5 A</p><p>Dòng qua nút dừng khẩn ≈ 110 mA</p></div>
+</div>
+<div class="card"><p class="lbl">Điện trở R1–R3 cho TB6600</p><p class="big2" style="font-size:44px">9,4 mA</p><p>(24 − 1,2) / (2200 + 220), trong khoảng 8–15 mA; 2,2 kΩ 1/2 W</p></div>
+<div class="card"><p class="lbl">Nhiệt trong tủ</p><p class="big2" style="font-size:44px">36,8 W</p><p>Trường hợp nặng nhất tủ kín có thể tới ≈ 53 °C, vượt 45 °C của driver: chừa khe thoáng, cần đo khi chạy</p></div>
+</div>
+<div class="foot"><p>Lã Thị Thuận · Tủ điều khiển mô hình phân loại và in logo hộp bánh</p><p class="pg"></p></div>
+<aside>Aptomat không chỉ chọn theo tải mà phải bảo vệ dây. Mô hình 3D ban đầu ghi C25, lớn hơn dòng cho phép 17,5 A của dây 1,5 mm², nên thiết kế đổi sang C10. Tín hiệu PWM 24 V được hạ còn khoảng 4,9 V bằng mạch chia R4 3,9 kΩ, R5 1 kΩ và zener 5,1 V đặt cạnh servo. Nhiệt độ trong tủ là điểm cần theo dõi khi chạy lâu.</aside>
+</section>

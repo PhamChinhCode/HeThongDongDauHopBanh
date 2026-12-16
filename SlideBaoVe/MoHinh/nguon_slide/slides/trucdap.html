@@ -1,0 +1,27 @@
+<section id="trucdap" lang="vi">
+<p class="eyebrow">CHƯƠNG 3 · CHƯƠNG TRÌNH PLC</p>
+<h2>Trục dập dùng đối tượng công nghệ Truc_Dap</h2>
+<div class="row" style="gap:48px">
+<div class="col" style="flex:0.95">
+<table class="tbl" style="font-size:26px">
+<tr><th style="width:52%">Thông số</th><th>Giá trị đã chạy</th></tr>
+<tr><td>Kiểu điều khiển</td><td>PTO: Q0.0 xung, Q0.1 chiều</td></tr>
+<tr><td>Cơ khí</td><td>1600 xung/vòng · 75,4 mm/vòng</td></tr>
+<tr><td>Chiều dương</td><td>Đi xuống</td></tr>
+<tr><td>Giới hạn mềm</td><td>−2 đến 57,5 mm</td></tr>
+<tr><td>Vận tốc lớn nhất</td><td>40 mm/s (≈ 849 Hz)</td></tr>
+<tr><td>Tốc độ khởi động/dừng</td><td>2 mm/s</td></tr>
+<tr><td>Gia tốc · dừng khẩn</td><td>200 · 1000 mm/s²</td></tr>
+<tr><td>Servo (Pulse_2)</td><td>PWM 20 ms, Q0.2</td></tr>
+</table>
+<p class="cap">Lệnh: MC_Power, MC_Home, MC_MoveAbsolute, MC_MoveRelative, MC_MoveVelocity, MC_MoveJog, MC_Halt</p>
+</div>
+<div class="col" style="flex:1.05;gap:0">
+<img class="dia" src="/_blob/4b260fe447bb10bfeba12cc0d73ee58c" alt="Đoạn chương trình LAD giữ lại khối MC báo lỗi đầu tiên và mã lỗi của nó" style="width:100%;height:400px;border:2px solid #D5D0C4">
+<p class="cap">Network giữ khối MC báo lỗi đầu tiên (loiTrucKhoi) và mã lỗi (loiTrucId)</p>
+<div class="card" style="margin-top:20px;padding:20px 28px"><p class="lbl">Về gốc</p><p>Đi lên chậm 5 mm/s tới SQ1, dừng, lùi 1,5 mm, đặt điểm 0</p></div>
+</div>
+</div>
+<div class="foot"><p>Ngô Tiến Anh · Mô hình phân loại và in logo hộp bánh</p><p class="pg"></p></div>
+<aside>Nhờ khai báo 1600 xung/vòng và 75,4 mm/vòng, PLC tự đổi milimét ra số xung, nên hành trình đặt thẳng bằng milimét trong DB11. Tần số lớn nhất chỉ khoảng 849 Hz, rất nhỏ so với 100 kHz của ngõ phát xung. Hai biến chẩn đoán loiTrucKhoi và loiTrucId được thêm khi chạy thử để biết khối Motion Control nào báo lỗi đầu tiên.</aside>
+</section>

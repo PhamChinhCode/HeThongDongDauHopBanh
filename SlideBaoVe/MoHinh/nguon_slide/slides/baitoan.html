@@ -1,0 +1,24 @@
+<section id="baitoan" lang="vi">
+<p class="eyebrow">CHƯƠNG 1 · TỔNG QUAN</p>
+<h2>Bài toán và quy trình công nghệ</h2>
+<div class="row" style="flex:0;gap:28px;margin-bottom:40px">
+<div class="card" style="flex:1"><p class="lbl">Hộp bánh</p><p class="big2" style="color:#14213D">70 × 70 mm</p><p>Đáy vuông, bo góc R10, thân và nắp in 3D</p></div>
+<div class="card" style="flex:1"><p class="lbl">Hộp thấp</p><p class="big2" style="color:#14213D">35 mm</p><p>B1 = 1, B2 = 0 · hành trình dập 57 mm</p></div>
+<div class="card" style="flex:1"><p class="lbl">Hộp cao</p><p class="big2" style="color:#14213D">65 mm</p><p>B1 = 1, B2 = 1 · hành trình dập 27 mm</p></div>
+</div>
+<div class="flow tall">
+<div class="step in" style="--i:0"><p class="n">1</p><p>Người đặt hộp lên đầu băng tải</p></div>
+<x-shape class="arrow" kind="arrow-right"></x-shape>
+<div class="step in" style="--i:1"><p class="n">2</p><p>B1, B2 nhận biết chiều cao</p></div>
+<x-shape class="arrow" kind="arrow-right"></x-shape>
+<div class="step in" style="--i:2"><p class="n">3</p><p>So với loại hộp đạt đã chọn</p></div>
+<x-shape class="arrow" kind="arrow-right"></x-shape>
+<div class="step in" style="--i:3"><p class="n">4a</p><p>Sai cỡ: servo gạt sang máng loại</p></div>
+<x-shape class="arrow" kind="arrow-right"></x-shape>
+<div class="step in" style="--i:4"><p class="n">4b</p><p>Đúng cỡ: B3 dừng băng, dập logo</p></div>
+<x-shape class="arrow" kind="arrow-right"></x-shape>
+<div class="step in" style="--i:5"><p class="n">5</p><p>Thanh dẫn hướng đưa ra máng đạt</p></div>
+</div>
+<div class="foot"><p>Ngô Tiến Anh · Mô hình phân loại và in logo hộp bánh</p><p class="pg"></p></div>
+<aside>Mô hình làm việc với hai cỡ hộp. Người vận hành chọn trên máy tính loại hộp nào là hộp đạt. Hộp đạt được dừng dưới đầu dập để in logo rồi đi ra máng đạt nhờ thanh dẫn hướng cố định; hộp sai cỡ bị tay gạt servo đẩy sang máng loại. Phạm vi: hộp đặt lên băng bằng tay, mỗi lúc một hộp.</aside>
+</section>

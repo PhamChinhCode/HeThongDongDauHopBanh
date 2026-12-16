@@ -1,0 +1,25 @@
+<section id="chuongtrinh" lang="vi">
+<p class="eyebrow">CHƯƠNG 3 · CHƯƠNG TRÌNH PLC</p>
+<h2>Chương trình LAD chia khối theo chức năng</h2>
+<div class="row" style="gap:40px">
+<div class="col" style="flex:1.1">
+<table class="tbl" style="font-size:29px">
+<tr><th style="width:30%">Khối</th><th>Chức năng</th></tr>
+<tr><td>OB1 Main</td><td>Gọi FC1–FC10, FB_TrucDap, FC11</td></tr>
+<tr><td>FC1–FC3</td><td>Kết nối máy tính, nút nhấn, thời gian</td></tr>
+<tr><td>FC4 BaoVe</td><td>Dừng khẩn, STOP, mất động lực, lỗi trục</td></tr>
+<tr><td>FC5–FC9</td><td>Máy trạng thái 11 trạng thái</td></tr>
+<tr><td>FC10, FC11</td><td>Ngõ ra; gửi trạng thái lên máy tính</td></tr>
+<tr><td>FB_TrucDap</td><td>Lệnh Motion Control, PWM servo</td></tr>
+<tr><td>DB10, DB11</td><td>Trao đổi máy tính 20 byte; thông số 58 byte, giữ khi mất điện</td></tr>
+</table>
+</div>
+<div class="col" style="flex:0.9;gap:18px">
+<div class="card" style="padding:26px 30px"><p class="lbl">Trình tự trạng thái</p><p>0 Dừng → 10 Cấp động lực → 20 Về gốc → 30 Chờ hộp → 40 Phân loại → 50, 60 Dập logo hoặc 70, 80 Gạt hộp → 30</p></div>
+<div class="card" style="padding:26px 30px"><p class="lbl">Bảo vệ và chẩn đoán</p><p>90 Lỗi với 7 mã lỗi; 100 Bằng tay; biến loiTrucKhoi, loiTrucId giữ khối MC báo lỗi đầu tiên</p></div>
+<div class="card" style="padding:26px 30px"><p class="lbl">Trục dập Truc_Dap</p><p>PTO 1600 xung/vòng, 75,4 mm/vòng; về gốc: lên tới SQ1, lùi 1,5 mm, đặt 0</p></div>
+</div>
+</div>
+<div class="foot"><p>Lã Thị Thuận · Tủ điều khiển mô hình phân loại và in logo hộp bánh</p><p class="pg"></p></div>
+<aside>Chương trình viết bằng LAD trong TIA Portal V16, chia 11 khối FC theo chức năng. Mỗi trạng thái chờ có thời gian giám sát; quá thời gian chuyển sang trạng thái lỗi với mã lỗi: 1 mất động lực, 2 về gốc quá 20 s, 3 hộp không tới đầu dập, 4 trục báo lỗi, 5 SQ1 không nhả, 6 hộp không rời đầu dập, 9 dừng khẩn.</aside>
+</section>
