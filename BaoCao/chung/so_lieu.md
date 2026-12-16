@@ -11,7 +11,7 @@ Mọi con số, ký hiệu, địa chỉ trong báo cáo phải khớp file này
 
 ## 2. Tổng thể
 - Đế gỗ ép 840 × 390 × 15 mm. Tủ điện 400 × 300 × 150 mm đặt ở một đầu đế. Băng tải dài 600, rộng 105, cao 80 mm; khung nhôm định hình 20×20; động cơ nằm phía dưới đầu băng, truyền qua đai. [TK]
-- Thứ tự trên băng tải (theo chiều chạy): vị trí đặt hộp → cặp cảm biến B1 (thấp), B2 (cao) → tay gạt servo và máng loại (màu vàng) → cụm dập logo, cảm biến B3 → thanh dẫn hướng → máng hộp đạt (màu xanh).
+- Thứ tự trên băng tải (theo chiều chạy): vị trí đặt hộp → cặp cảm biến B1 (thấp), B2 (cao) → tay gạt servo và máng loại (màu vàng) → cảm biến B3 (đặt trước đầu dập) → cụm dập logo → thanh dẫn hướng → máng hộp đạt (màu xanh).
 - Hộp được người đặt lên đầu băng (chưa có cơ cấu cấp hộp tự động). Đề cương mô hình có nhắc "cấp hộp"; nêu rõ phạm vi này.
 
 ## 3. Hộp bánh
@@ -34,12 +34,12 @@ Vuông 70 × 70 mm, bo góc R10, gồm thân và nắp in 3D. [TK]
 - Tỳ lưng thanh răng: 2 vòng bi 3 × 8 × 4 mm, trục là ốc M3 xuyên suốt. Ép dấu: 4 lò xo nén Ø6 × 10 mm bù sai lệch chiều cao.
 - Lý do bỏ vít me T8: thể tích nhựa phần chuyển động giảm từ khoảng 162 cm³ xuống khoảng 44 cm³, bỏ được trục trượt, ổ LM8UU, khớp nối. Nhược điểm: không tự hãm, mất điện có thể trôi xuống.
 - Hai cột in 3D có 10 lỗ chờ M5 cách 12 mm → 7 nấc cao, nâng thêm 0–72 mm. Nấc 1 cho hộp cao khoảng 34–85 mm, nấc 7 cho khoảng 106–157 mm.
-- Công tắc gốc SQ1: loại DM1 thân 12,8 × 5,8 × 6,5 mm, cần gạt thẳng ngắn, dùng chân C và NC. Tác động khi cụm dập cao hơn vị trí gốc khoảng 0,3–1,8 mm; còn cách tấm gắn động cơ 2 mm.
+- Công tắc gốc SQ1: loại DM1 thân 12,8 × 5,8 × 6,5 mm, cần gạt thẳng ngắn, dùng chân C và NO (cập nhật 16/12/2026). Tác động khi cụm dập cao hơn vị trí gốc khoảng 0,3–1,8 mm; còn cách tấm gắn động cơ 2 mm.
 - Con dấu in bằng TPU, chữ "LOGO" là mẫu.
 
 ## 6. Tay gạt, dẫn hướng, máng
 - Servo MG996R (M3) quay tay gạt khoảng 29°, gạt hộp sai chiều cao sang máng loại. Một tay gạt dùng cho cả hai loại hộp.
-- Từ lúc mép trước hộp chạm tia cảm biến đến vị trí gạt, băng chạy thêm khoảng 104 mm. Thời gian = 104 mm / tốc độ băng; tốc độ băng [CHƯA CÓ], phải đo.
+- Từ lúc mép trước hộp chạm tia cảm biến đến vị trí gạt, băng chạy thêm khoảng 104 mm. (Cập nhật 16/12/2026) T_GAT tính từ lúc hộp rời B1, nên quãng còn lại khoảng 104 − 70 = 34 mm, tức T_GAT ≤ 34/v ≈ 0,44 s với v = 77,7 mm/s; giá trị dùng sau chạy thử là 100 ms.
 - Thanh dẫn hướng cố định nghiêng 38° đẩy hộp đã dập ra máng đạt, không cần động cơ. Hai máng dốc 32°, mỗi máng chứa khoảng 2 hộp.
 
 ## 7. Điện (bộ sơ đồ bản 5, file hinh/so_do_dien.pdf)
@@ -65,12 +65,12 @@ PLC 0,5 A; cuộn relay và ngõ vào 0,1 A; TB6600 2,0 A; M1 1,0 A (1,8 A × 12
 | Địa chỉ | Tag | Thiết bị | Mức |
 |---|---|---|---|
 | I0.0 | START | S1 xanh, NO | nhấn = 1 |
-| I0.1 | STOP | S2 đỏ, NC | nhấn = 0 |
-| I0.2 | EMG_OK | S3 nút nấm, NC | bình thường = 1, nhấn = 0 |
+| I0.1 | STOP | S2 đỏ, NO | nhấn = 1 |
+| I0.2 | EMG_OK | S3 nút nấm, NO (dây 202) | nhấn = 1 |
 | I0.3 | CB_THAP | B1 | có hộp = 1 |
 | I0.4 | CB_CAO | B2 | hộp cao = 1 |
-| I0.5 | CB_DAP | B3 | có hộp dưới đầu dập = 1 |
-| I0.6 | GOC_DAP | SQ1, NC | chạm gốc = 0 |
+| I0.5 | CB_DAP | B3, đặt trước đầu dập | có hộp = 1 |
+| I0.6 | GOC_DAP | SQ1, NO | chạm gốc = 1 |
 | I0.7 | DL_OK | dây 131 sau KA2 | động lực có điện = 1 |
 | Q0.0 | DAP_PUL | TB6600 PUL+ | PTO1 xung |
 | Q0.1 | DAP_DIR | TB6600 DIR+ | chiều |
@@ -80,26 +80,26 @@ PLC 0,5 A; cuộn relay và ngõ vào 0,1 A; TB6600 2,0 A; M1 1,0 A (1,8 A × 12
 | Q0.5 | DONG_LUC | KA2 | 1 = cấp điện động lực |
 
 ### Dừng khẩn
-Nút S3 cấp nguồn 3L+ của toàn bộ ngõ ra PLC. Nhấn S3 → 3L+ mất điện → mọi ngõ ra bằng 0 → KA2 nhả → TB6600, G2, G3 mất điện, không phụ thuộc chương trình. L+ vẫn có điện nên PLC và cảm biến vẫn chạy. Nhả S3 không được tự chạy lại: chương trình xóa Q0.5 khi I0.2 = 0 và chỉ bật lại khi nhấn START.
+(Cập nhật 16/12/2026) S3 là nút nấm tự giữ, tiếp điểm NO, chỉ báo về I0.2 qua dây 202. 3L+ lấy thẳng từ dây 100. Nhấn S3 → I0.2 = 1 → chương trình đưa trạng thái về 0 → Q0.5 = 0 → KA2 nhả → TB6600, G2, G3 mất điện. Dừng khẩn vì vậy phụ thuộc PLC và chương trình; đứt dây S3 không được phát hiện. Nhả S3 không tự chạy lại: chỉ thoát trạng thái 0 khi có sườn lên START lúc I0.1 = 0 và I0.2 = 0.
 
 ## 8. Thuật toán điều khiển (hai báo cáo và chương trình SCL dùng chung tên này)
 Biến đặt từ HMI: `CHE_DO_TD` (1 = tự động, 0 = bằng tay), `CHON_HOP_CAO` (1 = hộp đạt là hộp cao, 0 = hộp đạt là hộp thấp). Giả thiết: mỗi lúc chỉ có một hộp trên băng.
 
 | Trạng thái | Việc làm | Điều kiện chuyển |
 |---|---|---|
-| 0 DUNG | mọi ngõ ra tắt | START, I0.1 = 1, I0.2 = 1 → 10 |
+| 0 DUNG | mọi ngõ ra tắt | START, I0.1 = 0, I0.2 = 0 → 10 |
 | 10 CAP_DONG_LUC | Q0.5 = 1 | I0.7 = 1 → 20; quá 1 s → 90 |
-| 20 VE_GOC | trục dập chạy lên chậm đến khi I0.6 = 0, lùi xuống 1–2 mm, lấy làm điểm 0; servo về vị trí nghỉ | xong → 30; quá thời gian → 90 |
+| 20 VE_GOC | trục dập chạy lên chậm đến khi I0.6 = 1, lùi xuống 1–2 mm, lấy làm điểm 0; servo về vị trí nghỉ | xong → 30; quá thời gian → 90 |
 | 30 CHO_HOP | Q0.4 = 1, chờ hộp; ghi nhận B2 trong suốt thời gian B1 = 1 | hộp rời B1 → 40 |
 | 40 PHAN_LOAI | so B2 đã chốt với `CHON_HOP_CAO` | đúng → 50; sai → 70 |
-| 50 DUA_DEN_DAP | băng chạy | B3 = 1 → dừng băng → 60; quá thời gian → 90 |
+| 50 DUA_DEN_DAP | băng chạy; bước 0 chờ B3 = 1, bước 1 chờ hộp rời B3, bước 2 chạy thêm T_TRE_DAP | hết T_TRE_DAP → dừng băng → 60; quá T_DEN_DAP ở bước 0 → lỗi 3, ở bước 1 → lỗi 6 |
 | 60 DAP_LOGO | đi xuống 1210 xung (thấp) hoặc 573 xung (cao), giữ 0,5 s, về 0, đếm hộp đạt, chạy băng đưa hộp ra | B3 = 0 → 30 |
-| 70 DUA_DEN_GAT | băng chạy cho đủ T_GAT (104 mm, tính từ sườn lên của B1) rồi dừng | hết T_GAT → 80 |
+| 70 DUA_DEN_GAT | băng chạy thêm T_GAT tính từ lúc hộp rời B1 rồi dừng | hết T_GAT → 80 |
 | 80 GAT_HOP | servo quay 29°, giữ, về nghỉ, đếm hộp loại | xong → 30 |
 | 90 LOI | tắt băng và động lực, báo lỗi lên HMI | xử lý xong, nhấn START → 10 |
 
-Từ mọi trạng thái: I0.2 = 0 → xóa Q0.5, Q0.4, dừng trục, về 0. Nhấn STOP (I0.1 = 0) → dừng băng và trục, về 0.
-T_GAT, góc/độ rộng xung servo, tốc độ trục: thông số chỉnh khi chạy thử, đặt làm biến, giá trị [CHƯA CÓ].
+Từ mọi trạng thái: nhấn dừng khẩn (I0.2 = 1) → xóa Q0.5, Q0.4, dừng trục, về 0. Nhấn STOP (I0.1 = 1) → dừng băng và trục, về 0.
+Giá trị sau chạy thử (16/12/2026, ảnh trong Docs/): T_GAT 100 ms, T_TRE_DAP 10 ms, V_DAP 30 mm/s, SERVO_GAT_US 2000 µs; các thông số khác giữ mặc định.
 
 ## 9. Hình có sẵn (trong BaoCao/hinh, dùng `\includegraphics[width=...]{ten}`)
 tong_the, nhin_tren (bản v3, chỉ dùng để minh họa bố cục), cum_dap_truoc, cum_dap_sau, cong_tac_goc, mat_cat_vong_bi, tay_gat (bản v3: cụm dập trong hình là kiểu vít me cũ, cột nhôm cũ), thanh_dan_huong (bản v3), hop_ha_ap, trong_tu_3d (tủ bản đầu: chưa có G2, E1). Nêu rõ trong chú thích nếu hình là phiên bản cũ. Sơ đồ điện chèn bằng `\bangve{số tờ}{chú thích}{fig:nhan}`.

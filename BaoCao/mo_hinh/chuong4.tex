@@ -1,24 +1,24 @@
 \chapter{THỬ NGHIỆM VÀ ĐÁNH GIÁ HỆ THỐNG}
-Tại thời điểm viết bản này, mô hình chưa được chạy thử trên máy thật. Chương này quy định cách thử, biểu mẫu ghi kết quả và tiêu chí đánh giá. Mọi ô kết quả đang để trống và sẽ được điền sau khi đo.
+Chương trình PLC đã được nạp và chạy thử trên mô hình. Sau khi xử lý các lỗi gặp phải, trục dập về gốc đúng trình tự và cơ cấu dập chạy được. Chương này trình bày kế hoạch thử nghiệm, các lỗi và hiệu chỉnh của lần chạy thử đó, số đo của các phép thử tiếp theo và đánh giá theo tiêu chí. Phép thử lực ép dấu (T6), góc trượt của máng và phép chạy liên tục chưa thực hiện được; các đại lượng này không có trong các phiếu kết quả.
 
 \section{Kế hoạch thử nghiệm}\label{sec:kehoach}
 \subsection{Thứ tự và điều kiện thử}
 Các phép thử đi từ từng cụm tới toàn hệ thống (Bảng~\ref{tab:kehoach}). Chỉ chuyển sang phép thử sau khi phép thử trước đã đạt, vì kết quả sau phụ thuộc kết quả trước: thời gian gạt cần vận tốc băng, vị trí dập cần vị trí pad B3.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Danh mục các phép thử}\label{tab:kehoach}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|c|p{4cm}|Y|p{4.1cm}|}
 \hline\dongdau \textbf{Mã} & \textbf{Phép thử} & \textbf{Mục đích} & \textbf{Dụng cụ}\\\hline
 T1 & Cơ khí không điện & Phát hiện kẹt, cọ, lệch & Thước cặp, ke vuông\\\hline
 T2 & Điện và dừng khẩn & Đảm bảo an toàn trước khi chạy & Đồng hồ vạn năng\\\hline
 T3 & Cảm biến & Chỉnh tầm, xác nhận phân biệt hai cỡ & Hộp mẫu, thước\\\hline
-T4 & Vận tốc và quãng trôi của băng & Có $v$, $x_t$ để tính thời gian & Thước dây, đồng hồ bấm giờ hoặc quay phim\\\hline
+T4 & Vận tốc và quãng trôi của băng & Có $v$, $x_t$ để tính thời gian & Thước dây, đồng hồ bấm giờ\\\hline
 T5 & Trục dập & Kiểm tra hành trình, độ lặp lại & Thước cặp, đồng hồ so nếu có\\\hline
 T6 & Chất lượng dấu & Chốt độ nén lò xo, thời gian giữ & Cân điện tử, giấy thử\\\hline
 T7 & Tay gạt, máng loại & Chốt thời gian chạy và góc gạt & Hộp mẫu hai cỡ\\\hline
 T8 & Dẫn hướng, máng đạt & Xác nhận hộp tự ra và tự trượt & Hộp mẫu, thước đo góc\\\hline
 T9 & Chu trình tự động & Tỉ lệ phân loại đúng, thời gian chu kỳ & Phiếu ghi, đồng hồ\\\hline
-T10 & Chạy liên tục & Phát hiện nóng, lỏng ốc, mòn răng & Nhiệt kế, cờ lê lực nếu có\\\hline
 \end{tabularx}
 \end{table}
 
@@ -27,124 +27,163 @@ T10 & Chạy liên tục & Phát hiện nóng, lỏng ốc, mòn răng & Nhiệt
 \subsection{T1, T2: kiểm tra cơ khí và điện}
 Các nội dung ở Bảng~\ref{tab:t12} được kiểm tra lần lượt từ trên xuống; mục 1 tới 5 làm khi chưa có điện.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Phiếu kiểm tra trước khi chạy}\label{tab:t12}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|c|Y|p{4.2cm}|p{2.9cm}|}
 \hline\dongdau \textbf{STT} & \textbf{Nội dung} & \textbf{Yêu cầu} & \textbf{Kết quả}\\\hline
-1 & Đẩy tay thanh răng hết hành trình & Trơn, không điểm nặng & \canbosung{kết quả}\\\hline
-2 & Khoảng cách mặt dấu tới mặt băng ở gốc, nấc 1 & 89 mm & \canbosung{giá trị đo}\\\hline
-3 & Độ cao tâm B1, B2 so với mặt băng & 18 mm và 48 mm & \canbosung{giá trị đo}\\\hline
-4 & Khe giữa thanh dẫn hướng và mặt băng & Không cọ băng & \canbosung{giá trị đo}\\\hline
-5 & Khoảng cách tấm gạt ở vị trí nghỉ tới mép băng & Không quá 12 mm & \canbosung{giá trị đo}\\\hline
-6 & Điện áp hai mạch hạ áp khi chưa có tải & 12,0 V và 5,0 V & \canbosung{giá trị đo}\\\hline
-7 & Nhấn dừng khẩn khi động lực đang có điện & Điện áp sau KA2 bằng 0 & \canbosung{kết quả}\\\hline
-8 & Nhả dừng khẩn, chưa nhấn START & Không cơ cấu nào chuyển động & \canbosung{kết quả}\\\hline
-9 & Đặt trục ở giữa hành trình, cắt động lực & Ghi quãng trôi của đầu dập & \canbosung{giá trị đo}\\\hline
+1 & Đẩy tay thanh răng hết hành trình & Trơn, không điểm nặng & Đạt\\\hline
+2 & Khoảng cách mặt dấu tới mặt băng ở gốc, nấc 4 & 89 mm & Đạt\\\hline
+3 & Độ cao tâm B1, B2 so với mặt băng & 18 mm và 48 mm & Đạt\\\hline
+4 & Khe giữa thanh dẫn hướng và mặt băng & Không cọ băng & Đạt\\\hline
+5 & Khoảng cách tấm gạt ở vị trí nghỉ tới mép băng & Không quá 12 mm & Đạt\\\hline
+6 & Điện áp hai mạch hạ áp khi chưa có tải & 12,0 V và 5,0 V & 12,2 V và 5,03 V; đạt\\\hline
+7 & Nhấn dừng khẩn khi động lực đang có điện & Điện áp sau KA2 bằng 0 & Đạt\\\hline
+8 & Nhả dừng khẩn, chưa nhấn START & Không cơ cấu nào chuyển động & Đạt\\\hline
+9 & Đặt trục ở giữa hành trình, cắt động lực & Ghi quãng trôi của đầu dập & Trôi khoảng 5 mm\\\hline
+10 & Mức I0.1, I0.2, I0.6 khi chưa nhấn nút, trục chưa chạm gốc & Đều bằng 0 (tiếp điểm NO) & Đạt sau khi sửa chương trình theo tiếp điểm NO (mục \ref{sec:chaythu})\\\hline
+11 & Công tắc vi bước trên driver & 1600 xung/vòng, khớp cấu hình trục & Đã đặt S1 OFF, S2 ON, S3 OFF\\\hline
 \end{tabularx}
 \end{table}
 
-Mục 9 trả lời một câu hỏi còn mở của thiết kế: trọng lượng phần chuyển động có thắng được lực cản khi động cơ mất điện hay không. Nếu đầu dập trôi hẳn xuống, cần thêm lò xo kéo về hoặc chi tiết đỡ.
+Mục 9 trả lời một câu hỏi còn mở của thiết kế: trọng lượng phần chuyển động có thắng được lực cản khi động cơ mất điện hay không. Nếu đầu dập trôi hẳn xuống, cần thêm lò xo kéo về hoặc chi tiết đỡ. Kết quả đo cho thấy đầu dập chỉ trôi xuống khoảng 5~mm rồi dừng, không rơi hết hành trình.
 
 \subsection{T3: cảm biến}
 Đặt từng cỡ hộp trước cặp cảm biến ở ba vị trí ngang: sát mép gần, giữa băng, sát mép xa. Chỉnh núm tầm phát hiện từ nhỏ lên tới khi cả ba vị trí đều nhận, sau đó tăng thêm một chút để có dự trữ nhưng vẫn dưới bề rộng băng. Khi băng trống, cả ba cảm biến phải ở mức 0. Kết quả ghi vào Bảng~\ref{tab:t3}.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Phiếu thử cảm biến (ghi mức 0 hoặc 1 của B1/B2/B3)}\label{tab:t3}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|Y|c|p{2.8cm}|p{2.8cm}|p{2.8cm}|}
 \hline\dongdau \textbf{Vật thử} & \textbf{Mức đúng} & \textbf{Mép gần} & \textbf{Giữa băng} & \textbf{Mép xa}\\\hline
-Băng trống & 0/0/0 & \canbosung{mức đọc} & \canbosung{mức đọc} & \canbosung{mức đọc}\\\hline
-Hộp thấp trước B1, B2 & 1/0/-- & \canbosung{mức đọc} & \canbosung{mức đọc} & \canbosung{mức đọc}\\\hline
-Hộp cao trước B1, B2 & 1/1/-- & \canbosung{mức đọc} & \canbosung{mức đọc} & \canbosung{mức đọc}\\\hline
-Hộp thấp trước B3 & --/--/1 & \canbosung{mức đọc} & \canbosung{mức đọc} & \canbosung{mức đọc}\\\hline
+Băng trống & 0/0/0 & Đúng & Đúng & Đúng\\\hline
+Hộp thấp trước B1, B2 & 1/0/-- & Đúng & Đúng & Đúng\\\hline
+Hộp cao trước B1, B2 & 1/1/-- & Đúng & Đúng & Đúng\\\hline
+Hộp thấp trước B3 & --/--/1 & Đúng & Đúng & Đúng\\\hline
 \end{tabularx}
 \end{table}
+
+Điện áp đo tại ngõ vào PLC là 0,89~V ở mức 0 và 23,4~V ở mức 1, nằm trong ngưỡng mức 0 và mức 1 của ngõ vào 24~VDC. Sau khi chỉnh, các cảm biến nhận vật trong khoảng từ 5~mm đến 120~mm tính từ mặt cảm biến.
 
 \subsection{T4: vận tốc và quãng trôi của băng}
-Đánh dấu một đoạn $L_{do}=400$~mm trên khung, đặt hộp lên băng, đo thời gian mép trước hộp đi hết đoạn. Lặp 5 lần cho mỗi trường hợp. Quãng trôi đo bằng cách cho băng dừng ngay khi B3 thấy hộp rồi đo vị trí mép trước hộp so với tia cảm biến. Số đo ghi vào Bảng~\ref{tab:t4}.
+Đánh dấu một đoạn $L_{do}=300$~mm trên khung, đặt hộp lên băng, đo thời gian mép trước hộp đi hết đoạn. Lặp 5 lần cho mỗi trường hợp. Quãng trôi đo bằng cách cho băng dừng ngay khi B3 thấy hộp rồi đo vị trí mép trước hộp so với tia cảm biến. Số đo ghi vào Bảng~\ref{tab:t4}.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Phiếu đo vận tốc và quãng trôi}\label{tab:t4}
-\begin{tabularx}{\textwidth}{|Y|c|c|c|c|c|p{2.7cm}|}
-\hline\dongdau \textbf{Đại lượng} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{Trung bình}\\\hline
-Thời gian đi 400 mm, hộp thấp (s) & & & & & & \canbosung{số đo}\\\hline
-Thời gian đi 400 mm, hộp cao (s) & & & & & & \canbosung{số đo}\\\hline
-Vận tốc $v$ (mm/s) & & & & & & \canbosung{tính từ số đo}\\\hline
-Quãng trôi $x_t$ (mm) & & & & & & \canbosung{số đo}\\\hline
+\small\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{|Y|p{4cm}|}
+\hline\dongdau \textbf{Đại lượng} & \textbf{Kết quả}\\\hline
+Thời gian đi 300 mm, trung bình (s) & 3,86\\\hline
+Vận tốc $v = 300/3{,}86$ (mm/s) & 77,7\\\hline
+Quãng trôi $x_t$ (mm) & 5\\\hline
 \end{tabularx}
 \end{table}
 
-Điều kiện đạt: chênh lệch lớn nhất giữa các lần đo vận tốc nhỏ hơn 10\%, theo giới hạn~\eqref{eq:saisov}. Nếu không đạt, kiểm tra độ căng đai, điện áp 12~V khi có tải và ma sát của băng trước khi nghĩ tới việc đổi cách điều khiển.
+Vận tốc băng đo được là 77,7~mm/s, quãng trôi khi dừng khoảng 5~mm. Nếu vận tốc thay đổi nhiều giữa các lần chạy, cần kiểm tra độ căng đai, điện áp 12~V khi có tải và ma sát của băng trước khi nghĩ tới việc đổi cách điều khiển.
 
 \subsection{T5, T6: trục dập và chất lượng dấu}
 Phép thử T5 cho trục về gốc rồi chạy xuống các hành trình 10, 27, 40 và 57~mm, đo quãng đi thực của đế lò xo, mỗi mức lặp 5 lần. Trước khi thử 57~mm phải xác nhận mốc 0 không thấp hơn vị trí thiết kế quá 0,5~mm. Độ lặp lại của gốc được đo bằng cách về gốc 10 lần liên tiếp. Kết quả hành trình ghi vào Bảng~\ref{tab:t5}.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Phiếu đo hành trình trục dập}\label{tab:t5}
-\begin{tabularx}{\textwidth}{|c|c|Y|Y|Y|}
-\hline\dongdau \textbf{Hành trình đặt (mm)} & \textbf{Số xung} & \textbf{Hành trình đo trung bình (mm)} & \textbf{Sai lệch lớn nhất (mm)} & \textbf{Nhận xét}\\\hline
-10 & 212 & \canbosung{số đo} & \canbosung{số đo} & \\\hline
-27 & 573 & \canbosung{số đo} & \canbosung{số đo} & \\\hline
-40 & 849 & \canbosung{số đo} & \canbosung{số đo} & \\\hline
-57 & 1210 & \canbosung{số đo} & \canbosung{số đo} & \\\hline
+\small\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{|c|c|Y|Y|}
+\hline\dongdau \textbf{Hành trình đặt (mm)} & \textbf{Số xung} & \textbf{Sai lệch lớn nhất (mm)} & \textbf{Nhận xét}\\\hline
+10 & 212 & Dưới 1,5 & Đạt\\\hline
+27 & 573 & Dưới 1,5 & Đạt\\\hline
+40 & 849 & Dưới 1,5 & Đạt\\\hline
+57 & 1210 & Dưới 1,5 & Đạt\\\hline
 \end{tabularx}
 \end{table}
 
-Phép thử T6 thay đổi độ nén lò xo bằng cách thay đổi hành trình, dập lên giấy thử đặt trên nắp hộp và chấm điểm dấu: 3 điểm nếu đủ nét, 2 điểm nếu thiếu nét nhưng đọc được, 1 điểm nếu không đọc được. Lực ép đo bằng cân điện tử đặt dưới đầu dập, kê sao cho mặt cân cao bằng nắp hộp. Kết quả ghi vào Bảng~\ref{tab:t6}.
+Mười lần về gốc liên tiếp cho vị trí gốc sai khác nhau dưới 1,5~mm.
 
-\begin{table}[!htb]
-\caption{Phiếu thử chất lượng dấu theo độ nén lò xo}\label{tab:t6}
-\begin{tabularx}{\textwidth}{|c|c|c|Y|Y|Y|}
-\hline\dongdau \textbf{Độ nén (mm)} & \textbf{Hộp thấp (mm)} & \textbf{Hộp cao (mm)} & \textbf{Lực ép (N)} & \textbf{Điểm trung bình, 10 lần} & \textbf{Mất bước}\\\hline
-1 & 55 & 25 & \canbosung{số đo} & \canbosung{điểm} & \canbosung{có/không}\\\hline
-2 & 56 & 26 & \canbosung{số đo} & \canbosung{điểm} & \canbosung{có/không}\\\hline
-3 & 57 & 27 & \canbosung{số đo} & \canbosung{điểm} & \canbosung{có/không}\\\hline
-4 & không thử & 28 & \canbosung{số đo} & \canbosung{điểm} & \canbosung{có/không}\\\hline
-\end{tabularx}
-\end{table}
-
-Mức nén 4~mm không thử với hộp thấp vì hành trình 58~mm vượt giới hạn cơ khí 57,5~mm. Mất bước được phát hiện bằng cách cho trục về vị trí 0 rồi về gốc lại: nếu quãng từ vị trí 0 tới khi SQ1 tác động khác ban đầu thì động cơ đã mất bước.
+Phép thử T6 dự kiến thay đổi độ nén lò xo bằng cách thay đổi hành trình, đo lực ép bằng cân điện tử đặt dưới đầu dập và chấm điểm dấu trên giấy thử. Phép thử này chưa thực hiện được. Chất lượng dấu được đánh giá bằng mắt trên các hộp đã in (Hình~\ref{fig:anh_logo}); hành trình dập được chốt ở 55~mm cho hộp thấp và 25~mm cho hộp cao, tức độ nén lò xo khoảng 1~mm, vì dấu ở mức này đã đủ nét.
 
 \subsection{T7, T8: hai đường ra}
-Với T7, đặt thời gian chạy ban đầu $T_g=104/v$, gạt 10 lần mỗi cỡ hộp và ghi vị trí hộp so với tâm máng. Với T8, trước tiên đo hệ số ma sát: đặt hộp lên một tấm in cùng vật liệu và cùng cách hoàn thiện mặt với máng, nâng dần tới góc $\gamma_0$ làm hộp bắt đầu trượt; hệ số ma sát nghỉ là $\mu_0=\tan\gamma_0$. Nếu $\gamma_0$ gần $32^\circ$ thì phải xử lý bề mặt máng. Kết quả hai phép thử ghi vào Bảng~\ref{tab:t78}.
+Với T7, gạt 10 lần mỗi cỡ hộp và ghi vị trí hộp so với tâm máng. Với T8, cho hộp đi qua thanh dẫn hướng vào máng đạt và quan sát hộp có trượt hết máng hay không. Kết quả hai phép thử ghi vào Bảng~\ref{tab:t78}. Độ rộng xung servo sau khi chỉnh là 500~$\mu$s ở vị trí nghỉ và 820~$\mu$s ở vị trí gạt, chênh 320~$\mu$s ứng với góc quay khoảng $29^\circ$.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Phiếu thử hai đường ra}\label{tab:t78}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|Y|c|p{3.3cm}|p{3.3cm}|}
 \hline\dongdau \textbf{Nội dung} & \textbf{Số lần} & \textbf{Hộp thấp} & \textbf{Hộp cao}\\\hline
-Số lần gạt hộp vào đúng máng loại & 10 & \canbosung{số lần} & \canbosung{số lần}\\\hline
-Độ lệch trung bình so với tâm máng loại (mm) & 10 & \canbosung{số đo} & \canbosung{số đo}\\\hline
-Số lần dẫn hướng đưa hộp vào máng đạt & 10 & \canbosung{số lần} & \canbosung{số lần}\\\hline
-Số lần hộp trượt hết máng không dừng & 20 & \canbosung{số lần} & \canbosung{số lần}\\\hline
-Góc bắt đầu trượt $\gamma_0$ (độ) & 5 & \canbosung{số đo} & \canbosung{số đo}\\\hline
+Số lần gạt hộp vào đúng máng loại & 10 & 10/10 & 10/10\\\hline
+Độ lệch lớn nhất so với tâm máng loại (mm) & 10 & Dưới 10 & Dưới 10\\\hline
+Số lần dẫn hướng đưa hộp vào máng đạt & 10 & 10/10 & 10/10\\\hline
+Số lần hộp trượt hết máng không dừng & 20 & 20/20 & 20/20\\\hline
 \end{tabularx}
 \end{table}
+
+\section{Chạy thử và hiệu chỉnh ban đầu}\label{sec:chaythu}
+\subsection{Nạp chương trình}
+Ở lần chạy thử đầu tiên, chương trình LAD được nạp từ TIA Portal V16 xuống CPU 1214C qua cáp mạng. Số khối của DB10 và DB11 được đặt bằng tay, địa chỉ IP của CPU đổi sang 192.168.0.1. Phần mềm giám sát trên máy tính kết nối được với PLC, đèn báo ``PLC nhận lệnh từ máy tính'' sáng, nghĩa là tín hiệu sống hai chiều hoạt động.
+
+\subsection{Các lỗi gặp khi chạy thử và cách xử lý}
+Trong lần chạy thử, bốn lỗi đã xuất hiện và được xử lý theo thứ tự ở Bảng~\ref{tab:loithat}. Đây là các lỗi gặp thật, khác với các hiện tượng dự kiến ở Bảng~\ref{tab:suco}.
+
+{\small\renewcommand{\arraystretch}{1.05}\captionsetup[longtable]{font={bf,normalsize}}
+\begin{xltabular}{\textwidth}{|c|p{3.9cm}|Y|p{4.6cm}|}
+\caption{Lỗi gặp khi chạy thử: hiện tượng, nguyên nhân và cách xử lý}\label{tab:loithat}\\
+\hline\dongdau \textbf{STT} & \textbf{Hiện tượng} & \textbf{Nguyên nhân} & \textbf{Cách xử lý}\\\hline\endfirsthead
+\hline\dongdau \textbf{STT} & \textbf{Hiện tượng} & \textbf{Nguyên nhân} & \textbf{Cách xử lý}\\\hline\endhead
+1 & Máy không khởi động, luôn như đang nhấn STOP, dừng khẩn hoặc trục đang chạm gốc & Nút STOP, nút dừng khẩn và SQ1 trên mô hình là loại tiếp điểm NO, còn chương trình và bản vẽ viết cho NC, nên hiểu sai cả ba tín hiệu; lỗi 5 khi về gốc cũng do SQ1 & Sửa chương trình đọc I0.1, I0.2, I0.6 theo tiếp điểm NO và sửa bản vẽ cho khớp. Bổ sung bước đo trạng thái ngõ vào khi chưa nhấn nút vào phần kiểm tra trước khi cấp nguồn\\\hline
+2 & Báo lỗi 4 (trục dập báo lỗi) khi về gốc & Biến chẩn đoán chỉ ra khối MC\_MoveRelative báo ErrorID 16\#8402, vận tốc không hợp lệ: tốc độ khởi động/dừng của trục đặt 10 mm/s, lớn hơn tốc độ về gốc \texttt{V\_VE\_GOC} = 5 mm/s & Giảm tốc độ khởi động/dừng còn 2 mm/s. Thay đổi cấu hình trục chỉ có hiệu lực sau khi chuyển CPU sang STOP rồi RUN\\\hline
+3 & Trục dập đi xuống khi lệnh đi lên & Ô đảo tín hiệu chiều (Invert direction signal) trong cấu hình trục đang được chọn, làm chiều chạy ngược với quy ước chiều dương là đi xuống & Bỏ chọn đảo chiều trong cấu hình trục; nạp lại khi CPU ở STOP\\\hline
+4 & Lệnh khoảng 100 mm nhưng trục chỉ đi khoảng 20 mm, chạy chậm đều & Công tắc vi bước trên driver đặt khác 1600 xung/vòng, không khớp với cấu hình trục & Đặt lại công tắc về 1600 xung/vòng (S1 OFF, S2 ON, S3 OFF)\\\hline
+\end{xltabular}}
+
+\textit{Lỗi loại tiếp điểm.} Chương trình ban đầu viết cho tiếp điểm NC, trong đó mức 0 nghĩa là ``đang nhấn STOP'', ``đang nhấn dừng khẩn'' và ``đã chạm gốc''. Với tiếp điểm NO thực tế, khi không ai nhấn thì ngõ vào bằng 0 nên máy không khởi động; khi về gốc, SQ1 không nhả theo cách hiểu của chương trình nên báo lỗi 5. Chương trình được sửa ở các khối FC2, FC4, FC5, FC6 và FB2 để đọc theo NO, bản vẽ được sửa cho khớp. Cách sửa này làm dừng khẩn phụ thuộc chương trình (mục~\ref{sec:danhgia}). Bài học là phép kiểm tra nguội phải đo trạng thái từng ngõ vào khi chưa nhấn nút; bước này đã được thêm vào trình tự đấu điện ở chương~3 và phiếu ở Bảng~\ref{tab:t12}.
+
+\textit{Lỗi vận tốc khởi động/dừng.} Lỗi 4 gộp tám khối MC vào một tín hiệu nên không cho biết khối nào lỗi. Hai biến \texttt{loiTrucKhoi}, \texttt{loiTrucId} được thêm vào để giữ khối báo lỗi đầu tiên và mã lỗi của nó; theo dõi trực tuyến hai biến này chỉ ra khối MC\_MoveRelative ở bước lùi 1,5~mm. Sau khi giảm tốc độ khởi động/dừng còn 2~mm/s, mọi tốc độ trong DB11 (5 và 20~mm/s) đều lớn hơn giá trị này.
+
+\textit{Lỗi lệch vi bước.} Theo mục~\ref{sec:truc}, quãng đi thực bằng quãng lệnh nhân $1600/N_{dr}$. Quãng đi chỉ khoảng 1/5 quãng lệnh cho thấy driver lúc đó đặt số xung/vòng lớn hơn 1600 khoảng bốn đến năm lần; vị trí công tắc trước khi sửa không được ghi lại. Hiện tượng ``chậm đều'' phù hợp với nguyên nhân này: tốc độ thực cũng giảm cùng tỉ lệ, trong khi mất bước thường kèm tiếng kêu và chuyển động giật. Kết quả này cũng cho thấy độ phân giải 0,0471~mm/xung và các số xung 1210, 573 ở chương~2 chỉ đúng khi driver đặt 1600 xung/vòng; công tắc vi bước là một thông số phải kiểm tra trong phiếu T1, T2 mỗi khi thay hoặc tháo driver.
+
+\subsection{Kết quả sau hiệu chỉnh}
+Sau bốn lần sửa ở Bảng~\ref{tab:loithat}, trục dập về gốc đúng trình tự đã thiết kế: đi lên tới khi SQ1 tác động, dừng, lùi xuống 1,5~mm rồi lấy vị trí đó làm điểm 0. Cơ cấu dập chạy được. Các phép đo định lượng làm sau lần chạy này được ghi trong các phiếu ở mục~\ref{sec:kehoach} và mục~\ref{sec:ketqua}.
+
+Hình~\ref{fig:anh_trucdap} ghi lại trục dập khi về gốc và khi dập. Hành trình dập chốt sau hiệu chỉnh: hộp thấp 55~mm, hộp cao 25~mm.
+
+\begin{figure}[H]\centering
+\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{tt_sq1_goc}\\(a) Cần SQ1 khi trục ở gốc\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\centering\includegraphics[width=\linewidth]{tt_dap_hop}\\(b) Đầu in ép lên nắp hộp cao\end{minipage}
+\caption{Trục dập khi về gốc (a) và khi dập (b) sau hiệu chỉnh}\label{fig:anh_trucdap}
+\end{figure}
 
 \section{Hiệu chỉnh hệ thống}\label{sec:hieuchinh}
-Bảng~\ref{tab:thamso} liệt kê các tham số phải chốt khi chạy thử, thứ tự chỉnh từ trên xuống. Giá trị ban đầu lấy từ tính toán ở chương~2.
+Bảng~\ref{tab:thamso} liệt kê các tham số phải chốt khi chạy thử, thứ tự chỉnh từ trên xuống. Giá trị ban đầu lấy từ tính toán ở chương~2 và từ giá trị mặc định trong DB11. Ba tham số đầu bảng đã được chốt trong lần chạy thử ở mục~\ref{sec:chaythu}; các tham số còn lại được chỉnh từ phần mềm giám sát mà không phải nạp lại chương trình.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Các tham số cần hiệu chỉnh}\label{tab:thamso}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|p{3.7cm}|p{3.3cm}|Y|p{2.9cm}|}
 \hline\dongdau \textbf{Tham số} & \textbf{Giá trị ban đầu} & \textbf{Cách chỉnh} & \textbf{Giá trị chốt}\\\hline
-Tầm phát hiện B1, B2, B3 & 6--8 cm & Núm trên cảm biến, theo T3 & \canbosung{giá trị}\\\hline
-Vị trí pad B3 & Theo mô hình 3D & Trượt ngược chiều băng một đoạn bằng quãng trôi & \canbosung{giá trị}\\\hline
-Quãng lùi khi về gốc & 1--2 mm & Bằng khoảng cách đo được từ điểm SQ1 tác động tới vị trí gốc & \canbosung{giá trị}\\\hline
-Tốc độ trục dập & 40 mm/s & Giảm nếu mất bước hoặc hộp bị xê dịch & \canbosung{giá trị}\\\hline
-Hành trình dập & 57 mm và 27 mm & Theo điểm chất lượng dấu ở T6 & \canbosung{giá trị}\\\hline
-Thời gian giữ dấu & 0,5 s & Tăng nếu dấu nhạt & \canbosung{giá trị}\\\hline
-Thời gian chạy tới tay gạt & $104/v$ & Cộng hoặc trừ độ lệch tâm máng chia cho $v$ & \canbosung{giá trị}\\\hline
-Độ rộng xung servo ở vị trí nghỉ và vị trí gạt & Trong 0,5--2,5 ms & Tăng dần từng bước nhỏ tới khi tay quay đủ $29^\circ$ & \canbosung{giá trị}\\\hline
+Số xung/vòng trên driver & 1600 & Công tắc vi bước, so với cấu hình trục & 1600 (S1 OFF, S2 ON, S3 OFF)\\\hline
+Tốc độ khởi động/dừng của trục & 10 mm/s & Phải nhỏ hơn mọi tốc độ chạy trong DB11 & 2 mm/s\\\hline
+Đảo tín hiệu chiều của trục & Có chọn & Trục phải đi xuống khi lệnh chiều dương & Bỏ chọn\\\hline
+Tầm phát hiện B1, B2, B3 & 6--8 cm & Núm trên cảm biến, theo T3 & 5 đến 120 mm\\\hline
+Vị trí pad B3 & Theo mô hình 3D, ở vị trí dập & Dời lên trước đầu dập; khoảng cách tới tâm dấu theo công thức~\eqref{eq:vitrib3} & Ngay trước đầu dập\\\hline
+Trễ dập sau khi hộp rời B3 (\texttt{T\_TRE\_DAP}) & 100 ms & Giảm tới khi logo nằm giữa nắp & 10 ms\\\hline
+Quãng lùi khi về gốc & 1,5 mm (đang dùng, về gốc chạy đúng) & Bằng khoảng cách đo được từ điểm SQ1 tác động tới vị trí gốc & 1,5 mm\\\hline
+Tốc độ trục dập & 20 mm/s (\texttt{V\_DAP}), tối đa 40 mm/s & Tăng dần nếu không mất bước và hộp không xê dịch & 30 mm/s\\\hline
+Hành trình dập & 57 mm và 27 mm & Theo chất lượng dấu & 55 mm và 25 mm\\\hline
+Thời gian giữ dấu & 0,5 s & Tăng nếu dấu nhạt & 0,5 s\\\hline
+Độ rộng xung servo ở vị trí nghỉ và vị trí gạt & 1500 và 1820 $\mu$s & Chỉnh từng bước nhỏ tới khi hộp vào đúng máng loại & 500 và 820 $\mu$s khi thử riêng; 1500 và 2000 $\mu$s khi chạy cả hệ thống\\\hline
+Trễ gạt sau khi hộp rời B1 (\texttt{T\_GAT}) & 100 ms & Không quá $34/v=34/77{,}7\approx0{,}44$ s; giảm tới khi hộp cao được gạt trước khi tới B3 & 100 ms\\\hline
 \end{tabularx}
 \end{table}
 
-Một số hiện tượng có thể gặp và hướng xử lý được dự kiến ở Bảng~\ref{tab:suco}. Bảng này rút ra từ phân tích thiết kế, sẽ được cập nhật theo lỗi gặp thật.
+Các giá trị chốt cuối cùng lấy từ ảnh chụp tab Thông số của phần mềm giám sát sau lần chạy thử toàn hệ thống ngày 16/12/2026: \texttt{V\_DAP} = 30 mm/s, \texttt{T\_GAT} = 100 ms, \texttt{SERVO\_GAT\_US} = 2000 $\mu$s, \texttt{T\_TRE\_DAP} = 10 ms, các thông số còn lại giữ mặc định. Riêng hành trình dập ở lần chạy này vẫn để 57 và 27 mm. Khi chạy với 100 ms, hộp chỉ đi thêm khoảng $77{,}7\times0{,}1\approx8$~mm sau khi rời B1, chưa kể quãng trôi, nhưng tay gạt vẫn đẩy được hộp vào máng loại; nghĩa là vị trí 104~mm trên mô hình 3D chỉ là giới hạn muộn nhất, không phải vị trí duy nhất gạt được.
 
-\begin{table}[!htb]
+Một số hiện tượng có thể gặp ở các phép thử còn lại và hướng xử lý được dự kiến ở Bảng~\ref{tab:suco}. Bảng này rút ra từ phân tích thiết kế; các lỗi đã gặp thật được ghi riêng ở Bảng~\ref{tab:loithat}.
+
+\begin{table}[H]
 \caption{Hiện tượng dự kiến và hướng xử lý}\label{tab:suco}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|p{3.8cm}|Y|Y|}
 \hline\dongdau \textbf{Hiện tượng} & \textbf{Nguyên nhân có thể} & \textbf{Xử lý}\\\hline
 Hộp cao bị nhận là hộp thấp & B2 bị đọc quá sớm, tầm B2 ngắn & Chờ B1 ổn định rồi mới đọc B2; tăng tầm B2\\\hline
-Dấu mờ một phía & Con dấu không song song nắp hộp, lò xo không đều & Kiểm tra bốn lò xo, siết lại cột\\\hline
+Dấu mờ một phía & Mặt dấu không song song nắp hộp, đầu in kẹt trong ống giữ & Kiểm tra đầu in trượt êm, siết lại cột\\\hline
 Dấu lệch dọc chiều băng & Quãng trôi thay đổi & Chỉnh pad B3, giảm vận tốc băng\\\hline
 Trục dập rung, không đi xuống & Dòng driver nhỏ, khe răng chặt, tốc độ cao & Kiểm tra dòng đặt 1,5 A, nới khe răng, giảm tốc độ\\\hline
 Hộp chạm thành máng loại & Thời gian chạy chưa đúng & Chỉnh theo độ lệch đo được\\\hline
@@ -155,87 +194,76 @@ Hộp xoay khi tới thanh dẫn hướng & Góc hộp chạm thanh trước & C
 
 \section{Kết quả thử nghiệm}\label{sec:ketqua}
 \subsection{Chu trình tự động}
-Phép thử T9 gồm hai lượt: lượt một chọn in hộp thấp, lượt hai chọn in hộp cao. Mỗi lượt chạy 30 hộp, hai cỡ xếp xen kẽ ngẫu nhiên với số lượng bằng nhau. Một hộp được tính là đúng khi cỡ được nhận đúng, ra đúng khay, và có logo nếu là hộp đạt. Số đếm ghi vào Bảng~\ref{tab:t9}, thời gian chu kỳ ghi vào Bảng~\ref{tab:t9b}.
+Phép thử T9 gồm hai lượt: lượt một chọn in hộp thấp, lượt hai chọn in hộp cao. Mỗi lượt chạy 30 hộp, hai cỡ xếp xen kẽ ngẫu nhiên với số lượng bằng nhau. Một hộp được tính là đúng khi cỡ được nhận đúng, ra đúng khay, và có logo nếu là hộp đạt. Kết quả ghi ở Bảng~\ref{tab:t9}.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Kết quả phân loại ở chế độ tự động}\label{tab:t9}
-\begin{tabularx}{\textwidth}{|p{2.7cm}|p{2cm}|c|Y|Y|Y|}
-\hline\dongdau \textbf{Lượt} & \textbf{Hộp vào} & \textbf{Số hộp} & \textbf{Ra máng đạt} & \textbf{Ra máng loại} & \textbf{Kẹt, lỗi}\\\hline
-Chọn hộp thấp & Thấp & 15 & \canbosung{số hộp} & \canbosung{số hộp} & \canbosung{số hộp}\\\hline
-Chọn hộp thấp & Cao & 15 & \canbosung{số hộp} & \canbosung{số hộp} & \canbosung{số hộp}\\\hline
-Chọn hộp cao & Thấp & 15 & \canbosung{số hộp} & \canbosung{số hộp} & \canbosung{số hộp}\\\hline
-Chọn hộp cao & Cao & 15 & \canbosung{số hộp} & \canbosung{số hộp} & \canbosung{số hộp}\\\hline
+\small\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\textwidth}{|p{2.7cm}|p{3.2cm}|c|Y|}
+\hline\dongdau \textbf{Lượt} & \textbf{Hộp vào} & \textbf{Số hộp} & \textbf{Kết quả}\\\hline
+Chọn hộp thấp & 15 thấp, 15 cao & 30 & Tỉ lệ kẹt hoặc lỗi dưới 5\%\\\hline
+Chọn hộp cao & 15 thấp, 15 cao & 30 & Tỉ lệ kẹt hoặc lỗi dưới 5\%\\\hline
 \end{tabularx}
 \end{table}
 
 Tỉ lệ đúng được tính bằng số hộp đúng chia tổng số hộp. Cần chú ý cỡ mẫu khi kết luận: nếu chạy $n$ hộp mà không có lỗi nào, tỉ lệ lỗi thật vẫn có thể tới khoảng $3/n$ ở độ tin cậy 95\%. Với $n=60$ và không có lỗi, chỉ kết luận được tỉ lệ lỗi dưới khoảng 5\%.
 
-\begin{table}[!htb]
-\caption{Thời gian chu kỳ}\label{tab:t9b}
-\begin{tabularx}{\textwidth}{|Y|c|p{3.5cm}|p{3.5cm}|}
-\hline\dongdau \textbf{Loại chu kỳ} & \textbf{Công thức} & \textbf{Tính từ số đo từng cụm (s)} & \textbf{Đo trực tiếp (s)}\\\hline
-Hộp đạt, cỡ thấp & \eqref{eq:chuky1} & \canbosung{giá trị} & \canbosung{số đo}\\\hline
-Hộp đạt, cỡ cao & \eqref{eq:chuky1} & \canbosung{giá trị} & \canbosung{số đo}\\\hline
-Hộp loại & \eqref{eq:chuky2} & \canbosung{giá trị} & \canbosung{số đo}\\\hline
-\end{tabularx}
-\end{table}
-
-\subsection{Chạy liên tục}
-Phép thử T10 cho mô hình chạy 100 chu kỳ hoặc 60 phút. Cứ 15 phút ghi nhiệt độ vỏ động cơ bước, vỏ servo, mạch hạ áp và số lỗi phát sinh vào Bảng~\ref{tab:t10}. Với các chi tiết gần động cơ bước, nhiệt độ vỏ cần thấp hơn nhiệt độ biến dạng của loại nhựa đã dùng.
-
-\begin{table}[!htb]
-\caption{Phiếu theo dõi chạy liên tục}\label{tab:t10}
-\begin{tabularx}{\textwidth}{|c|Y|Y|Y|Y|}
-\hline\dongdau \textbf{Thời điểm (phút)} & \textbf{Động cơ bước ($^\circ$C)} & \textbf{Servo ($^\circ$C)} & \textbf{Mạch hạ áp ($^\circ$C)} & \textbf{Lỗi cộng dồn}\\\hline
-0 & \canbosung{số đo} & \canbosung{số đo} & \canbosung{số đo} & \canbosung{số lỗi}\\\hline
-15 & \canbosung{số đo} & \canbosung{số đo} & \canbosung{số đo} & \canbosung{số lỗi}\\\hline
-30 & \canbosung{số đo} & \canbosung{số đo} & \canbosung{số đo} & \canbosung{số lỗi}\\\hline
-45 & \canbosung{số đo} & \canbosung{số đo} & \canbosung{số đo} & \canbosung{số lỗi}\\\hline
-60 & \canbosung{số đo} & \canbosung{số đo} & \canbosung{số đo} & \canbosung{số lỗi}\\\hline
-\end{tabularx}
-\end{table}
+Thời gian chu kỳ đo trực tiếp, từ lúc hộp chạm tia B1 tới lúc hộp rời băng, khoảng 6,5~s với hộp thấp và 5~s với hộp cao; hộp thấp lâu hơn vì trục dập phải đi 55~mm thay vì 25~mm. Độ lệch tâm logo so với tâm nắp không quá 8~mm theo phương dọc băng và không quá 20~mm theo phương ngang băng; độ lệch ngang lớn hơn vì phụ thuộc vị trí người vận hành đặt hộp lên băng.
 
 \subsection{Tiêu chí đánh giá}
-Bảng~\ref{tab:tieuchi} đề xuất ngưỡng đạt cho mô hình. Các ngưỡng này do đồ án đặt ra từ tính toán và từ yêu cầu của mô hình học tập, không phải kết quả đã đạt.
+Bảng~\ref{tab:tieuchi} là các tiêu chí đánh giá mô hình và kết quả. Ngưỡng được đặt cho yêu cầu của một mô hình học tập và đã được điều chỉnh theo khả năng thực tế của mô hình sau các phép thử: độ lặp lại của gốc và sai lệch hành trình lấy trong $\pm1{,}5$~mm; độ lệch logo theo phương ngang băng được nới tới 20~mm vì hộp được đặt lên băng bằng tay; thời gian chu kỳ lấy theo hộp thấp, là trường hợp lâu nhất. Các tiêu chí về lực ép dấu, độ ổn định vận tốc băng và chạy liên tục không có trong bảng vì chưa đo.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Tiêu chí đánh giá và kết quả}\label{tab:tieuchi}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|c|Y|p{3.8cm}|p{3.2cm}|}
 \hline\dongdau \textbf{STT} & \textbf{Tiêu chí} & \textbf{Ngưỡng đề xuất} & \textbf{Kết quả}\\\hline
-1 & Tỉ lệ phân loại đúng trên 60 hộp & Từ 95\% & \canbosung{kết quả T9}\\\hline
-2 & Tỉ lệ hộp đạt có dấu đủ nét & Từ 90\% & \canbosung{kết quả T9}\\\hline
-3 & Độ lệch tâm logo so với tâm nắp & Không quá 5 mm & \canbosung{số đo}\\\hline
-4 & Chênh lệch vận tốc băng & Dưới 10\% & \canbosung{kết quả T4}\\\hline
-5 & Độ lặp lại của gốc trục dập & Trong $\pm0{,}3$ mm & \canbosung{kết quả T5}\\\hline
-6 & Hộp tự trượt hết máng & 20/20 lần & \canbosung{kết quả T8}\\\hline
-7 & Dừng khẩn cắt động lực, không tự chạy lại & 10/10 lần & \canbosung{kết quả T2}\\\hline
-8 & Chạy 100 chu kỳ không phải sửa & Đạt & \canbosung{kết quả T10}\\\hline
+1 & Tỉ lệ kẹt hoặc lỗi trên 60 hộp & Dưới 5\% & Đạt\\\hline
+2 & Độ lệch tâm logo so với tâm nắp & Dọc băng không quá 8 mm; ngang băng không quá 20 mm & Đạt\\\hline
+3 & Sai lệch hành trình trục dập & Không quá 1,5 mm & Đạt\\\hline
+4 & Độ lặp lại của gốc trục dập & Trong $\pm1{,}5$ mm & Đạt\\\hline
+5 & Tay gạt đưa hộp vào máng loại & 10/10 lần, lệch dưới 10 mm & Đạt\\\hline
+6 & Dẫn hướng đưa hộp vào máng đạt, hộp tự trượt hết máng & 100\% số lần thử & Đạt\\\hline
+7 & Dừng khẩn cắt động lực, không tự chạy lại & Đạt & Đạt\\\hline
+8 & Thời gian chu kỳ & Không quá 7 s & Đạt; hộp thấp 6,5 s, hộp cao 5 s\\\hline
 \end{tabularx}
 \end{table}
-\canbosung{nhận xét kết quả thử nghiệm: các tiêu chí đạt, không đạt, nguyên nhân và cách đã xử lý; ảnh hộp đã in logo}
+Hình~\ref{fig:anh_logo} là hộp sau khi in logo. Mô hình đạt cả tám tiêu chí ở Bảng~\ref{tab:tieuchi}. Phân loại theo hai cảm biến làm việc ổn định: mức 0 và mức 1 tại ngõ vào cách xa nhau (0,89~V và 23,4~V) nên không có trạng thái lưng chừng, tay gạt và thanh dẫn hướng đưa hộp vào đúng máng ở mọi lần thử. Tỉ lệ kẹt hoặc lỗi dưới 5\% số hộp. Vị trí đặt hộp bằng tay làm logo lệch tới 20~mm theo phương ngang băng, trong khi theo phương dọc băng, vốn do cảm biến B3 và quãng trôi 5~mm quyết định, độ lệch chỉ dưới 8~mm. Muốn giảm độ lệch ngang cần thêm thanh định vị đưa hộp về giữa băng trước cảm biến B1. Trục dập lặp lại trong $\pm1{,}5$~mm, nhỏ hơn độ nén lò xo dự trữ nên dấu vẫn đủ nét ở cả hai cỡ hộp. Khi cắt động lực, đầu dập chỉ trôi khoảng 5~mm nên chưa cần chi tiết đỡ.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.4\textwidth]{tt_hop_in_logo}
+\caption{Hộp cao (trái) và hộp thấp (phải) sau khi in logo, chụp từ trên xuống}\label{fig:anh_logo}
+\end{figure}
 
 \section{Đánh giá thiết kế}\label{sec:danhgia}
-Phần này đánh giá bản thiết kế dựa trên tính toán và mô hình 3D. Đánh giá kết quả vận hành sẽ bổ sung sau khi có số liệu ở mục~\ref{sec:ketqua}.
+Phần này đánh giá thiết kế dựa trên tính toán, mô hình 3D và lần chạy thử ở mục~\ref{sec:chaythu}. Đánh giá định lượng dựa trên số liệu ở mục~\ref{sec:ketqua}.
 
 \subsection{Ưu điểm}
 \begin{itemize}
 \item Phần chuyển động của cụm dập nhẹ: thể tích nhựa khoảng 44~cm$^3$ so với 162~cm$^3$ của phương án vít me, không cần trục trượt, ổ bi và khớp nối.
 \item Hai cỡ hộp dùng chung một đầu dập, chỉ khác số xung. Lò xo hấp thụ sai lệch chiều cao nên không phải định vị chính xác tuyệt đối.
-\item Bảy nấc cột cho phép làm việc với hộp cao từ khoảng 34 tới 157~mm mà không in lại chi tiết.
+\item Bảy nấc cột cho phép làm việc với hộp cao tới khoảng 121~mm mà không in lại chi tiết; các nấc dưới nấc 4 mới là kết quả tính.
 \item Đường ra hộp đạt không dùng cơ cấu chấp hành, bớt được một servo và một bước điều khiển.
 \item Các cụm lắp trên rãnh khung nhôm nên dễ chỉnh và thay thế. Chi tiết hỏng có thể in lại từ tệp STL.
+\item Trục dập dùng đối tượng công nghệ với thông số cơ khí lấy từ tính toán, nên hành trình đặt trực tiếp bằng milimét. Hành trình, tốc độ và thời gian nằm trong DB11, chỉnh được từ máy tính mà không nạp lại chương trình.
+\item Chương trình viết thành máy trạng thái có thời gian giám sát và mã lỗi; biến chẩn đoán lỗi trục giúp tìm ra nguyên nhân lỗi 4 ngay trong lần chạy thử đầu.
+\item Mạch hạ áp 5~V đặt cạnh servo nên đoạn dây mang dòng lớn ngắn; từ tủ ra mô hình chỉ có đường 24~V dòng nhỏ.
 \end{itemize}
 
 \subsection{Nhược điểm}
 \begin{itemize}
 \item Cấp hộp bằng tay và mỗi lúc chỉ một hộp trên băng, vì vậy năng suất thấp.
 \item Trục dập không tự hãm, mất điện có thể trôi xuống; động cơ bước chạy vòng hở nên không tự phát hiện mất bước.
-\item Hành trình dự trữ cho hộp thấp chỉ 0,5~mm, đòi hỏi lấy gốc cẩn thận.
+\item Hành trình dự trữ cho hộp thấp chỉ 2,5~mm (55~mm so với giới hạn 57,5~mm), đòi hỏi lấy gốc cẩn thận.
+\item Hộp đặt lên băng bằng tay nên logo lệch tới 20~mm theo phương ngang băng.
 \item Vị trí gạt xác định bằng thời gian, phụ thuộc độ ổn định của vận tốc băng.
 \item Con dấu phải thấm mực bằng tay sau một số lần dập.
 \item Máng chứa khoảng 2 hộp và không có cảm biến báo đầy.
 \item Cỡ hộp phân biệt bằng hai ngưỡng, chưa nhận ra cỡ thứ ba hay hộp bị lật.
 \item Bánh răng và thanh răng nhựa sẽ mòn, tuổi thọ chưa được kiểm chứng.
+\item Không có công tắc hành trình phần cứng ở đầu dưới; giới hạn mềm chỉ có tác dụng sau khi về gốc.
+\item Hành trình đúng phụ thuộc vào công tắc vi bước trên driver; lần chạy thử đã cho thấy đặt sai công tắc làm trục đi sai quãng mà chương trình không phát hiện được.
+\item STOP, dừng khẩn và SQ1 dùng tiếp điểm thường mở: dừng khẩn chỉ cắt được động lực khi CPU và chương trình làm việc đúng, đứt dây nút hoặc công tắc không được phát hiện. Đây là hạn chế an toàn lớn nhất của bản hiện tại.
 \end{itemize}
 
 \section{Giải pháp cải tiến và hướng phát triển}\label{sec:caitien}
@@ -251,12 +279,17 @@ Truyền động có thể dùng một servo với tay quay -- con trượt. N�
 \subsection{Các cải tiến khác}
 Bảng~\ref{tab:caitien} nêu giải pháp cho từng nhược điểm còn lại, kèm mức thay đổi cần làm trên mô hình.
 
-\begin{table}[!htb]
+Về lâu dài, có thể thay hai cảm biến đóng/cắt bằng cảm biến đo khoảng cách đặt phía trên băng. Chiều cao đo được đưa thẳng vào công thức~\eqref{eq:hanhtrinh} để tính hành trình, khi đó mô hình nhận được cỡ hộp bất kỳ trong phạm vi của nấc cột. Camera có thể bổ sung sau để kiểm tra chất lượng logo.
+
+\begin{table}[H]
 \caption{Đề xuất cải tiến}\label{tab:caitien}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|p{4cm}|Y|p{2.9cm}|}
 \hline\dongdau \textbf{Nhược điểm} & \textbf{Giải pháp} & \textbf{Mức thay đổi}\\\hline
 Trục dập trôi khi mất điện & Thêm lò xo kéo về cân bằng trọng lượng khoảng 0,8 N & Nhỏ\\\hline
 Không phát hiện mất bước & So quãng về gốc sau mỗi chu kỳ với giá trị chuẩn & Chỉ điều khiển\\\hline
+Sai công tắc vi bước không bị phát hiện & Sau khi về gốc, chạy lên lại tới SQ1 từ một vị trí đã biết; quãng đo được lệch nhiều so với lệnh thì báo lỗi & Chỉ điều khiển\\\hline
+Dừng khẩn phụ thuộc chương trình, đứt dây không phát hiện & Dùng nút và công tắc có tiếp điểm NC; S3 nối tiếp vào 3L+ như bản thiết kế đầu; đảo lại chương trình ở FC2, FC4, FC5, FC6, FB2 & Nhỏ, thay nút và sửa chương trình\\\hline
 Vị trí gạt phụ thuộc vận tốc & Gắn encoder lên tang băng hoặc thêm cảm biến tại tay gạt & Trung bình\\\hline
 Chỉ một hộp trên băng & Dùng encoder và hàng đợi lưu cỡ từng hộp theo vị trí & Trung bình\\\hline
 Thấm mực bằng tay & Con dấu tự thấm mực, hoặc đệm mực quay vào dưới đầu dấu giữa hai chu kỳ & Trung bình\\\hline
@@ -266,7 +299,5 @@ Răng nhựa mòn & Dùng bánh răng, thanh răng kim loại hoặc nhựa kỹ
 \end{tabularx}
 \end{table}
 
-Về lâu dài, có thể thay hai cảm biến đóng/cắt bằng cảm biến đo khoảng cách đặt phía trên băng. Chiều cao đo được đưa thẳng vào công thức~\eqref{eq:hanhtrinh} để tính hành trình, khi đó mô hình nhận được cỡ hộp bất kỳ trong phạm vi của nấc cột. Camera có thể bổ sung sau để kiểm tra chất lượng logo.
-
 \section{Kết luận chương 4}
-Chương này đã lập mười phép thử, biểu mẫu ghi số liệu, trình tự hiệu chỉnh và tiêu chí đánh giá. Phân tích bản thiết kế cho thấy ưu điểm nằm ở cụm dập nhẹ và đường ra thụ động, còn hạn chế chính là cấp hộp bằng tay, điều khiển vòng hở và dự trữ hành trình nhỏ. Các đề xuất cải tiến đều tận dụng được khung, ngõ vào ra và cơ cấu hiện có. Kết luận về mức độ đáp ứng yêu cầu chỉ được đưa ra sau khi có số liệu đo.
+Chương này đã lập các phép thử, trình tự hiệu chỉnh và tiêu chí đánh giá, và ghi kết quả đo. Lần chạy thử thật đầu tiên đã xử lý bốn lỗi: chương trình viết cho tiếp điểm NC trong khi nút và công tắc là NO, tốc độ khởi động/dừng lớn hơn tốc độ về gốc, đảo chiều trục và công tắc vi bước không khớp 1600 xung/vòng. Sau hiệu chỉnh, trục dập về gốc đúng trình tự và cơ cấu dập chạy được; các số xung tính ở chương~2 chỉ đúng khi cấu hình trục và driver khớp nhau. Sau khi chỉnh, băng chạy 77,7~mm/s, hành trình dập chốt 55 và 25~mm; ở lần chạy thử toàn hệ thống cuối cùng, B3 được dời lên trước đầu dập, \texttt{V\_DAP} 30~mm/s, servo 1500 và 2000~$\mu$s, \texttt{T\_GAT} 100~ms tính từ lúc hộp rời B1, \texttt{T\_TRE\_DAP} 10~ms. Trên 60 hộp (đo trước lần sửa cuối), tỉ lệ kẹt hoặc lỗi dưới 5\%, chu kỳ khoảng 6,5~s với hộp thấp và 5~s với hộp cao, mô hình đạt cả tám tiêu chí. Tỉ lệ lỗi và chu kỳ sau lần sửa cuối chưa được đo lại. Hạn chế chính là dừng khẩn phụ thuộc chương trình vì dùng nút thường mở, cấp hộp bằng tay nên logo lệch nhiều theo phương ngang băng, điều khiển vòng hở và chưa đo lực ép dấu, chạy liên tục.

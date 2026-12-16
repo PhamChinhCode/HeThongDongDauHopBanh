@@ -1,0 +1,70 @@
+== Khối của PLC_2
+  GlobalDB DB_PC [10] DB consistent=True
+  GlobalDB DB_THONG_SO [11] DB consistent=True
+  OB Main [1] LAD consistent=True
+  FB FB_DongDau_LAD [1] LAD consistent=True
+  InstanceDB iDB_DongDau [3] DB consistent=True
+  FC KetNoiPC1 [1] LAD consistent=True
+  FC InputLAD [2] LAD consistent=True
+== Khối hệ thống
+    R_TRIG [1001] 1.0
+    F_TRIG [1002] 1.0
+    MC_Power [1107] 7.0
+    MC_Reset [1108] 7.0
+    MC_MoveVelocity [1105] 7.0
+    MC_Halt [1100] 7.0
+    MC_MoveRelative [1104] 7.0
+    MC_Home [1101] 7.0
+    MC_MoveAbsolute [1102] 7.0
+    MC_MoveJog [1103] 7.0
+    tMatPc [2] 1.0
+    rStart [4] 1.0
+== Tag
+  Default tag table: DAP_PUL Bool %Q0.0
+  Default tag table: DAP_DIR Bool %Q0.1
+  Default tag table: START Bool %I0.0
+  Default tag table: STOP Bool %I0.1
+  Default tag table: EMG_OK Bool %I0.2
+  Default tag table: CB_THAP Bool %I0.3
+  Default tag table: CB_CAO Bool %I0.4
+  Default tag table: CB_DAP Bool %I0.5
+  Default tag table: GOC_DAP Bool %I0.6
+  Default tag table: DL_OK Bool %I0.7
+  Default tag table: DAP_ENA Bool %Q0.3
+  Default tag table: BANG_TAI Bool %Q0.4
+  Default tag table: DONG_LUC Bool %Q0.5
+  Default tag table: SERVO_PWM Word %QW1002
+  Default tag table: NGO_VAO Byte %IB0
+  Default tag table: NGO_RA Byte %QB0
+== Hằng hệ thống
+  None Pip 65535
+  Automatic update Pip 0
+  PIP 1 Pip 1
+  PIP 2 Pip 2
+  PIP 3 Pip 3
+  PIP 4 Pip 4
+  PIP OB Servo Pip 32768
+  Local~MC Hw_SubModule 51
+  Local~Common Hw_SubModule 50
+  Local~Device Hw_Device 32
+  Local~Configuration Hw_SubModule 33
+  Local~Exec Hw_SubModule 52
+  Local Hw_SubModule 49
+  Local~PROFINET_interface_1 Hw_Interface 64
+  Local~PROFINET_interface_1~Port_1 Hw_Interface 65
+  Local~HSC_1 Hw_Hsc 257
+  Local~HSC_2 Hw_Hsc 258
+  Local~HSC_3 Hw_Hsc 259
+  Local~HSC_4 Hw_Hsc 260
+  Local~HSC_5 Hw_Hsc 261
+  Local~HSC_6 Hw_Hsc 262
+  Local~AI_2_1 Hw_SubModule 263
+  Local~DI_14_DQ_10_1 Hw_SubModule 264
+  Local~OPC_UA Hw_SubModule 117
+  Local~Pulse_1 Hw_Pto 265
+  Local~Pulse_2 Hw_Pwm 266
+  Local~Pulse_3 Hw_Pwm 267
+  Local~Pulse_4 Hw_Pwm 268
+  OB_Main OB_PCYCLE 1
+== Đối tượng công nghệ
+  Truc_Dap [1]

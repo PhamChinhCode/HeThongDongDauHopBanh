@@ -1,10 +1,11 @@
-\chapter{PHÂN TÍCH YÊU CẦU VÀ LỰA CHỌN THIẾT BỊ SỬ DỤNG}
+\chapter[PHÂN TÍCH YÊU CẦU VÀ LỰA CHỌN THIẾT BỊ SỬ DỤNG]{PHÂN TÍCH YÊU CẦU VÀ\\LỰA CHỌN THIẾT BỊ SỬ DỤNG}
 \section{Yêu cầu kỹ thuật của hệ thống}\label{sec:yeucau}
 \subsection{Yêu cầu chức năng và yêu cầu cơ khí}
-Từ quy trình ở mục~\ref{sec:quytrinh}, các yêu cầu được viết thành những điều kiểm tra được như Bảng~\ref{tab:yeucau_ck}. Cột ``cơ sở'' cho biết con số đến từ đâu, để khi thay đổi thiết kế thì biết phải tính lại chỗ nào.
+Từ quy trình ở mục~\ref{sec:quytrinh}, các yêu cầu được viết thành những điều kiểm tra được như Bảng~\ref{tab:yeucau_ck}.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Yêu cầu chức năng và cơ khí}\label{tab:yeucau_ck}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|c|Y|p{3.6cm}|p{4cm}|}
 \hline\dongdau \textbf{STT} & \textbf{Yêu cầu} & \textbf{Giá trị} & \textbf{Cơ sở}\\\hline
 1 & Kích thước đáy hộp & 70 $\times$ 70 mm, góc bo R10 & Mẫu hộp của đề tài\\\hline
@@ -25,23 +26,24 @@ Từ quy trình ở mục~\ref{sec:quytrinh}, các yêu cầu được viết th
 \item Cần ít nhất 8 ngõ vào số (3 nút, 3 cảm biến, 1 công tắc gốc, 1 tín hiệu báo có điện động lực) và 6 ngõ ra số.
 \item Cảm biến dùng điện áp 24~VDC, ngõ ra PNP để nối thẳng vào PLC.
 \item Các cơ cấu dùng điện áp khác nhau: động cơ bước 24~V, động cơ băng tải 12~V, servo 5~V. Phía xoay chiều chỉ dùng một nguồn 24~VDC, các mức thấp hơn lấy qua mạch hạ áp.
-\item Nút dừng khẩn phải cắt điện động lực bằng mạch cứng, không phụ thuộc chương trình. Khi nhả nút, máy không được tự chạy lại. Nguyên tắc thiết kế chức năng dừng khẩn được nêu trong ISO~13850 \cite{iso13850}.
-\item Nút dừng và nút dừng khẩn dùng tiếp điểm thường đóng để khi đứt dây máy cũng dừng.
+\item Nút dừng khẩn phải cắt được điện động lực; tốt nhất bằng mạch cứng, không phụ thuộc chương trình. Khi nhả nút, máy không được tự chạy lại. Nguyên tắc thiết kế chức năng dừng khẩn được nêu trong ISO~13850.
+\item Nút dừng và nút dừng khẩn nên dùng tiếp điểm thường đóng để khi đứt dây máy cũng dừng. Nút có sẵn trên mô hình là loại thường mở nên hai yêu cầu ``mạch cứng'' và ``thường đóng'' chưa đạt ở bản hiện tại (mục~\ref{sec:danhgia}).
 \end{itemize}
 
 \section{Phân tích và lựa chọn phương án}\label{sec:phuongan}
 \subsection{Truyền động cho trục dập: vít me và bánh răng -- thanh răng}
 Phiên bản đầu của mô hình dùng vít me T8 đặt đứng, trục trượt và ổ bi LM8UU. Khi dựng mô hình 3D, phần chuyển động của phương án này có thể tích nhựa khoảng 162~cm$^3$, cụm cao và nhiều chi tiết. Phương án thứ hai gắn bánh răng trực tiếp lên trục động cơ, thanh răng mang con dấu đi xuống, lưng thanh răng tỳ vào hai vòng bi nhỏ. Thể tích nhựa phần chuyển động còn khoảng 44~cm$^3$, tức giảm khoảng 73\%. Bảng~\ref{tab:ss_truyen} so sánh hai phương án.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{So sánh hai phương án truyền động cho trục dập}\label{tab:ss_truyen}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|p{3.4cm}|Y|Y|}
 \hline\dongdau \textbf{Tiêu chí} & \textbf{Vít me T8} & \textbf{Bánh răng -- thanh răng}\\\hline
 Thể tích nhựa phần chuyển động & Khoảng 162 cm$^3$ & Khoảng 44 cm$^3$\\\hline
 Chi tiết mua ngoài & Vít me, đai ốc, trục trượt, ổ LM8UU, khớp nối & Hai vòng bi 3 $\times$ 8 $\times$ 4 mm\\\hline
 Quãng đường mỗi vòng & Bằng bước xoắn của vít, nhỏ & 75,4 mm, lớn\\\hline
 Lực ép ở cùng mô-men & Lớn & Nhỏ hơn, cần kiểm tra\\\hline
-Khả năng tự hãm & Có khi góc nâng ren nhỏ hơn góc ma sát \cite{leadscrew} & Không có\\\hline
+Khả năng tự hãm & Có khi góc nâng ren nhỏ hơn góc ma sát \cite{hiep} & Không có\\\hline
 Khe hở & Nhỏ & Có khe hở cạnh răng\\\hline
 Căn chỉnh & Phải đồng trục vít me, khớp nối, trục trượt & Chỉnh khe ăn khớp\\\hline
 \end{tabularx}
@@ -60,8 +62,9 @@ Xy lanh đẩy ngang cho chuyển động thẳng và lực lớn, nhưng thân 
 \subsection{Đưa hộp đạt ra máng: dẫn hướng thụ động}
 Hộp đạt có thể được đẩy ra bằng tay gạt thứ hai, để rơi ở cuối băng, hoặc dùng một thanh chéo cố định. Để rơi ở cuối băng thì khay phải đặt nối tiếp theo chiều dài, đế sẽ dài thêm. Tay gạt thứ hai cần thêm servo, cột đỡ, dây và một bước chờ. Thanh chéo cố định không cần điện, lấy năng lượng từ băng tải và làm việc ngay khi băng chạy. Vì sau cụm dập mọi hộp đều đi cùng một hướng nên không cần cơ cấu đóng mở. Chọn thanh dẫn hướng cố định. Toàn bộ lựa chọn được tổng hợp ở Bảng~\ref{tab:chonpa}.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Tổng hợp phương án được chọn}\label{tab:chonpa}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|p{3.2cm}|p{3.6cm}|p{3.4cm}|Y|}
 \hline\dongdau \textbf{Chức năng} & \textbf{Phương án xét} & \textbf{Phương án chọn} & \textbf{Lý do chính}\\\hline
 Nhận biết cỡ & Đo khoảng cách, camera, hai cảm biến & Hai cảm biến PNP & Chỉ có hai cỡ hộp\\\hline
@@ -75,15 +78,16 @@ Tách hộp đạt & Tay gạt thứ hai, cuối băng, thanh chéo & Thanh ché
 
 \section{Tính toán cơ khí và động học}\label{sec:tinhtoan}
 \subsection{Bộ truyền bánh răng -- thanh răng}
-Bánh răng có mô-đun $m=1{,}5$~mm, số răng $z=16$, góc áp lực $\alpha=20^\circ$, gắn trực tiếp lên trục động cơ đường kính 5~mm. Khi bánh răng quay một vòng, thanh răng đi một đoạn bằng chu vi vòng chia \cite{khk}. Do đó:
+Bánh răng có mô-đun $m=1{,}5$~mm, số răng $z=16$, góc áp lực $\alpha=20^\circ$, gắn trực tiếp lên trục động cơ đường kính 5~mm. Khi bánh răng quay một vòng, thanh răng đi một đoạn bằng chu vi vòng chia \cite{trinhchat}. Do đó:
 \begin{equation}\label{eq:dchia}
 d=mz=1{,}5\times 16=24\ \text{mm},\qquad S_v=\pi m z=\pi\times 24\approx 75{,}4\ \text{mm/vòng}.
 \end{equation}
 
 Các kích thước còn lại của bộ truyền tiêu chuẩn được ghi trong Bảng~\ref{tab:banhrang}. Bề rộng răng và chiều dài thanh răng lấy từ tệp in 3D.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Thông số bộ truyền bánh răng -- thanh răng}\label{tab:banhrang}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|Y|c|c|}
 \hline\dongdau \textbf{Thông số} & \textbf{Công thức} & \textbf{Giá trị}\\\hline
 Bước răng & $p=\pi m$ & 4,71 mm\\\hline
@@ -97,12 +101,7 @@ Chiều dài thanh răng & -- & 120 mm\\\hline
 \end{tabularx}
 \end{table}
 
-Với góc áp lực $20^\circ$, bánh răng không dịch chỉnh có ít hơn 17 răng sẽ bị cắt chân răng; bánh 16 răng vẫn dùng được nếu độ bền và hệ số trùng khớp đạt yêu cầu \cite{undercut}. Hệ số trùng khớp lý thuyết của cặp bánh răng -- thanh răng là:
-\begin{equation}\label{eq:trungkhop}
-\varepsilon=\frac{\sqrt{r_a^2-r_b^2}-r\sin\alpha+h_a/\sin\alpha}{\pi m\cos\alpha}
-=\frac{7{,}42-4{,}10+4{,}39}{4{,}43}\approx 1{,}74,
-\end{equation}
-trong đó $r=12$~mm, $r_a=13{,}5$~mm, $r_b=r\cos\alpha=11{,}28$~mm. Giá trị này lớn hơn 1 nên luôn có ít nhất một cặp răng ăn khớp. Phần chân răng bị cắt nhẹ và khe hở khi in làm giá trị thực thấp hơn.
+Với góc áp lực $20^\circ$, bánh răng không dịch chỉnh có ít hơn 17 răng sẽ bị cắt chân răng; bánh 16 răng vẫn dùng được nếu độ bền và hệ số trùng khớp đạt yêu cầu \cite{trinhchat}. Hệ số trùng khớp lý thuyết của cặp bánh răng -- thanh răng, tính với bán kính vòng chia 12~mm và bán kính vòng đỉnh 13,5~mm, là khoảng 1,74 \cite{trinhchat}. Giá trị này lớn hơn 1 nên luôn có ít nhất một cặp răng ăn khớp. Phần chân răng bị cắt nhẹ và khe hở khi in làm giá trị thực thấp hơn.
 
 \subsection{Số xung và độ phân giải}
 Động cơ có góc bước $1{,}8^\circ$, tức 200 bước/vòng. Driver đặt vi bước 1/8 nên số xung mỗi vòng $N_v=200\times 8=1600$. Độ dịch chuyển ứng với một xung và số xung cho hành trình $s$ là:
@@ -118,9 +117,9 @@ Gọi $h_0$ là khoảng cách từ mặt băng tới mặt con dấu khi trục
 \begin{equation}\label{eq:hanhtrinh}
 s=(h_0-H)+\delta .
 \end{equation}
-Ở nấc cột thấp nhất, từ $s=57$~mm, $H=35$~mm, $\delta=3$~mm suy ra $h_0=89$~mm. Thay $H=65$~mm được $s=89-65+3=27$~mm, đúng với giá trị thiết kế của hộp cao. Chênh lệch hành trình của hai cỡ hộp bằng đúng chênh lệch chiều cao, 30~mm.
+Với đầu in đang dùng, tấm gắn động cơ bắt ở nấc 4 của cột (mục~\ref{sec:dauin}). Ở nấc này, từ $s=57$~mm, $H=35$~mm, $\delta=3$~mm suy ra $h_0=89$~mm. Thay $H=65$~mm được $s=89-65+3=27$~mm, đúng với giá trị thiết kế của hộp cao. Chênh lệch hành trình của hai cỡ hộp bằng đúng chênh lệch chiều cao, 30~mm.
 
-\begin{figure}[!htb]\centering\setstretch{1}
+\begin{figure}[H]\centering\setstretch{1}
 \begin{tikzpicture}[font=\footnotesize,x=0.9mm,y=0.9mm]
 \draw[thick](-10,0)--(125,0);\node[below] at (57,-1){mặt băng tải};
 \draw(5,0)rectangle(40,35);\node at (22,17){hộp thấp};
@@ -134,69 +133,63 @@ s=(h_0-H)+\delta .
 \draw[{Latex}-{Latex}](111,65)--node[right]{$h_0-H=24$}(111,89);
 \node[above] at (54,90){mặt dấu ở gốc};
 \end{tikzpicture}
-\caption{Quan hệ giữa vị trí gốc và chiều cao hộp ở nấc cột thứ nhất (đơn vị mm)}\label{fig:hanhtrinh}
+\caption{Quan hệ giữa vị trí gốc và chiều cao hộp ở nấc cột thứ tư (đơn vị mm)}\label{fig:hanhtrinh}
 \end{figure}
 
-Hành trình lớn nhất cho phép của cơ cấu là $s_{max}=57{,}5$~mm. Hộp thấp nhất dập được ở nấc 1 là:
+Hành trình lớn nhất cho phép của cơ cấu là $s_{max}=57{,}5$~mm. Hộp thấp nhất dập được ở nấc 4 là:
 \[H_{min}=h_0+\delta-s_{max}=89+3-57{,}5=34{,}5\ \text{mm}.\]
 Hộp 35~mm chỉ còn dư 0,5~mm hành trình. Đây là giới hạn cần nhớ khi hiệu chỉnh: nếu mốc 0 bị lấy thấp hơn vị trí thiết kế quá 0,5~mm thì lệnh chạy đủ 57~mm sẽ vượt hành trình cho phép.
 
-Tấm gắn động cơ bắt vào hai cột bằng các lỗ chờ cách nhau 12~mm, có 7 nấc. Ở nấc $k$, mặt dấu được nâng thêm $12(k-1)$~mm nên khoảng chiều cao hộp dập được là:
+Tấm gắn động cơ bắt vào hai cột bằng các lỗ chờ cách nhau 12~mm, có 7 nấc. Ở nấc $k$, mặt dấu cao hơn vị trí ở nấc 4 một đoạn $12(k-4)$~mm (âm nghĩa là thấp hơn) nên khoảng chiều cao hộp dập được là:
 \begin{equation}\label{eq:nac}
-34{,}5+12(k-1)\le H\le 85+12(k-1)\quad[\text{mm}],\qquad k=1,\dots,7 .
+34{,}5+12(k-4)\le H\le 85+12(k-4)\quad[\text{mm}],\qquad k=1,\dots,7 .
 \end{equation}
-Giới hạn trên chừa khoảng 4~mm để hộp đi qua dưới con dấu. Bảng~\ref{tab:nac} liệt kê kết quả. Hai nấc kề nhau có vùng chồng lấn lớn nên không có khoảng chiều cao nào bị bỏ sót từ khoảng 35~mm tới 157~mm. Trong cùng một nấc, hai cỡ hộp chạy xen kẽ được phép chênh nhau tối đa khoảng 50~mm.
+Giới hạn trên chừa khoảng 4~mm để hộp đi qua dưới con dấu. Bảng~\ref{tab:nac} liệt kê kết quả. Hai nấc kề nhau có vùng chồng lấn lớn nên không có khoảng chiều cao nào bị bỏ sót, từ hộp rất thấp tới khoảng 121~mm. Ở nấc 1, cận dưới tính ra âm nên mọi hộp thấp hơn 49~mm đều dập được. Các nấc 1 đến 3 mới là kết quả tính, chưa được kiểm tra va chạm trên mô hình 3D. Trong cùng một nấc, hai cỡ hộp chạy xen kẽ được phép chênh nhau tối đa khoảng 50~mm.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \centering
 \caption{Khoảng chiều cao hộp ứng với từng nấc cột (giá trị tính)}\label{tab:nac}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabular}{|c|c|c|c|}
-\hline\dongdau \textbf{Nấc} & \textbf{Nâng thêm (mm)} & \textbf{$H$ nhỏ nhất (mm)} & \textbf{$H$ lớn nhất (mm)}\\\hline
-1 & 0 & 34,5 & 85\\\hline
-2 & 12 & 46,5 & 97\\\hline
-3 & 24 & 58,5 & 109\\\hline
-4 & 36 & 70,5 & 121\\\hline
-5 & 48 & 82,5 & 133\\\hline
-6 & 60 & 94,5 & 145\\\hline
-7 & 72 & 106,5 & 157\\\hline
+\hline\dongdau \textbf{Nấc} & \textbf{So với nấc 4 (mm)} & \textbf{$H$ nhỏ nhất (mm)} & \textbf{$H$ lớn nhất (mm)}\\\hline
+1 & $-36$ & -- & 49\\\hline
+2 & $-24$ & 10,5 & 61\\\hline
+3 & $-12$ & 22,5 & 73\\\hline
+4 (đang dùng) & 0 & 34,5 & 85\\\hline
+5 & 12 & 46,5 & 97\\\hline
+6 & 24 & 58,5 & 109\\\hline
+7 & 36 & 70,5 & 121\\\hline
 \end{tabular}
 \end{table}
 
 \subsection{Lực dập và mô-men động cơ}
-Phần chuyển động gồm thanh răng, đế lò xo, tấm đỡ và con dấu, tổng thể tích nhựa khoảng 44~cm$^3$. Với khối lượng riêng của PLA là 1,24~g/cm$^3$ \cite{bambu}, khối lượng nhựa khi in đặc khoảng 55~g. Cộng ốc và lò xo, lấy ước tính $m_c\approx 80$~g, trọng lượng khoảng 0,8~N. Con số này là ước tính, cần cân lại sau khi in.
+Phần chuyển động gồm thanh răng, đế lò xo, ống giữ đầu in, vòng chặn và đầu in. Phần in 3D có tổng thể tích khoảng 45~cm$^3$. Với khối lượng riêng của PLA là 1,24~g/cm$^3$ theo số liệu của Bambu Lab, khối lượng nhựa khi in đặc khoảng 55~g. Cộng ốc, lò xo và đầu in mua sẵn, lấy ước tính $m_c\approx 80$~g, trọng lượng khoảng 0,8~N. Con số này là ước tính, cần cân lại sau khi in.
 
-Bốn lò xo có độ cứng $k$ cùng bị nén $\delta$ nên lực ép lên hộp ở cuối hành trình là:
+Đầu in tì vào ống giữ qua một lò xo nén đường kính ngoài 17,5~mm, dây 1~mm (mục~\ref{sec:dauin}). Khi lắp, lò xo bị nén từ chiều dài tự do $L_0$ xuống 22,8~mm, tức đã nén sẵn $\delta_0=L_0-22{,}8$~mm. Khi dập, lò xo bị nén thêm $\delta$ nên lực ép lên hộp ở cuối hành trình là:
 \begin{equation}\label{eq:lucep}
-F_e=4k\delta .
+F_e=k(\delta_0+\delta),\qquad k=\frac{Gd_d^4}{8D^3n},
 \end{equation}
+trong đó $G\approx79\,000$~MPa là mô-đun trượt của thép lò xo, $d_d=1$~mm là đường kính dây, $D=16{,}5$~mm là đường kính trung bình và $n$ là số vòng làm việc \cite{hiep}. Với $n$ từ 6 đến 8 vòng thì $k\approx0{,}27$ đến $0{,}37$~N/mm. Chiều dài tự do ước theo ảnh khoảng 40~mm nên $\delta_0\approx17$~mm.
 Bỏ qua trọng lượng phần chuyển động (trọng lượng hỗ trợ chiều đi xuống), mô-men cần trên trục động cơ và hệ số dự trữ mô-men là:
 \begin{equation}\label{eq:momen}
-T=F_e\,\frac{d}{2}=4k\delta\,\frac{d}{2},\qquad n_T=\frac{T_{dc}}{T},
+T=F_e\,\frac{d}{2},\qquad n_T=\frac{T_{dc}}{T},
 \end{equation}
-với $T_{dc}$ là mô-men động cơ ở tốc độ làm việc. Bảng~\ref{tab:lucep} tính cho ba độ cứng lò xo giả định.
+với $d$ là đường kính vòng chia của bánh răng, $T_{dc}$ là mô-men động cơ ở tốc độ làm việc. Bảng~\ref{tab:lucep} tính cho ba độ cứng lò xo.
 
-\begin{table}[!htb]
-\caption{Lực ép và mô-men cần thiết theo độ cứng lò xo (tính với $\delta=3$ mm)}\label{tab:lucep}
+\begin{table}[H]
+\caption{Lực ép và mô-men cần thiết theo độ cứng lò xo (tính với $\delta_0+\delta\approx20$ mm)}\label{tab:lucep}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|Y|Y|Y|Y|}
-\hline\dongdau \textbf{$k$ giả định (N/mm)} & \textbf{$F_e$ (N)} & \textbf{$T$ (N.m)} & \textbf{$T_{dc}$ cần khi $n_T=2$ (N.m)}\\\hline
-0,5 & 6 & 0,072 & 0,144\\\hline
-1,0 & 12 & 0,144 & 0,288\\\hline
-2,0 & 24 & 0,288 & 0,576\\\hline
+\hline\dongdau \textbf{$k$ (N/mm)} & \textbf{$F_e$ (N)} & \textbf{$T$ (N.m)} & \textbf{$T_{dc}$ cần khi $n_T=2$ (N.m)}\\\hline
+0,27 ($n=8$) & 5,4 & 0,065 & 0,13\\\hline
+0,37 ($n=6$) & 7,4 & 0,089 & 0,18\\\hline
+0,5 (lò xo cứng hơn) & 10 & 0,12 & 0,24\\\hline
 \end{tabularx}
 \end{table}
 
-Mô-men của động cơ phải tra theo mã thật. \canbosung{mã động cơ bước 42 x 42 x 38, mô-men giữ và dòng định mức ghi trên tem hoặc datasheet; độ cứng của lò xo \O{}6 x 10 mm đã mua} Với mô-men giả định 0,3~N.m, Bảng~\ref{tab:lucep} cho thấy nên chọn lò xo mềm, độ cứng không quá khoảng 1~N/mm. Lò xo cứng hơn không làm dấu đẹp hơn mà dễ khiến động cơ mất bước.
+Mô-men của động cơ phải tra theo mã thật. Với mô-men giả định 0,3~N.m, cả ba trường hợp trong Bảng~\ref{tab:lucep} đều có hệ số dự trữ lớn hơn 2. Chiều dài tự do $L_0$ mới là giá trị ước lượng, trong khi $\delta_0$ tạo ra phần lớn lực ép, nên cần đo lò xo thật. Nếu dấu mờ, có thể tăng hành trình thêm 1 đến 2~mm; mỗi milimét nén thêm chỉ tăng lực khoảng 0,3~N.
 
-Lò xo cũng quyết định độ nhạy của lực ép với sai lệch chiều cao. Khi chiều cao thực khác danh nghĩa $\Delta H$ thì lực ép thay đổi theo tỷ lệ $\Delta H/\delta$. Với sai lệch 0,5~mm, lực thay đổi khoảng 17\%. Nếu không có lò xo, sai lệch đó phải do hộp, băng tải hoặc răng nhựa gánh chịu.
-
-\subsection{Kiểm tra bền răng in 3D}
-Lấy trường hợp bất lợi: trục bị kẹt và toàn bộ mô-men giả định 0,3~N.m truyền vào một răng. Lực vòng là $F_t=0{,}3/0{,}012=25$~N. Ứng suất uốn chân răng theo công thức Lewis:
-\begin{equation}\label{eq:lewis}
-\sigma=\frac{F_t}{b\,m\,Y}=\frac{25}{9\times1{,}5\times0{,}296}\approx 6{,}3\ \text{MPa},
-\end{equation}
-trong đó $b=9$~mm là bề rộng răng và $Y=0{,}296$ là hệ số dạng răng của bánh 16 răng, góc $20^\circ$ \cite{lewis}. Độ bền kéo công bố của một loại PLA thông dụng là 39~MPa theo phương trong lớp in và 35~MPa theo phương vuông góc lớp \cite{bambu}. Hệ số dự trữ tĩnh vào khoảng 5 đến 6 nếu răng được in đặc. Phép tính chưa kể mỏi, va đập và tập trung ứng suất, nên thanh răng và bánh răng được xếp vào nhóm chi tiết cần kiểm tra định kỳ và in dự phòng.
-
-Thành phần hướng tâm đẩy thanh răng ra xa bánh răng là $F_r=F_t\tan20^\circ\approx 9{,}1$~N. Lực này do hai vòng bi 3 $\times$ 8 $\times$ 4~mm ở lưng thanh răng chịu. Nếu bỏ hai vòng bi, thanh răng sẽ cọ vào vỏ nhựa và có thể bị đẩy trượt răng.
+Lò xo cũng quyết định độ nhạy của lực ép với sai lệch chiều cao. Khi chiều cao thực khác danh nghĩa $\Delta H$ thì lực ép thay đổi theo tỷ lệ $\Delta H/(\delta_0+\delta)$. Với sai lệch 0,5~mm, lực chỉ thay đổi khoảng 2,5\% vì lò xo đã được nén sẵn. Nếu không có lò xo, sai lệch đó phải do hộp, băng tải hoặc răng nhựa gánh chịu.
 
 \subsection{Tốc độ và thời gian dập}
 Với tần số xung $f$, tốc độ thanh răng là $v_d=f\,\delta_x$. Nếu chạy theo biểu đồ hình thang với gia tốc $a_d$ ở cả hai đầu và $s\ge v_d^2/a_d$, thời gian đi hết hành trình $s$ là:
@@ -205,8 +198,9 @@ t_s=\frac{s}{v_d}+\frac{v_d}{a_d},\qquad t_{dap}=2t_s+t_g,\quad t_g=0{,}5\ \text
 \end{equation}
 Bảng~\ref{tab:tgdap} tính cho ba tốc độ với gia tốc $a_d=200$~mm/s$^2$. Đây là các mức dự kiến để thử, chưa phải thông số đã chốt.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Thời gian dập tính toán theo tốc độ trục}\label{tab:tgdap}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|c|Y|Y|Y|Y|}
 \hline\dongdau \textbf{$v_d$ (mm/s)} & \textbf{Tần số xung (Hz)} & \textbf{Tốc độ động cơ (vòng/phút)} & \textbf{$t_{dap}$ hộp thấp (s)} & \textbf{$t_{dap}$ hộp cao (s)}\\\hline
 20 & 424 & 15,9 & 6,40 & 3,40\\\hline
@@ -218,135 +212,65 @@ Bảng~\ref{tab:tgdap} tính cho ba tốc độ với gia tốc $a_d=200$~mm/s$^
 Tần số cao nhất trong bảng chỉ khoảng 1,3~kHz, nhỏ hơn nhiều giới hạn 100~kHz của ngõ ra xung trên CPU đã chọn \cite{siemens}. Tăng từ 40 lên 60~mm/s chỉ bớt 0,75~s với hộp thấp, trong khi con dấu chạm hộp mạnh hơn; mức 40~mm/s được đề nghị làm điểm bắt đầu khi thử.
 
 \subsection{Thời gian đưa hộp tới vị trí gạt}\label{sec:tgat}
-Trên mô hình 3D, từ lúc mép trước của hộp chạm tia cảm biến B1 tới khi hộp nằm đúng trước tay gạt, băng phải chạy thêm $L_g=104$~mm. Nếu vận tốc băng là $v$ thì:
+Trên mô hình 3D, từ lúc mép trước của hộp chạm tia cảm biến B1 tới khi hộp nằm đúng trước tay gạt, băng phải chạy thêm 104~mm. Cỡ hộp chỉ được kết luận khi hộp đã rời B1, lúc B2 đã quan sát hết chiều dài hộp, nên mốc tính thời gian gạt được chọn là thời điểm hộp rời B1. Khi đó hộp dài 70~mm đã đi qua tia, quãng còn lại là $L_g=104-70=34$~mm. Nếu vận tốc băng là $v$ thì thời gian lớn nhất được phép chờ trước khi gạt là:
 \begin{equation}\label{eq:tgat}
-T_g=\frac{L_g}{v}=\frac{104}{v}\qquad(v\text{ tính bằng mm/s, }T_g\text{ tính bằng s}).
+T_g=\frac{L_g}{v}=\frac{34}{v}\qquad(v\text{ tính bằng mm/s, }T_g\text{ tính bằng s}).
 \end{equation}
-Mốc tính thời gian phải là thời điểm B1 bắt đầu thấy hộp. Nếu lấy mốc khi hộp đã rời B1 thì hộp đã đi thêm khoảng 70~mm và quãng còn lại chỉ khoảng 34~mm.
+Gạt muộn hơn $T_g$ thì hộp đã vượt qua tay gạt và có thể đi tới B3. Lấy mốc ở lúc hộp rời B1 còn có lợi là không cần bộ định thời riêng: chương trình dùng chung bộ định thời của trạng thái, tự về 0 khi chuyển sang trạng thái đưa hộp tới tay gạt.
 
-Vận tốc băng phụ thuộc động cơ, puli và điện áp, phải đo trên máy: $v=L_{do}/t_{do}$ với $L_{do}$ là quãng đường đánh dấu trên băng. \canbosung{vận tốc băng tải đo được}
+Vận tốc băng phụ thuộc động cơ, puli và điện áp, phải đo trên máy: $v=L_{do}/t_{do}$ với $L_{do}$ là quãng đường đánh dấu trên băng.
 
 Sai số cho phép được suy từ bề rộng máng. Lòng máng loại rộng 92~mm (máng rộng 98~mm, hai thành dày 3~mm), hộp rộng 70~mm nên mỗi bên còn 11~mm. Sai số vị trí khi tốc độ lệch $\Delta v$ là $\Delta x= L_g\,\Delta v/v$. Điều kiện $\Delta x<11$~mm cho:
 \begin{equation}\label{eq:saisov}
-\frac{\Delta v}{v}<\frac{11}{104}\approx 10{,}6\%.
+\frac{\Delta v}{v}<\frac{11}{34}\approx 32\%.
 \end{equation}
-Như vậy điều khiển theo thời gian dùng được nếu tốc độ băng dao động dưới khoảng 10\%. Giới hạn này chỉ đúng khi hộp đã được chỉnh nằm giữa lòng máng ở điều kiện bình thường. Bảng~\ref{tab:tgat} cho giá trị tra nhanh.
+Vì quãng tính theo thời gian chỉ còn 34~mm thay cho 104~mm, sai số do dao động tốc độ băng giảm khoảng ba lần; điều khiển theo thời gian dùng được nếu tốc độ băng dao động dưới khoảng 30\%. Giới hạn này chỉ đúng khi hộp đã được chỉnh nằm giữa lòng máng ở điều kiện bình thường. Bảng~\ref{tab:tgat} cho giá trị tra nhanh.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Thời gian chạy tới vị trí gạt theo vận tốc băng (giá trị tính)}\label{tab:tgat}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|Y|c|c|c|c|c|}
 \hline\dongdau \textbf{Vận tốc băng $v$ (mm/s)} & \textbf{40} & \textbf{60} & \textbf{80} & \textbf{100} & \textbf{150}\\\hline
-$T_g$ (s) & 2,60 & 1,73 & 1,30 & 1,04 & 0,69\\\hline
+$T_g$ (s) & 0,85 & 0,57 & 0,43 & 0,34 & 0,23\\\hline
 Sai lệch thời gian ứng với 11 mm (s) & 0,28 & 0,18 & 0,14 & 0,11 & 0,07\\\hline
 \end{tabularx}
 \end{table}
 
 \subsection{Sai số dừng ở vị trí dập}\label{sec:troi}
-Khi B3 phát hiện mép trước hộp, băng chưa dừng ngay. Quãng trôi gồm phần do trễ tín hiệu và phần do quán tính:
+Cảm biến B3 được đặt ngay trước đầu dập. Hộp đúng cỡ đi qua B3; khi hộp vừa rời tia B3, băng chạy thêm thời gian $T_d$ (thông số \texttt{T\_TRE\_DAP}) rồi mới có lệnh dừng. Sau lệnh dừng, băng chưa dừng ngay. Quãng trôi gồm phần do trễ tín hiệu và phần do quán tính:
 \begin{equation}\label{eq:troi}
 x_t=v\,(t_{cb}+t_{PLC}+t_{KA})+x_{qt},
 \end{equation}
-với $t_{cb}$, $t_{PLC}$, $t_{KA}$ lần lượt là trễ của cảm biến, của chu kỳ quét và của relay KA1. Nếu tổng trễ ước tính 30~ms và $v=100$~mm/s thì phần đầu khoảng 3~mm. Phần $x_{qt}$ phải đo. Quãng trôi lặp lại gần như nhau nên được bù bằng cách trượt pad B3 ngược chiều băng một đoạn $x_t$. Đế con dấu rộng 44~mm, nắp hộp rộng 70~mm, nên mỗi phía có tối đa 13~mm trước khi đế dấu chìa ra ngoài mép hộp; để logo trông cân đối, sai số cần nhỏ hơn nhiều.
+với $t_{cb}$, $t_{PLC}$, $t_{KA}$ lần lượt là trễ của cảm biến, của chu kỳ quét và của relay KA1. Nếu tổng trễ ước tính 30~ms và $v=100$~mm/s thì phần đầu khoảng 3~mm. Phần $x_{qt}$ phải đo. Để tâm logo trùng tâm nắp hộp dài 70~mm, khoảng cách $d$ từ tia B3 tới tâm con dấu phải thỏa
+\begin{equation}\label{eq:vitrib3}
+d = 35 + v\,T_d + x_t .
+\end{equation}
+Với $v=77{,}7$~mm/s, $T_d=10$~ms và $x_t\approx5$~mm đo ở chương~4 thì $d\approx 35+0{,}8+5\approx41$~mm. Quãng trôi lặp lại gần như nhau nên phần còn lệch được bù bằng $T_d$ hoặc trượt pad B3 dọc rãnh nhôm. Đế con dấu rộng 44~mm, nắp hộp rộng 70~mm, nên mỗi phía có tối đa 13~mm trước khi đế dấu chìa ra ngoài mép hộp; để logo trông cân đối, sai số cần nhỏ hơn nhiều.
 
 \subsection{Tay gạt servo}\label{sec:tinh_gat}
-Tay gạt dài 202~mm, tâm quay cách vùng giữa tấm gạt khoảng $R=170$~mm (lấy từ tệp in 3D). Góc quay $\theta=29^\circ$. Tấm gạt dịch ngang một đoạn:
-\begin{equation}\label{eq:gat}
-x_g=R\sin\theta=170\times\sin29^\circ\approx 82\ \text{mm}.
-\end{equation}
+Tay gạt dài 202~mm, tâm quay cách vùng giữa tấm gạt khoảng $R=170$~mm (lấy từ tệp in 3D). Góc quay $\theta=29^\circ$, nên tấm gạt dịch ngang một đoạn $R\sin\theta=170\times\sin29^\circ\approx82$~mm.
 Băng rộng 105~mm, hộp nằm giữa băng nên thành hộp cách mép băng 17,5~mm. Nếu tấm gạt ở vị trí nghỉ cách mép băng một đoạn $e$, hộp được đẩy đi $82-17{,}5-e\approx 65-e$~(mm). Để trọng tâm hộp vượt mép băng cần ít nhất 52,5~mm, suy ra $e$ không quá khoảng 12~mm. Khi quay, tấm gạt nâng lên $R(1-\cos\theta)\approx 21$~mm, vẫn thấp hơn nắp hộp 35~mm nên không trượt qua nắp. Mặt tấm gạt được in nghiêng sẵn $29^\circ$ so với cánh tay, nhờ đó ở cuối hành trình tấm gạt thẳng đứng và áp phẳng vào thành hộp.
 
-Servo MG996R có mô-men dừng công bố 9,4~kgf.cm ở 4,8~V \cite{mg996r}, tương đương 0,92~N.m. Lực lớn nhất ở tấm gạt là $0{,}92/0{,}17\approx 5{,}4$~N. Lấy khối lượng hộp giả định 200~g và hệ số ma sát 0,5, lực cần để đẩy hộp là $0{,}5\times0{,}2\times9{,}81\approx 1$~N. Hệ số dự trữ khoảng 5. Servo không nên làm việc gần mô-men dừng nên mức dự trữ này là hợp lý.
-
-\subsection{Thanh dẫn hướng nghiêng 38 độ}\label{sec:tinh_dh}
-Thanh dẫn hướng đặt chéo, hợp với chiều chạy của băng góc $\beta=38^\circ$ (Hình~\ref{fig:luc_dh}). Khi hộp tỳ vào thanh và trượt dọc theo thanh với vận tốc $u$, lực ma sát $F_b$ của băng lên hộp cùng phương với vận tốc tương đối của băng so với hộp. Lực này cân bằng với phản lực $N$ và lực ma sát $\mu_tN$ của thanh, trong đó $\mu_t$ là hệ số ma sát giữa hộp và thanh.
-
-\begin{figure}[!htb]\centering\setstretch{1}
-\begin{tikzpicture}[font=\footnotesize]
-\draw(0,0)--(11,0)(0,4)--(11,4);\node[below] at (1.2,0){mép băng};
-\draw[mt,thick](0.2,2)--node[above]{$v$}(1.8,2);
-\draw[line width=2pt](4.2,0)--++(38:6.5);\node[right] at (9.4,4.35){thanh dẫn hướng};
-\draw[dashed](4.2,0)--(7,0);\draw(5.6,0)arc(0:38:1.4);\node at (6.15,0.45){$\beta$};
-\coordinate(P)at($(4.2,0)+(38:3)$);
-\begin{scope}[shift={(P)},rotate=38]
-\draw[fill=black!8](-1,0.04)rectangle(1,2.04);
-\draw[mt,thick](1.1,1)--(2.6,1)node[right]{$u$};
-\draw[mt,thick](0,0.04)--(0,1.2)node[right]{$N$};
-\draw[mt,thick](0,0.15)--(-1.3,0.15)node[left]{$\mu_tN$};
-\end{scope}
-\end{tikzpicture}
-\caption{Hộp trượt dọc thanh dẫn hướng, nhìn từ trên xuống}\label{fig:luc_dh}
-\end{figure}
-
-Giả thiết hộp chuyển động đều và không xoay, cân bằng lực theo phương dọc và vuông góc với thanh cho:
-\begin{equation}\label{eq:danhuong1}
-\frac{v\cos\beta-u}{v\sin\beta}=\mu_t\quad\Rightarrow\quad u=v(\cos\beta-\mu_t\sin\beta).
-\end{equation}
-Hộp còn trượt được khi $u>0$, tức $\mu_t<\cot\beta$. Với $\beta=38^\circ$, giới hạn là $\mu_t<1{,}28$, lớn hơn nhiều các giá trị thường gặp giữa hai mặt nhựa nên hộp không bị kẹt. Vận tốc hộp đi ngang ra khỏi băng là:
-\begin{equation}\label{eq:danhuong2}
-v_y=u\sin\beta=v\sin\beta\,(\cos\beta-\mu_t\sin\beta).
-\end{equation}
-Cho đạo hàm theo $\beta$ bằng 0 được góc tốt nhất $\beta^*=\tfrac12\arctan(1/\mu_t)$. Bảng~\ref{tab:danhuong} cho thấy $38^\circ$ gần với góc tốt nhất khi $\mu_t$ khoảng 0,2 đến 0,3; với ma sát lớn hơn, $v_y$ giảm nhưng hộp vẫn ra được. Thời gian đưa trọng tâm hộp từ giữa băng ra mép là $52{,}5/v_y$. Trong lúc đó hộp tiến theo chiều băng $52{,}5/\tan38^\circ\approx 67$~mm, nhỏ hơn phần chiều băng mà mặt tỳ của thanh chiếm chỗ (mặt tỳ dài 156~mm, chiếm 123~mm theo chiều băng).
-
-\begin{table}[!htb]
-\caption{Vận tốc đi ngang của hộp và góc tốt nhất theo hệ số ma sát}\label{tab:danhuong}
-\begin{tabularx}{\textwidth}{|Y|c|c|c|c|c|}
-\hline\dongdau \textbf{Hệ số ma sát $\mu_t$} & \textbf{0,2} & \textbf{0,3} & \textbf{0,4} & \textbf{0,5} & \textbf{0,6}\\\hline
-$v_y/v$ ở $\beta=38^\circ$ & 0,41 & 0,37 & 0,33 & 0,30 & 0,26\\\hline
-Góc tốt nhất $\beta^*$ & $39{,}3^\circ$ & $36{,}7^\circ$ & $34{,}1^\circ$ & $31{,}7^\circ$ & $29{,}5^\circ$\\\hline
-Thời gian ra mép khi $v=100$ mm/s (s) & 1,28 & 1,41 & 1,57 & 1,78 & 2,04\\\hline
-\end{tabularx}
-\end{table}
-
-\subsection{Điều kiện hộp tự trượt trên máng dốc}\label{sec:tinh_mang}
-Trên máng nghiêng góc $\gamma=32^\circ$ (Hình~\ref{fig:luc_mang}), phương trình chuyển động của hộp là:
-\begin{equation}\label{eq:mang}
-a=g(\sin\gamma-\mu\cos\gamma).
-\end{equation}
-Hộp tự trượt khi $\mu<\tan\gamma=\tan32^\circ\approx 0{,}625$. Cũng từ quan hệ này, hệ số ma sát đo được bằng cách nghiêng dần mặt phẳng tới khi vật trượt đều \cite{openstax}. Nếu hộp trượt hết chiều dài $L_m\approx 135$~mm từ trạng thái đứng yên thì vận tốc cuối $v_m=\sqrt{2aL_m}$ và thời gian trượt $t_m=\sqrt{2L_m/a}$. Kết quả tính theo hệ số ma sát ở Bảng~\ref{tab:mang}.
-
-\begin{figure}[!htb]\centering\setstretch{1}
-\begin{tikzpicture}[font=\footnotesize]
-\draw[thick](0,0)--(7,0);\draw[thick](0,0)--(32:7);
-\draw(1.3,0)arc(0:32:1.3);\node at (1.8,0.48){$32^\circ$};
-\begin{scope}[rotate=32]
-\draw[fill=black!8](3.2,0)rectangle(4.8,1.5);
-\coordinate(G)at(4,0.75);
-\draw[mt,thick](4,0.75)--(4,2.7)node[above]{$N$};
-\draw[mt,thick](4.8,0.1)--(6.2,0.1)node[above]{$\mu N$};
-\draw[mt,dashed](3.2,0.75)--(1.9,0.75)node[above]{$a$};
-\end{scope}
-\draw[mt,thick](G)--++(0,-2.3)node[right]{$mg$};
-\end{tikzpicture}
-\caption{Các lực tác dụng lên hộp trên máng dốc}\label{fig:luc_mang}
-\end{figure}
-
-\begin{table}[!htb]
-\caption{Chuyển động của hộp trên máng dốc 32 độ theo hệ số ma sát}\label{tab:mang}
-\begin{tabularx}{\textwidth}{|Y|c|c|c|c|c|c|}
-\hline\dongdau \textbf{Hệ số ma sát $\mu$} & \textbf{0,2} & \textbf{0,3} & \textbf{0,4} & \textbf{0,45} & \textbf{0,5} & \textbf{0,6}\\\hline
-Gia tốc $a$ (m/s$^2$) & 3,53 & 2,70 & 1,87 & 1,45 & 1,04 & 0,21\\\hline
-Vận tốc cuối máng (m/s) & 0,98 & 0,85 & 0,71 & 0,63 & 0,53 & 0,24\\\hline
-Thời gian trượt (s) & 0,28 & 0,32 & 0,38 & 0,43 & 0,51 & 1,14\\\hline
-\end{tabularx}
-\end{table}
-
-Thí nghiệm ma sát khô của PLA in 3D trên đĩa thép cho hệ số khoảng 0,45 \cite{plafriction}. Cặp vật liệu ở đây là nhựa trên nhựa nên con số đó chỉ để tham khảo. Nếu $\mu$ thật vào khoảng 0,45 thì hệ số dự trữ so với giới hạn trượt chỉ là $0{,}625/0{,}45\approx1{,}4$. Ma sát nghỉ thường lớn hơn ma sát trượt và bề mặt in có vân lớp, vì vậy có hai biện pháp dự phòng: in mặt máng sao cho vân song song chiều trượt, và dán màng trơn hoặc đánh nhẵn nếu hộp bị dừng giữa máng. Phép thử nghiêng máng ở chương~4 cho biết $\mu$ thật.
-
-\subsection{Thời gian chu kỳ}\label{sec:chuky}
-Thời gian xử lý một hộp đạt và một hộp loại được viết dưới dạng:
-\begin{align}
-T_{dat}&=\frac{L_{13}}{v}+t_{dap}+\frac{L_{ra}}{v}, \label{eq:chuky1}\\
-T_{loai}&=\frac{L_g}{v}+t_{gat}, \label{eq:chuky2}
-\end{align}
-trong đó $L_{13}$ là quãng đường từ lúc B1 thấy hộp tới lúc B3 thấy hộp, $L_{ra}$ là quãng đường từ vị trí dập tới khi hộp rời băng, $t_{gat}$ là thời gian gạt và trả về. Vì mỗi lúc chỉ có một hộp trên băng, năng suất lý thuyết là $3600/T$ hộp/giờ với $T$ tính bằng giây, chưa kể thời gian đặt hộp. \canbosung{giá trị $L_{13}$, $L_{ra}$ đo trên máy sau khi chốt vị trí các pad, và $t_{gat}$ đo được}
+Servo MG996R có mô-men dừng công bố 9,4~kgf.cm ở 4,8~V, tương đương 0,92~N.m. Lực lớn nhất ở tấm gạt là $0{,}92/0{,}17\approx 5{,}4$~N. Lấy khối lượng hộp giả định 200~g và hệ số ma sát 0,5, lực cần để đẩy hộp là $0{,}5\times0{,}2\times9{,}81\approx 1$~N. Hệ số dự trữ khoảng 5. Servo không nên làm việc gần mô-men dừng nên mức dự trữ này là hợp lý.
 
 \section{Lựa chọn thiết bị}\label{sec:chonthietbi}
 \subsection{Động cơ bước và driver}
-Động cơ bước M2 có mặt bích 42 $\times$ 42~mm, dài 38~mm, góc bước $1{,}8^\circ$, dòng ước tính khoảng 1,5~A/pha. Cỡ này vừa với tấm gắn in 3D và có trục 5~mm để lắp bánh răng trực tiếp. Driver TB6600 làm việc ở 9--42~VDC, có mức đặt dòng 1,5~A và vi bước 1/8 trong bảng công tắc \cite{tb6600}, do đó dùng thẳng nguồn 24~VDC. Tài liệu của driver yêu cầu dòng qua ngõ cách ly quang từ 8 tới 15~mA và phải thêm điện trở khi tín hiệu lớn hơn 5~V. Với tín hiệu 24~V của PLC, điện trở nối tiếp 2,2~k$\Omega$ cho dòng:
-\begin{equation}\label{eq:opto}
-I=\frac{24-1{,}2}{2200+220}\approx 9{,}4\ \text{mA},
-\end{equation}
-trong đó điện trở 220~$\Omega$ có sẵn trong driver là giá trị giả định, cần kiểm tra trên driver thật.
+Động cơ bước M2 có mặt bích 42 $\times$ 42~mm, dài 38~mm, góc bước $1{,}8^\circ$, dòng ước tính khoảng 1,5~A/pha. Cỡ này vừa với tấm gắn in 3D và có trục 5~mm để lắp bánh răng trực tiếp. Hình~\ref{fig:anh_dcb} là động cơ bước đã gắn trên cột của cụm dập, bánh răng ăn khớp với thanh răng thẳng đứng.
+
+Driver trên mô hình là loại driver vi bước, trên vỏ ghi Microstep Driver, có tản nhiệt nhôm màu đen và cầu đấu xanh tháo rời, cùng dạng với các driver dùng IC TB6600 (Hình~\ref{fig:anh_tb6600}). Theo tài liệu của loại driver này, driver làm việc ở 9--42~VDC, có mức đặt dòng 1,5~A và vi bước 1/8 trong bảng công tắc \cite{tb6600}, do đó dùng thẳng nguồn 24~VDC.
+
+Tài liệu của driver yêu cầu dòng qua ngõ cách ly quang từ 8 tới 15~mA và phải thêm điện trở khi tín hiệu lớn hơn 5~V. Với tín hiệu 24~V của PLC, điện trở nối tiếp 2,2~k$\Omega$ cho dòng khoảng 9,4~mA, nằm trong khoảng yêu cầu. Phép tính này thuộc phần thiết kế tủ điện.
+
+\begin{figure}[H]\centering
+\begin{minipage}[b]{0.44\textwidth}\centering
+\includegraphics[width=0.75\linewidth]{anh_dong_co_buoc}
+\caption{Động cơ bước M2 và bộ truyền bánh răng, thanh răng của cụm dập trên mô hình}\label{fig:anh_dcb}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.52\textwidth}\centering
+\includegraphics[width=\linewidth]{anh_tb6600}
+\caption{Driver vi bước dạng TB6600 (ảnh tham khảo, nguồn: DFRobot)}\label{fig:anh_tb6600}
+\end{minipage}
+\end{figure}
 
 \subsection{Cảm biến và công tắc gốc}
 Ba cảm biến tiệm cận hồng ngoại ren M18, nguồn 6--36~VDC, ngõ ra PNP thường mở. Loại M18 có đai ốc kẹp nên lắp được vào tấm in 3D và chỉnh vị trí dễ. Hai độ cao lắp được chọn như sau:
@@ -355,24 +279,36 @@ Ba cảm biến tiệm cận hồng ngoại ren M18, nguồn 6--36~VDC, ngõ ra 
 \item B2 ở 48~mm, cao hơn nắp hộp thấp 13~mm và thấp hơn nắp hộp cao 17~mm. Vị trí này gần mức giữa $(35+65)/2=50$~mm nên biên an toàn hai phía tương đương. Rãnh trên pad cho phép nâng B2 tới 58~mm.
 \end{itemize}
 
-Mặt cảm biến nằm ngoài mép khung nhôm 2~mm. Hộp nằm giữa băng có thành cách mép băng 17,5~mm; nếu hộp bị đặt lệch hẳn sang phía đối diện thì khoảng cách này tăng lên tới khoảng 35~mm. Tầm phát hiện nên chỉnh khoảng 6--8~cm: đủ thấy hộp ở mọi vị trí ngang và nhỏ hơn bề rộng băng 105~mm nên không nhận nhầm vật ở phía bên kia. \canbosung{mã hàng và dải chỉnh của cảm biến đã mua}
+Mặt cảm biến nằm ngoài mép khung nhôm 2~mm. Hộp nằm giữa băng có thành cách mép băng 17,5~mm; nếu hộp bị đặt lệch hẳn sang phía đối diện thì khoảng cách này tăng lên tới khoảng 35~mm. Tầm phát hiện nên chỉnh khoảng 6--8~cm: đủ thấy hộp ở mọi vị trí ngang và nhỏ hơn bề rộng băng 105~mm nên không nhận nhầm vật ở phía bên kia.
 
-Công tắc gốc SQ1 thuộc dòng DM1, thân 12,8 $\times$ 5,8 $\times$ 6,5~mm, loại cần gạt thẳng ngắn. Lực tác động công bố là $30\pm15$~gf \cite{dm1}, rất nhỏ so với lực của trục dập nên không cản chuyển động. Vị trí tác động có dung sai $\pm0{,}8$~mm giữa các công tắc, vì vậy mốc 0 phải được hiệu chỉnh trên từng máy. Tài liệu chỉ ghi định mức 1~A ở 125~VAC và 30~mA ở 5~VDC; trong mô hình, công tắc chỉ dẫn dòng ngõ vào PLC cỡ vài miliampe.
+Cảm biến đã lắp trên mô hình (Hình~\ref{fig:anh_cb}) có vỏ nhựa màu vàng, ren M18, núm chỉnh tầm ở đuôi, giống họ cảm biến quang hồng ngoại E3F-DS30. Loại PNP thường mở của họ này là E3F-DS30P1; theo hướng dẫn sử dụng của cảm biến: nguồn 6--36~VDC, tầm phát hiện chỉnh được từ khoảng 10 đến 30~cm, đủ cho tầm 6--8~cm nêu trên.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.36\textwidth]{anh_cam_bien}
+\caption{Cảm biến hồng ngoại M18 bắt trên pad in 3D ở mép băng tải}\label{fig:anh_cb}
+\end{figure}
+
+Công tắc gốc SQ1 thuộc dòng DM1, thân 12,8 $\times$ 5,8 $\times$ 6,5~mm, loại cần gạt thẳng ngắn. Lực tác động công bố là $30\pm15$~gf, rất nhỏ so với lực của trục dập nên không cản chuyển động. Vị trí tác động có dung sai $\pm0{,}8$~mm giữa các công tắc, vì vậy mốc 0 phải được hiệu chỉnh trên từng máy. Tài liệu chỉ ghi định mức 1~A ở 125~VAC và 30~mA ở 5~VDC; trong mô hình, công tắc chỉ dẫn dòng ngõ vào PLC cỡ vài miliampe.
 
 \subsection{Servo và động cơ băng tải}
-Servo MG996R đã được kiểm tra lực ở mục~\ref{sec:tinh_gat}. Servo dùng mạch 5~V riêng vì dòng lớn nhất có thể tới khoảng 2,5~A \cite{mg996r}.
+Servo MG996R đã được kiểm tra lực ở mục~\ref{sec:tinh_gat}. Servo dùng mạch 5~V riêng vì dòng lớn nhất theo tài liệu servo có thể tới khoảng 2,5~A. Hình~\ref{fig:anh_mg996r} là dạng servo MG996R của hãng Tower Pro. Mạch hạ áp 5~V (G2) cùng tụ C1 và mạch chia áp tín hiệu (E1) được đặt trên đế mô hình, ngay cạnh servo ở cụm tay gạt, để đoạn dây 5~V mang dòng lớn ngắn nhất có thể; cách bố trí được trình bày ở mục~\ref{sec:hopservo}.
 
-Băng tải dùng động cơ một chiều có hộp giảm tốc, đường kính 37~mm, 12~V, đặt dưới đầu băng và truyền qua đai. Công suất cơ để kéo một hộp 200~g rất nhỏ: với $\mu=0{,}5$ và $v=0{,}1$~m/s chỉ khoảng 0,1~W. Phần lớn công suất dùng để thắng lực căng băng, ma sát ổ và tổn hao hộp số. Dòng 1,8~A dùng trong tính nguồn là ước tính, cần so với tem động cơ. Vận tốc băng được tính theo $v=\pi D_t n_t/60$, với $D_t$ là đường kính tang và $n_t$ là tốc độ tang (vòng/phút). \canbosung{tỷ số truyền hộp số, tốc độ định mức của động cơ và đường kính tang băng tải}
+\begin{figure}[H]\centering
+\includegraphics[width=0.34\textwidth]{anh_mg996r}
+\caption{Servo MG996R (ảnh tham khảo, nguồn: Tower Pro)}\label{fig:anh_mg996r}
+\end{figure}
+
+Băng tải dùng động cơ một chiều có hộp giảm tốc, đường kính 37~mm, 12~V, đặt dưới đầu băng và truyền qua đai. Công suất cơ để kéo một hộp 200~g rất nhỏ: với $\mu=0{,}5$ và $v=0{,}1$~m/s chỉ khoảng 0,1~W. Phần lớn công suất dùng để thắng lực căng băng, ma sát ổ và tổn hao hộp số. Dòng 1,8~A dùng trong tính nguồn là ước tính, cần so với tem động cơ. Vận tốc băng được tính theo $v=\pi D_t n_t/60$, với $D_t$ là đường kính tang và $n_t$ là tốc độ tang (vòng/phút).
 
 \subsection{Bộ điều khiển}
-Mô hình cần 8 ngõ vào và 6 ngõ ra, trong đó một ngõ phát xung và một ngõ PWM. PLC S7-1200 CPU 1214C DC/DC/DC, mã 6ES7214-1AG40-0XB0, có 14 ngõ vào, 10 ngõ ra transistor và 2 ngõ vào tương tự; số ngõ ra xung là 4 với tần số tới 100~kHz \cite{siemens}. Số ngõ còn dư là 6 ngõ vào và 4 ngõ ra, dùng được cho đèn báo, còi hoặc cơ cấu cấp hộp sau này. Phiên bản có ngõ ra relay không dùng được vì không phát được xung tốc độ cao.
+Mô hình cần 8 ngõ vào và 6 ngõ ra, trong đó một ngõ phát xung và một ngõ PWM. PLC S7-1200 CPU 1214C DC/DC/DC, mã 6ES7214-1AG40-0XB0, có 14 ngõ vào, 10 ngõ ra transistor và 2 ngõ vào tương tự; số ngõ ra xung là 4 với tần số tới 100~kHz \cite{siemens,tvhieu}. Số ngõ còn dư là 6 ngõ vào và 4 ngõ ra, dùng được cho đèn báo, còi hoặc cơ cấu cấp hộp sau này. Phiên bản có ngõ ra relay không dùng được vì không phát được xung tốc độ cao.
 
 \subsection{Nguồn cấp và bảo vệ}
-Bảng~\ref{tab:nguon} cộng dòng của các phụ tải quy về phía 24~V. Dòng của M1 và M3 được quy đổi qua hiệu suất mạch hạ áp:
-\[I_{M1}=\frac{1{,}8\times12}{0{,}9\times24}=1{,}0\ \text{A},\qquad I_{M3}=\frac{2{,}5\times5}{0{,}85\times24}\approx0{,}6\ \text{A}.\]
+Bảng~\ref{tab:nguon} cộng dòng của các phụ tải quy về phía 24~V. Dòng của M1 và M3 đã được quy đổi qua hiệu suất mạch hạ áp, lần lượt khoảng 1,0~A và 0,6~A.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Dòng phụ tải 24 VDC (giá trị ước tính)}\label{tab:nguon}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|c|Y|c|}
 \hline\dongdau \textbf{STT} & \textbf{Phụ tải} & \textbf{Dòng (A)}\\\hline
 1 & PLC & 0,5\\\hline
@@ -386,10 +322,11 @@ Bảng~\ref{tab:nguon} cộng dòng của các phụ tải quy về phía 24~V. 
 \end{tabularx}
 \end{table}
 
-Chọn nguồn tổ ong 24~VDC, 6,5~A (150~W). Dòng phía 220~VAC khi đầy tải khoảng $150/(0{,}85\times220)\approx0{,}8$~A, do đó aptomat được chọn theo khả năng bảo vệ dây 1,5~mm$^2$ chứ không theo dòng tải: loại hai cực C10. Hai mạch hạ áp dùng XL4015, nhận điện áp vào 8--36~V và cho dòng tới 5~A \cite{xl4015}; một mạch đặt 12~V cho băng tải, một mạch đặt 5~V cho servo. Bảng~\ref{tab:thietbi} tóm tắt các thiết bị chính.
+Chọn nguồn tổ ong 24~VDC, 6,5~A (150~W). Dòng phía 220~VAC khi đầy tải khoảng $150/(0{,}85\times220)\approx0{,}8$~A, do đó aptomat được chọn theo khả năng bảo vệ dây 1,5~mm$^2$ chứ không theo dòng tải: loại hai cực C10. Hai mạch hạ áp dùng XL4015, theo tài liệu của IC nhận điện áp vào 8--36~V và cho dòng tới 5~A; một mạch đặt 12~V cho băng tải, một mạch đặt 5~V cho servo. Cả hai mạch đều nằm trên mô hình, cạnh cơ cấu mà chúng cấp điện; từ tủ chỉ có đường 24~V đi ra. Bảng~\ref{tab:thietbi} tóm tắt các thiết bị chính.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Tóm tắt thiết bị điện chính được chọn}\label{tab:thietbi}
+\small\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\textwidth}{|c|p{5cm}|Y|}
 \hline\dongdau \textbf{Ký hiệu} & \textbf{Thiết bị} & \textbf{Căn cứ chọn}\\\hline
 A1 & PLC CPU 1214C DC/DC/DC & Có ngõ ra xung và PWM, đủ 8 vào, 6 ra\\\hline
@@ -400,11 +337,14 @@ M1 & Động cơ giảm tốc \O{}37, 12 V & Lắp vừa dưới đầu băng t�
 B1, B2, B3 & Cảm biến hồng ngoại M18 PNP & Nối thẳng ngõ vào 24 V, chỉnh được tầm\\\hline
 SQ1 & Công tắc DM1 cần ngắn & Nhỏ, lực tác động thấp\\\hline
 G1 & Nguồn 24 VDC, 6,5 A & Tổng dòng có dự trữ 5,4 A\\\hline
-G2, G3 & Mạch hạ áp XL4015 & Vào tới 36 V, ra tới 5 A\\\hline
+G2 & Mô-đun hạ áp LM2596 (cạnh servo) & Vào tới 40 V, ra tới 3 A\\\hline
+G3 & Mạch hạ áp XL4015 (cạnh động cơ băng tải) & Vào tới 36 V, ra tới 5 A\\\hline
+E1 & Mạch chia áp R4, R5, VZ1 (đặt cạnh servo) & Hạ tín hiệu PWM 24 V xuống khoảng 4,9 V\\\hline
 KA1, KA2 & Relay MY2N 24 VDC & Đóng băng tải; cắt điện động lực\\\hline
 QF1 & Aptomat 2 cực C10 & Bảo vệ dây 1,5 mm$^2$\\\hline
 \end{tabularx}
 \end{table}
 
+\FloatBarrier
 \section{Kết luận chương 2}
-Các yêu cầu đã được lượng hóa và các phương án được so sánh để chọn ra cấu hình của mô hình. Tính toán cho thấy hành trình 57~mm và 27~mm suy ra trực tiếp từ chiều cao hộp, bộ truyền mô-đun 1,5 đủ bền tĩnh với mô-men giả định, servo dư lực và thanh dẫn hướng không bị kẹt. Ba điểm có dự trữ nhỏ cần theo dõi khi thi công là hành trình của hộp thấp (dư 0,5~mm), độ cứng lò xo so với mô-men động cơ và ma sát trên máng dốc.
+Các yêu cầu đã được lượng hóa và các phương án được so sánh để chọn ra cấu hình của mô hình. Tính toán cho thấy hành trình 57~mm và 27~mm suy ra trực tiếp từ chiều cao hộp, bộ truyền mô-đun 1,5 đủ lực dập với mô-men giả định, servo dư lực. Hai điểm có dự trữ nhỏ cần theo dõi khi thi công là hành trình của hộp thấp (theo tính toán chỉ dư 0,5~mm so với giới hạn 57,5~mm; khi chạy thử, hành trình được chốt 55~mm nên dư 2,5~mm) và độ cứng lò xo so với mô-men động cơ.

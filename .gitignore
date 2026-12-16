@@ -21,5 +21,20 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
-# Mo hinh 3D (1,6 GB) chi giu tren may
-Models/
+# Mo hinh 3D: theo doi qua Git LFS (xem .gitattributes); bo file sao luu
+*.FCBak
+*.fcbak
+
+# File sinh tu dong
+*.log
+*.rar
+PLC/LAD_Openness/TiaTool.exe
+
+# TIA Portal: thu muc tam va nhat ky
+Tia/Logs/
+Tia/TMP/
+*.db-journal
+
+# Build C#
+bin/
+obj/

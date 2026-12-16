@@ -8,7 +8,7 @@
 
 Bánh sau khi nướng và làm nguội phải qua một chuỗi công đoạn đóng gói trước khi xuất kho: xếp bánh, bọc màng, cho vào hộp, in thông tin, kiểm tra, phân loại và đóng thùng. Các công đoạn này lặp lại với số lượng lớn, yêu cầu đồng đều và phải giữ vệ sinh, nên được tự động hóa từ sớm. Hình \ref{fig:daychuyen} cho thấy vị trí của hai công đoạn mà đề tài mô phỏng trong chuỗi đó.
 
-\begin{figure}[!htb]\centering\setstretch{1}
+\begin{figure}[H]\centering\setstretch{1}
 \begin{tikzpicture}[o/.style={draw,align=center,text width=22mm,minimum height=13mm,font=\footnotesize},n/.style={o,fill=black!12,thick}]
 \node[o](a) at (0,0){Xếp bánh, chia nhóm};
 \node[o](b) at (3.4,0){Bọc màng};
@@ -51,7 +51,7 @@ Loại hộp đạt không cố định: người vận hành có thể chọn h
 
 Bảng \ref{tab:hop} tóm tắt hai loại hộp và tín hiệu tương ứng. Số xung được tính ở mục \ref{sec:chondongco}.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Hai loại hộp và tín hiệu nhận biết}\label{tab:hop}
 \begin{tabularx}{\textwidth}{|l|c|c|c|Y|Y|}
 \hline
@@ -69,7 +69,7 @@ Tủ điều khiển là nơi tập trung nguồn điện, bộ điều khiển 
 \item Nhận nguồn 220 VAC, đổi sang 24 VDC và chia cho các thiết bị qua cầu đấu.
 \item Thu tín hiệu từ nút nhấn, cảm biến và công tắc gốc, đưa về ngõ vào PLC đúng mức điện áp.
 \item Đưa lệnh từ PLC đến động cơ bước, servo và động cơ băng tải qua mạch phù hợp từng loại.
-\item Ngắt điện động lực khi nhấn nút dừng khẩn, không chờ chương trình xử lý.
+\item Ngắt điện động lực khi nhấn nút dừng khẩn.
 \item Cung cấp cổng mạng để nối máy tính lập trình và giao diện giám sát.
 \end{itemize}
 
@@ -78,35 +78,35 @@ Tủ điều khiển là nơi tập trung nguồn điện, bộ điều khiển 
 
 \subsection{Dây chuyền đóng gói bánh}
 
-Trong các dây chuyền công nghiệp, nhiều máy riêng được ghép thành một hệ thống điều khiển chung. Hãng Syntegon giới thiệu dải thiết bị cho bánh quy gồm phân phối sản phẩm, xếp khay, bọc màng, cho vào hộp và đóng thùng \cite{syntegon}. Một dây chuyền bánh quy gừng ở Anh được tạp chí Packaging World mô tả cho thấy các máy trong dây chuyền trao đổi tín hiệu với nhau qua mạng truyền thông, máy in ngày được gắn ngay trên máy bọc màng, và có kho đệm để dây chuyền không phải dừng khi máy đóng thùng bị kẹt \cite{packworld}.
+Trong các dây chuyền công nghiệp, nhiều máy riêng được ghép thành một hệ thống điều khiển chung. Hãng Syntegon giới thiệu dải thiết bị cho bánh quy gồm phân phối sản phẩm, xếp khay, bọc màng, cho vào hộp và đóng thùng. Một dây chuyền bánh quy gừng ở Anh được tạp chí Packaging World mô tả cho thấy các máy trong dây chuyền trao đổi tín hiệu với nhau qua mạng truyền thông, máy in ngày được gắn ngay trên máy bọc màng, và có kho đệm để dây chuyền không phải dừng khi máy đóng thùng bị kẹt.
 
-\begin{figure}[!htb]\centering
-\choanh{ảnh một dây chuyền đóng gói bánh thực tế, ghi nguồn ảnh. Có thể lấy ở trang của hãng trong tài liệu \cite{syntegon}}
-\caption{Dây chuyền đóng gói bánh trong nhà máy}\label{fig:anh_daychuyen}
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\textwidth]{thuc_te_jelly_belly}
+\caption{Hệ thống băng tải vận chuyển sản phẩm trong nhà máy bánh kẹo Jelly Belly (nguồn: Wikimedia Commons, Grendelkhan, CC BY-SA 3.0)}\label{fig:anh_daychuyen}
 \end{figure}
 
-Từ các dây chuyền này có thể rút ra ba đặc điểm áp dụng được cho mô hình. Mỗi máy có tủ điện riêng nhưng trao đổi được trạng thái với máy khác. Công đoạn in nằm sát công đoạn vận chuyển vì phải biết chính xác vị trí sản phẩm. Sự cố ở một khâu không được làm mất kiểm soát các khâu còn lại.
+Hình \ref{fig:anh_daychuyen} cho thấy mạng băng tải trong một nhà máy bánh kẹo: sản phẩm được chuyển giữa các máy và các trạm xếp hàng tự động. Từ các dây chuyền này có thể rút ra ba đặc điểm áp dụng được cho mô hình. Mỗi máy có tủ điện riêng nhưng trao đổi được trạng thái với máy khác. Công đoạn in nằm sát công đoạn vận chuyển vì phải biết chính xác vị trí sản phẩm. Sự cố ở một khâu không được làm mất kiểm soát các khâu còn lại.
 
 \subsection{Hệ thống phân loại và loại bỏ sản phẩm}
 
-\textbf{\textit{a) Máy cân kiểm tra động}}
+\mucnho{a) Máy cân kiểm tra động}
 
-Máy cân kiểm tra động cân sản phẩm khi sản phẩm đang chạy trên băng. Theo mô tả của Mettler Toledo, hệ thống gồm đoạn băng vào, đoạn băng cân có cảm biến lực, đoạn băng ra gắn cơ cấu loại bỏ và giao diện người vận hành \cite{mtcheck}. Đây là cấu trúc rất gần với mô hình của đề tài: chỉ cần thay đại lượng đo từ khối lượng sang chiều cao.
+Máy cân kiểm tra động cân sản phẩm khi sản phẩm đang chạy trên băng. Theo mô tả của Mettler Toledo, hệ thống gồm đoạn băng vào, đoạn băng cân có cảm biến lực, đoạn băng ra gắn cơ cấu loại bỏ và giao diện người vận hành. Đây là cấu trúc rất gần với mô hình của đề tài: chỉ cần thay đại lượng đo từ khối lượng sang chiều cao. Hình \ref{fig:anh_phanloai} là một máy loại này: màn hình vận hành đặt trên cột, nút dừng khẩn gắn ngay trên khung băng và trạm loại bỏ nằm ở cuối băng.
 
-\textbf{\textit{b) Băng tải phân loại trong kho}}
+\mucnho{b) Băng tải phân loại trong kho}
 
-Các kho hàng dùng băng tải chia hộp về nhiều hướng. Tạp chí Modern Materials Handling chia thiết bị theo tốc độ: nhóm chậm dùng thanh đẩy, tay gạt; nhóm trung bình dùng con lăn trồi; nhóm nhanh dùng guốc trượt hoặc băng chéo \cite{mmh}. Tốc độ càng cao thì bộ điều khiển càng phải theo dõi nhiều sản phẩm cùng lúc, thường bằng cách đếm xung encoder gắn trên trục băng.
+Các kho hàng dùng băng tải chia hộp về nhiều hướng. Tạp chí Modern Materials Handling chia thiết bị theo tốc độ: nhóm chậm dùng thanh đẩy, tay gạt; nhóm trung bình dùng con lăn trồi; nhóm nhanh dùng guốc trượt hoặc băng chéo. Tốc độ càng cao thì bộ điều khiển càng phải theo dõi nhiều sản phẩm cùng lúc, thường bằng cách đếm xung encoder gắn trên trục băng.
 
-\begin{figure}[!htb]\centering
-\choanh{ảnh hệ thống băng tải phân loại hộp hoặc máy cân kiểm tra động, ghi nguồn ảnh. Có thể lấy ở trang của hãng trong tài liệu \cite{mtcheck}}
-\caption{Hệ thống phân loại sản phẩm trên băng tải trong công nghiệp}\label{fig:anh_phanloai}
+\begin{figure}[H]\centering
+\includegraphics[width=0.52\textwidth]{thuc_te_can_kiem_tra}
+\caption{Máy cân kiểm tra động có trạm loại bỏ sản phẩm (nguồn: Wikimedia Commons, Svanduzen, CC BY-SA 3.0)}\label{fig:anh_phanloai}
 \end{figure}
 
-\textbf{\textit{c) Cách nhận biết sản phẩm}}
+\mucnho{c) Cách nhận biết sản phẩm}
 
 Những cách nhận biết chiều cao thường gặp được so sánh trong Bảng \ref{tab:nhanbiet}. Vì đề tài chỉ có hai loại hộp và chênh lệch chiều cao tới 30 mm, hai cảm biến đặt ở hai mức cao là đủ. Cách này chỉ dùng tín hiệu số, không cần hiệu chuẩn thang đo.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Một số cách nhận biết chiều cao sản phẩm}\label{tab:nhanbiet}
 \begin{tabularx}{\textwidth}{|p{3.4cm}|Y|Y|Y|}
 \hline
@@ -119,19 +119,19 @@ Camera và xử lý ảnh & Nhận được cả hình dạng, màu và vị tr�
 
 \subsection{Hệ thống đưa nhãn hiệu lên bao bì}
 
-Việc in lên hộp bánh trong công nghiệp thường dùng máy in phun liên tục, in truyền nhiệt, khắc laser hoặc in rồi dán nhãn; tài liệu của một hãng thiết bị in mã cho ngành bánh nướng liệt kê các công nghệ này theo từng loại bao bì \cite{videojet}. Nhóm máy này in được nội dung thay đổi như ngày sản xuất, số lô. Về điện, máy in là một thiết bị độc lập: tủ điều khiển chỉ gửi tín hiệu ``có sản phẩm'' và nhận lại tín hiệu ``sẵn sàng'', ``lỗi''.
+Việc in lên hộp bánh trong công nghiệp thường dùng máy in phun liên tục, in truyền nhiệt, khắc laser hoặc in rồi dán nhãn; tài liệu của hãng thiết bị in mã Videojet cho ngành bánh nướng liệt kê các công nghệ này theo từng loại bao bì. Nhóm máy này in được nội dung thay đổi như ngày sản xuất, số lô. Về điện, máy in là một thiết bị độc lập: tủ điều khiển chỉ gửi tín hiệu ``có sản phẩm'' và nhận lại tín hiệu ``sẵn sàng'', ``lỗi''.
 
 Với nội dung cố định như logo, dập bằng khuôn hoặc con dấu đơn giản hơn. Cơ cấu chỉ cần một chuyển động lên xuống và một lực ép vừa phải. Phần điện khi đó quy về bài toán điều khiển vị trí một trục, phù hợp với ngõ ra xung có sẵn trên PLC cỡ nhỏ.
 
 \subsection{Các mô hình đã nghiên cứu ở trường đại học}
 
-Phân loại sản phẩm theo chiều cao là đề tài đã được làm nhiều ở bậc đại học. Đồ án \cite{kien2018} trình bày hệ thống phân loại theo chiều cao bằng PLC. Khóa luận \cite{tuyen2018} thiết kế băng tải phân loại theo kích thước chọn lọc, dùng PLC S7-1200. Khóa luận \cite{tam2019} kết hợp chiều cao với màu sắc. Các đề tài này có cấu trúc chung gồm băng tải, cảm biến nhận biết, cơ cấu tách sản phẩm và một bộ điều khiển ở trung tâm.
+Phân loại sản phẩm theo chiều cao là đề tài đã được làm nhiều ở bậc đại học. Đồ án \cite{kien2018} trình bày hệ thống phân loại theo chiều cao bằng PLC. Khóa luận \cite{tuyen2018} thiết kế băng tải phân loại theo kích thước chọn lọc, dùng PLC S7-1200. Các đề tài này có cấu trúc chung gồm băng tải, cảm biến nhận biết, cơ cấu tách sản phẩm và một bộ điều khiển ở trung tâm.
 
 \subsection{Nhận xét và hướng thực hiện}
 
 Bảng \ref{tab:sosanhthucte} đối chiếu hệ thống công nghiệp với mô hình. Mô hình giữ lại nguyên lý, nhưng giảm số sản phẩm xử lý đồng thời và thay các thiết bị đắt tiền bằng thiết bị phổ thông.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Đối chiếu hệ thống công nghiệp với mô hình của đề tài}\label{tab:sosanhthucte}
 \begin{tabularx}{\textwidth}{|p{3.2cm}|Y|Y|}
 \hline
@@ -141,7 +141,7 @@ Theo dõi vị trí hộp & Encoder, nhiều hộp cùng lúc & Thời gian ch�
 Tách sản phẩm & Thanh đẩy khí nén, con lăn trồi, guốc trượt & Tay gạt quay bằng servo\\\hline
 Đưa logo lên hộp & Máy in, máy dập chuyên dụng & Con dấu, động cơ bước qua bánh răng -- thanh răng\\\hline
 Điều khiển & Nhiều PLC nối mạng & Một PLC S7-1200\\\hline
-An toàn & Relay hoặc PLC an toàn, rào chắn & Nút dừng khẩn cắt động lực qua relay thường\\\hline
+An toàn & Relay hoặc PLC an toàn, rào chắn & Nút dừng khẩn báo về PLC, PLC cắt động lực qua relay thường\\\hline
 \end{tabularx}
 \end{table}
 
@@ -153,15 +153,15 @@ Vì mô hình gộp phân loại và dập logo vào một tủ nhỏ, khó khă
 \subsection{Bộ điều khiển khả trình PLC}
 \label{sec:plc1}
 
-\textbf{\textit{a) Cấu trúc}}
+\mucnho{a) Cấu trúc}
 
-PLC là máy tính công nghiệp chuyên xử lý logic và điều khiển tuần tự. Các phần chính gồm khối nguồn, bộ xử lý (CPU), bộ nhớ chương trình và dữ liệu, mạch ngõ vào, mạch ngõ ra và cổng truyền thông. Mạch ngõ vào, ngõ ra được cách ly với CPU để nhiễu và sự cố ở hiện trường khó lan vào phần xử lý.
+PLC là máy tính công nghiệp cho điều khiển logic và tuần tự, gồm khối nguồn, CPU, bộ nhớ, mạch ngõ vào, ngõ ra (cách ly với CPU để nhiễu hiện trường khó lan vào) và cổng truyền thông \cite{thuan}.
 
-\textbf{\textit{b) Chu kỳ quét}}
+\mucnho{b) Chu kỳ quét}
 
-Khi ở chế độ RUN, PLC lặp lại liên tục một chu kỳ gồm ghi ngõ ra, đọc ngõ vào, thực hiện chương trình và xử lý nền \cite{s7scan}. Trạng thái ngõ vào được chụp vào một vùng nhớ gọi là ảnh quá trình (Hình \ref{fig:chukyquet}). Nhờ đó, kết quả của một chu kỳ luôn dựa trên cùng một bộ giá trị đầu vào, dù tín hiệu thật có đổi giữa chừng.
+Ở chế độ RUN, PLC lặp liên tục chu kỳ ghi ngõ ra, đọc ngõ vào, thực hiện chương trình và xử lý nền \cite{s7scan}. Ngõ vào được chụp vào ảnh quá trình (Hình \ref{fig:chukyquet}), nên một chu kỳ luôn dùng cùng một bộ giá trị đầu vào.
 
-\begin{figure}[!htb]\centering\setstretch{1}
+\begin{figure}[H]\centering\setstretch{1}
 \begin{tikzpicture}[o/.style={draw,align=center,text width=30mm,minimum height=11mm,font=\footnotesize},s/.style={o,text width=20mm,fill=black!8}]
 \node[o](a) at (0,0){Ghi ảnh ngõ ra\\ra ngõ ra vật lý};
 \node[o](b) at (5.4,0){Đọc ngõ vào vật lý\\vào ảnh ngõ vào};
@@ -181,24 +181,17 @@ Thời gian đáp ứng xấu nhất từ lúc tín hiệu vào thay đổi đ�
 t_{du} \approx t_{loc} + 2\,t_{quet} + t_{ra}
 \label{eq:dapung}
 \end{equation}
-trong đó $t_{loc}$ là thời gian lọc của ngõ vào, $t_{quet}$ là thời gian một chu kỳ quét và $t_{ra}$ là trễ của mạch ngõ ra. Hệ số 2 ứng với trường hợp tín hiệu đổi ngay sau khi PLC vừa đọc ngõ vào. Từ đây có hai hệ quả cho việc thiết kế tủ:
+trong đó $t_{loc}$ là thời gian lọc ngõ vào, $t_{quet}$ là thời gian một chu kỳ quét, $t_{ra}$ là trễ của mạch ngõ ra; hệ số 2 ứng với tín hiệu đổi ngay sau khi PLC vừa đọc ngõ vào. Hai hệ quả cho thiết kế tủ: tín hiệu ngắn hơn một chu kỳ quét có thể bị bỏ sót, nên xung động cơ bước và PWM servo phải do bộ phát xung phần cứng tạo ra; và dừng khẩn không được chỉ dựa vào chương trình, vì nếu CPU treo thì lệnh tắt không được ghi ra.
 
-\begin{itemize}
-\item Tín hiệu ngắn hơn một chu kỳ quét có thể bị bỏ sót. Xung cho động cơ bước và PWM cho servo vì vậy phải do bộ phát xung phần cứng tạo ra, không tạo bằng lệnh bật tắt trong chương trình.
-\item Dừng khẩn không được chỉ dựa vào chương trình. Nếu CPU treo, lệnh tắt sẽ không được ghi ra ngõ ra.
-\end{itemize}
+\mucnho{c) Dòng PLC Siemens S7-1200}
 
-\textbf{\textit{c) Dòng PLC Siemens S7-1200}}
-
-S7-1200 là dòng PLC cỡ nhỏ, CPU có sẵn ngõ vào, ngõ ra và cổng PROFINET. Phần mềm lập trình là TIA Portal, hỗ trợ ngôn ngữ LAD, FBD và SCL. Chương trình được chia thành khối tổ chức OB, khối hàm FB, hàm FC và khối dữ liệu DB; khối OB1 được gọi lặp lại trong mỗi chu kỳ quét. Cụm chữ DC/DC/DC trên tên CPU lần lượt chỉ nguồn nuôi, ngõ vào và ngõ ra đều là một chiều. CPU 1214C DC/DC/DC có bốn ngõ ra nhanh phát được chuỗi xung tới 100 kHz \cite{s7ds}. Các thông số dùng để tính chọn được nêu ở mục \ref{sec:chonplc}.
+S7-1200 là dòng PLC cỡ nhỏ có sẵn I/O và cổng PROFINET, lập trình bằng TIA Portal với LAD, FBD, SCL; chương trình chia thành khối OB, FB, FC và DB, trong đó OB1 chạy mỗi chu kỳ quét \cite{tvhieu}. DC/DC/DC chỉ nguồn nuôi, ngõ vào và ngõ ra đều một chiều. CPU 1214C DC/DC/DC có bốn ngõ ra nhanh phát được chuỗi xung tới 100 kHz \cite{s7ds}. Các thông số dùng để tính chọn được nêu ở mục \ref{sec:chonplc}.
 
 \subsection{Cảm biến quang và cách nối với PLC}
 
-Cảm biến quang gồm một đầu phát và một đầu thu ánh sáng. Loại phản xạ khuếch tán đặt đầu phát và đầu thu trong cùng một vỏ; khi có vật, ánh sáng phản xạ từ vật về đầu thu tăng lên và ngõ ra đổi trạng thái. Nguồn sáng thường là LED hồng ngoại hoặc ánh sáng nhìn thấy, phát theo xung để phân biệt với ánh sáng môi trường \cite{omronps}.
+Cảm biến quang phản xạ khuếch tán đặt đầu phát và đầu thu trong cùng vỏ; khi có vật, ánh sáng phản xạ về đầu thu tăng và ngõ ra đổi trạng thái. Nguồn sáng (thường là LED hồng ngoại) phát theo xung để phân biệt với ánh sáng môi trường \cite{phanquocpho}. Loại ba dây có tầng ra transistor: kiểu PNP nối dây tín hiệu lên cực dương khi tác động, kiểu NPN nối xuống 0 V (Hình \ref{fig:pnpnpn}). PNP đi với ngõ vào PLC có chân chung nối 0 V, NPN đi với chân chung nối 24 V.
 
-Loại ba dây có hai dây nguồn và một dây tín hiệu. Tầng ra là một transistor làm việc như công tắc. Với kiểu PNP, transistor nối dây tín hiệu lên cực dương khi tác động; với kiểu NPN, transistor nối dây tín hiệu xuống 0 V. Hình \ref{fig:pnpnpn} cho thấy chiều dòng điện trong hai trường hợp. Ngõ vào PLC phải có chân chung nối phù hợp thì dòng mới khép kín: PNP đi với chân chung nối 0 V, NPN đi với chân chung nối 24 V.
-
-\begin{figure}[!htb]\centering\setstretch{1}
+\begin{figure}[H]\centering\setstretch{1}
 \begin{tikzpicture}[font=\footnotesize,x=1cm,y=1cm]
 \foreach \dx/\t in {0/PNP,8.2/NPN}{\begin{scope}[shift={(\dx,0)}]
  \draw[thick](0,3)--(6.6,3)node[above left]{+24 V};\draw[thick](0,0)--(6.6,0)node[below left]{0 V};
@@ -220,18 +213,16 @@ Loại ba dây có hai dây nguồn và một dây tín hiệu. Tầng ra là m�
 
 \subsection{Động cơ bước và điều khiển vị trí bằng xung}
 
-Động cơ bước quay một góc cố định sau mỗi lần đổi trạng thái dòng điện trong các cuộn dây. Loại hai pha thông dụng có góc bước $\theta_b = 1{,}8^\circ$, tức 200 bước mỗi vòng. Góc quay tỉ lệ với số xung và tốc độ tỉ lệ với tần số xung \cite{orientalstep}:
+Động cơ bước quay một góc cố định sau mỗi lần đổi trạng thái dòng điện trong các cuộn dây. Loại hai pha thông dụng có góc bước $\theta_b = 1{,}8^\circ$, tức 200 bước mỗi vòng. Góc quay tỉ lệ với số xung và tốc độ tỉ lệ với tần số xung \cite{truyendongdien}:
 \begin{equation}
 \theta = \frac{\theta_b}{k}\,N, \qquad n = \frac{\theta_b}{360^\circ\,k}\times 60 f
 \label{eq:dcbuoc}
 \end{equation}
 trong đó $N$ là số xung, $f$ là tần số xung (Hz), $n$ là tốc độ (vòng/phút) và $k$ là hệ số vi bước. Khi chạy vi bước, driver chia dòng trong hai cuộn theo dạng gần hình sin, rôto dừng được ở các vị trí trung gian, chuyển động êm hơn nhưng mô-men tăng thêm ứng với mỗi vi bước nhỏ hơn.
 
-Driver nhận ba tín hiệu từ PLC: PUL (mỗi xung là một bước), DIR (chiều quay) và ENA (cho phép hoặc nhả động cơ). Bên trong, driver giữ dòng cuộn dây ở giá trị đặt bằng cách đóng cắt điện áp nguồn. Vì vậy dòng lấy từ nguồn một chiều thường nhỏ hơn dòng pha ghi trên động cơ.
+Driver nhận PUL (mỗi xung một bước), DIR (chiều) và ENA (nhả động cơ) từ PLC, giữ dòng cuộn dây bằng cách đóng cắt điện áp nguồn, nên dòng lấy từ nguồn thường nhỏ hơn dòng pha. Mô-men giảm khi tốc độ tăng; nếu tần số xung tăng đột ngột, rôto bị mất bước, nên bộ phát xung tăng giảm tốc theo biểu đồ hình thang (Hình \ref{fig:hinhthang}). Đây là điều khiển vòng hở, nên trục cần công tắc gốc để lấy lại mốc.
 
-Mô-men của động cơ bước giảm khi tốc độ tăng. Nếu tần số xung tăng đột ngột, rôto không theo kịp và bị mất bước. Bộ phát xung vì vậy tăng và giảm tốc dần theo biểu đồ hình thang (Hình \ref{fig:hinhthang}). Điều khiển này là vòng hở: PLC biết số xung đã phát nhưng không biết rôto có quay đủ hay không. Trục cần một công tắc gốc để lấy lại mốc.
-
-\begin{figure}[!htb]\centering\setstretch{1}
+\begin{figure}[H]\centering\setstretch{1}
 \begin{tikzpicture}[font=\footnotesize,x=1cm,y=1cm]
 \draw[mt](0,0)--(11,0)node[below]{$t$};\draw[mt](0,0)--(0,2.6)node[left]{$f$};
 \draw[thick](0,0.4)--(2.4,2)--(7.2,2)--(9.6,0.4)--(9.6,0);
@@ -246,15 +237,13 @@ Mô-men của động cơ bước giảm khi tốc độ tăng. Nếu tần số
 
 \subsection{Điều chế độ rộng xung và servo}
 
-Điều chế độ rộng xung (PWM) giữ nguyên chu kỳ $T$ và thay đổi thời gian ở mức cao $t_{on}$. Tỉ số $D = t_{on}/T$ gọi là hệ số đầy. Với tải công suất, giá trị trung bình của điện áp bằng $D\,U$. Với servo loại nhỏ, PWM chỉ mang thông tin: bản thân độ rộng xung là lệnh vị trí.
-
-Servo gồm động cơ một chiều, hộp giảm tốc, chiết áp đo góc trục ra và mạch so sánh. Mạch này đổi độ rộng xung thành góc đặt, so với góc đo được từ chiết áp và cho động cơ quay đến khi sai lệch đủ nhỏ \cite{servorc}. Như vậy vòng kín nằm trong servo, PLC chỉ cần phát lệnh. Xung được lặp lại với chu kỳ khoảng 20 ms. Nếu độ rộng xung $t_{on}$ thay đổi từ $t_1$ đến $t_2$ ứng với góc từ $0$ đến $\theta_{max}$ thì:
+PWM giữ chu kỳ $T$ và thay đổi thời gian mức cao $t_{on}$; hệ số đầy $D = t_{on}/T$. Với tải công suất, điện áp trung bình bằng $D\,U$; với servo nhỏ, độ rộng xung chính là lệnh vị trí. Servo gồm động cơ một chiều, hộp giảm tốc, chiết áp đo góc và mạch so sánh đổi độ rộng xung thành góc đặt rồi quay đến khi sai lệch đủ nhỏ; vòng kín nằm trong servo, xung lặp lại khoảng 20 ms. Nếu độ rộng xung $t_{on}$ thay đổi từ $t_1$ đến $t_2$ ứng với góc từ $0$ đến $\theta_{max}$ thì:
 \begin{equation}
 \theta = \theta_{max}\,\frac{t_{on}-t_1}{t_2-t_1}
 \label{eq:servo}
 \end{equation}
 
-\begin{figure}[!htb]\centering\setstretch{1}
+\begin{figure}[H]\centering\setstretch{1}
 \begin{tikzpicture}[font=\footnotesize,x=1cm,y=1cm]
 \foreach \y/\w/\t in {0/0.35/{0,5 ms},-1.5/0.9/{1,5 ms},-3/1.5/{2,5 ms}}{
  \draw[thick](0,\y)--(0.5,\y)--(0.5,\y+0.8)--(0.5+\w,\y+0.8)--(0.5+\w,\y)--(6.5,\y)--(6.5,\y+0.8)--(6.5+\w,\y+0.8)--(6.5+\w,\y)--(10,\y);
@@ -269,32 +258,20 @@ Dải 0,5 đến 2,5 ms trên Hình \ref{fig:pwm} là dải rộng thường g�
 
 \subsection{Động cơ một chiều và đóng cắt bằng relay}
 
-Ở chế độ xác lập, điện áp đặt vào động cơ một chiều nam châm vĩnh cửu cân bằng với sức điện động và sụt áp trên phần ứng:
-\begin{equation}
-U = K\omega + R_u I, \qquad M = K I
-\label{eq:dcmotchieu}
-\end{equation}
-trong đó $K$ là hằng số động cơ, $\omega$ là tốc độ góc, $R_u$ là điện trở phần ứng và $M$ là mô-men. Khi mới đóng điện hoặc khi bị kẹt, $\omega = 0$ và dòng đạt giá trị lớn nhất $U/R_u$, lớn hơn dòng làm việc nhiều lần. Nguồn, dây và tiếp điểm phải chịu được dòng này trong thời gian khởi động.
+Ở chế độ xác lập, điện áp đặt vào động cơ một chiều nam châm vĩnh cửu cân bằng với sức điện động, tỉ lệ với tốc độ, cộng sụt áp trên điện trở phần ứng; mô-men tỉ lệ với dòng \cite{truyendongdien}. Khi mới đóng điện hoặc khi bị kẹt, tốc độ bằng 0, sức điện động bằng 0 nên dòng chỉ bị giới hạn bởi điện trở phần ứng và lớn hơn dòng làm việc nhiều lần. Nguồn, dây và tiếp điểm phải chịu được dòng này trong thời gian khởi động.
 
-Ngõ ra transistor của PLC không đủ dòng cho động cơ nên phải qua relay trung gian. Relay có cuộn hút dòng nhỏ và tiếp điểm chịu dòng lớn, hai phần cách ly với nhau. Khi ngắt cuộn hút, dòng trong điện cảm $L$ không thể mất ngay và sinh điện áp ngược:
-\begin{equation}
-u_L = -L\,\frac{di}{dt}
-\label{eq:daongat}
-\end{equation}
-Điện áp này có thể đánh hỏng transistor. Diode mắc ngược song song với cuộn cho dòng khép vòng và giữ điện áp ở mức sụt áp của diode \cite{tecoil}; đổi lại, relay nhả chậm hơn.
+Ngõ ra transistor của PLC không đủ dòng cho động cơ nên phải qua relay trung gian, có cuộn hút dòng nhỏ cách ly với tiếp điểm chịu dòng lớn \cite{vuquanghoi}. Khi ngắt cuộn hút, dòng trong điện cảm của cuộn giảm rất nhanh và sinh điện áp ngược tỉ lệ với tốc độ giảm dòng. Điện áp này có thể đánh hỏng transistor. Diode mắc ngược song song với cuộn cho dòng khép vòng và giữ điện áp ở mức sụt áp của diode; đổi lại, relay nhả chậm hơn.
 
 \subsection{Nguồn xung và mạch hạ áp}
 
-Nguồn tổ ong là nguồn xung: điện áp lưới được chỉnh lưu, đóng cắt ở tần số cao qua biến áp nhỏ, rồi chỉnh lưu và lọc thành điện áp một chiều ổn định. Biến áp tạo cách ly giữa lưới và phía 24 VDC.
-
-Mạch hạ áp kiểu buck (Hình \ref{fig:buck}) dùng khóa điện tử S, diode, cuộn cảm và tụ. Khi S đóng, cuộn cảm nạp năng lượng từ nguồn; khi S ngắt, dòng cuộn cảm khép qua diode và tiếp tục cấp cho tải. Ở chế độ dòng liên tục và bỏ qua tổn hao:
+Nguồn tổ ong là nguồn xung: điện áp lưới được chỉnh lưu, đóng cắt tần số cao qua biến áp nhỏ (tạo cách ly) rồi chỉnh lưu, lọc thành 24 VDC. Mạch hạ áp buck (Hình \ref{fig:buck}) gồm khóa S, diode, cuộn cảm và tụ: S đóng thì cuộn cảm nạp năng lượng, S ngắt thì dòng cuộn cảm khép qua diode cấp cho tải. Ở chế độ dòng liên tục, bỏ qua tổn hao:
 \begin{equation}
 U_{ra} = D\,U_{vao}, \qquad I_{vao} = \frac{U_{ra}\,I_{ra}}{\eta\,U_{vao}}
 \label{eq:buck}
 \end{equation}
-với $\eta$ là hiệu suất. Tài liệu tính toán của Texas Instruments đưa $\eta$ vào biểu thức của $D$ để kết quả sát thực tế hơn \cite{tibuck}. Từ 24 V xuống 12 V và 5 V, hệ số đầy lý tưởng lần lượt là 0,5 và khoảng 0,21. Công thức (\ref{eq:buck}) cũng cho thấy dòng phía 24 V nhỏ hơn dòng tải; đây là cơ sở để cộng dòng các nhánh khi chọn nguồn.
+với $\eta$ là hiệu suất. Tài liệu tính toán của Texas Instruments đưa $\eta$ vào biểu thức của $D$ để kết quả sát thực tế hơn. Từ 24 V xuống 12 V và 5 V, hệ số đầy lý tưởng lần lượt là 0,5 và khoảng 0,21. Công thức (\ref{eq:buck}) cũng cho thấy dòng phía 24 V nhỏ hơn dòng tải; đây là cơ sở để cộng dòng các nhánh khi chọn nguồn.
 
-\begin{figure}[!htb]\centering\setstretch{1}
+\begin{figure}[H]\centering\setstretch{1}
 \begin{tikzpicture}[font=\footnotesize,x=1cm,y=1cm]
 \draw(0,2.4)node[left]{$U_{vao}$}--(1.6,2.4);\fill(1.6,2.4)circle(1.5pt);\draw(1.6,2.4)--(2.6,2.95);\fill(2.7,2.4)circle(1.5pt);\node at (2.1,3.2){S};
 \draw(2.7,2.4)--(4.6,2.4);\foreach \i in {0,...,3}{\draw(4.6+0.45*\i,2.4)arc(180:0:0.225);}\node at (5.5,2.95){L};
@@ -310,28 +287,23 @@ với $\eta$ là hiệu suất. Tài liệu tính toán của Texas Instruments 
 
 \subsection{Bảo vệ mạch điện, nối đất và dừng khẩn}
 
-\textbf{\textit{a) Bảo vệ quá dòng}}
+\mucnho{a) Bảo vệ quá dòng}
 
-Dây dẫn nóng lên khi có dòng chạy qua. Thiết bị bảo vệ phải ngắt trước khi dây vượt nhiệt độ cho phép, nhưng không được ngắt ở dòng làm việc bình thường. Điều kiện phối hợp là:
-\begin{equation}
-I_B \le I_n \le I_z
-\label{eq:lt_phoihop}
-\end{equation}
-trong đó $I_B$ là dòng làm việc của tải, $I_n$ là dòng định mức của aptomat hoặc cầu chì, $I_z$ là dòng cho phép của dây trong điều kiện lắp đặt. Aptomat có phần nhiệt tác động chậm khi quá tải và phần từ tác động nhanh khi ngắn mạch. Cầu chì loại chảy chậm chịu được xung dòng nạp tụ hoặc khởi động động cơ.
+Dây dẫn nóng lên khi có dòng chạy qua. Thiết bị bảo vệ phải ngắt trước khi dây vượt nhiệt độ cho phép, nhưng không được ngắt ở dòng làm việc bình thường \cite{cungcapdien}. Vì vậy dòng định mức của aptomat hoặc cầu chì phải nằm giữa dòng làm việc của tải và dòng cho phép của dây trong điều kiện lắp đặt (điều kiện phối hợp, xem công thức (\ref{eq:phoihop}) ở Chương 2). Aptomat có phần nhiệt tác động chậm khi quá tải và phần từ tác động nhanh khi ngắn mạch. Cầu chì loại chảy chậm chịu được xung dòng nạp tụ hoặc khởi động động cơ.
 
-\textbf{\textit{b) Nối đất bảo vệ}}
+\mucnho{b) Nối đất bảo vệ}
 
 Vỏ kim loại được nối với dây PE. Nếu dây pha chạm vỏ, dòng sự cố chạy qua PE đủ lớn để thiết bị bảo vệ ngắt mạch, vỏ không còn mang điện áp nguy hiểm kéo dài. Dây PE không được đi qua thiết bị đóng cắt và phải được kiểm tra thông mạch trước khi cấp điện.
 
-\textbf{\textit{c) Chức năng dừng khẩn}}
+\mucnho{c) Chức năng dừng khẩn}
 
 Nút dừng khẩn là biện pháp bổ sung để người ở gần máy ngăn sự cố. Nút phải có tiếp điểm thường đóng, giữ trạng thái sau khi nhấn và chỉ nhả khi người thao tác chủ động xoay hoặc kéo. Nhả nút chỉ cho phép khởi động lại, không được tự làm máy chạy. Các loại dừng và phương án mạch được phân tích ở mục \ref{sec:paemg}.
 
 \subsection{Truyền thông và giao diện giám sát}
 
-PROFINET là chuẩn truyền thông công nghiệp trên nền Ethernet. Trong một hệ thống, bộ điều khiển (thường là PLC) trao đổi dữ liệu vào ra với các thiết bị hiện trường theo chu kỳ đặt trước; dữ liệu TCP/IP thông thường vẫn dùng chung đường cáp \cite{profinet}. Với mô hình này, cổng PROFINET của CPU chủ yếu dùng cho ba việc: nạp chương trình từ máy tính, xem trạng thái trực tuyến và nối với giao diện người -- máy (HMI).
+PROFINET là chuẩn truyền thông công nghiệp trên Ethernet, trong đó PLC trao đổi dữ liệu vào ra với thiết bị hiện trường theo chu kỳ, còn TCP/IP thông thường dùng chung đường cáp. Ở mô hình này, cổng PROFINET dùng để nạp chương trình, theo dõi trực tuyến và nối giao diện giám sát. Giao diện (HMI) đọc ghi biến trong PLC để hiển thị trạng thái, chọn chế độ, đặt thông số, đếm sản phẩm, báo lỗi; vì lệnh đi qua mạng và chương trình nên HMI không thay được nút dừng khẩn nối dây cứng.
 
-HMI đọc và ghi các biến trong PLC. Một giao diện giám sát thường có màn hình trạng thái, nút chọn chế độ, ô đặt thông số, bộ đếm sản phẩm và danh sách cảnh báo. Lệnh từ HMI đi qua mạng và qua chương trình, do đó HMI không được dùng thay cho nút dừng khẩn nối dây cứng.
+Máy tính thông thường cũng làm được giao diện giám sát: CPU S7-1200 cho phép đọc ghi trực tiếp khối dữ liệu qua giao thức S7 nếu bật quyền PUT/GET \cite{s7scan}, phía máy tính dùng thư viện mã nguồn mở như S7.Net cho .NET. Cách này rẻ và linh hoạt, nhưng bảo vệ chống mất kết nối phải lập trình ở cả hai phía.
 
 \section{Mô hình và quy trình làm việc của đề tài}
 \label{sec:mohinh}
@@ -340,60 +312,41 @@ HMI đọc và ghi các biến trong PLC. Một giao diện giám sát thường
 
 Hình \ref{fig:tongthe} là mô hình 3D của toàn hệ thống. Các cụm đặt trên đế gỗ ép $840 \times 390 \times 15$ mm. Tủ điện đứng ở đầu đế, phía đặt hộp. Băng tải dài 600 mm, rộng 105 mm, cao 80 mm, khung nhôm định hình $20 \times 20$ mm.
 
-\begin{figure}[!htb]\centering
-\includegraphics[width=0.92\textwidth]{tong_the}
+\begin{figure}[H]\centering
+\includegraphics[width=0.75\textwidth]{tong_the}
 \caption{Mô hình 3D của hệ thống: tủ điện bên phải, băng tải và các cụm công tác bên trái}\label{fig:tongthe}
 \end{figure}
 
-Theo chiều chạy của băng tải, hộp lần lượt gặp các cụm sau:
+Theo chiều chạy băng, hộp lần lượt gặp: (1) vị trí đặt hộp; (2) hai cảm biến B1, B2 ở độ cao 18 mm và 48 mm so với mặt băng (B1 thấy cả hai loại hộp, B2 chỉ thấy hộp cao); (3) tay gạt do servo M3 quay và máng loại; (4) cảm biến B3 đặt ngay trước đầu dập và cụm dập logo do động cơ bước M2 kéo qua bánh răng -- thanh răng, có công tắc SQ1 báo gốc; (5) thanh dẫn hướng cong đẩy hộp đã dập sang máng thành phẩm. Hình \ref{fig:nhintren} là bố cục nhìn từ trên xuống.
 
-\begin{enumerate}
-\item Vị trí đặt hộp.
-\item Hai cảm biến B1 và B2 ở độ cao 18 mm và 48 mm so với mặt băng. B1 thấy cả hai loại hộp, B2 chỉ thấy hộp cao.
-\item Tay gạt do servo M3 quay và máng loại.
-\item Cụm dập logo do động cơ bước M2 kéo qua bánh răng -- thanh răng, có cảm biến B3 báo hộp đã ở dưới đầu dập và công tắc SQ1 báo vị trí gốc.
-\item Thanh dẫn hướng cố định nghiêng $38^\circ$, đẩy hộp đã dập sang máng thành phẩm.
-\end{enumerate}
-
-Hình \ref{fig:nhintren} cho thấy thứ tự các cụm khi nhìn từ trên xuống. Hình này thuộc phiên bản 3 của mô hình, chỉ dùng để minh họa bố cục; cụm dập trong hình là kiểu vít me cũ đã được thay.
-
-\begin{figure}[!htb]\centering
-\includegraphics[width=0.9\textwidth]{nhin_tren}
-\caption{Bố cục nhìn từ trên xuống (phiên bản 3, cụm dập kiểu cũ)}\label{fig:nhintren}
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\textwidth]{nhin_tren}
+\caption{Bố cục nhìn từ trên xuống: tủ điện bên trái, băng chạy từ trái sang phải}\label{fig:nhintren}
 \end{figure}
 
 \subsection{Cụm dập và yêu cầu đối với phần điện}
 
-Cụm dập (Hình \ref{fig:cumdap}) là phần đòi hỏi điều khiển chính xác nhất. Động cơ bước quay bánh răng mô-đun 1,5, 16 răng; mỗi vòng quay làm đầu dập đi 75,4 mm. Bốn lò xo nén bù sai lệch chiều cao và tạo lực ép. Động cơ bước không biết vị trí khi mới cấp điện nên phải chạy về gốc mỗi lần khởi động.
+Cụm dập (Hình \ref{fig:cumdap}) là phần đòi hỏi điều khiển chính xác nhất. Động cơ bước quay bánh răng mô-đun 1,5, 16 răng; mỗi vòng quay làm đầu dập đi 75,4 mm. Đầu dấu là một đầu in liền mực lồng trong ống giữ; lò xo của đầu in bù sai lệch chiều cao và tạo lực ép. Động cơ bước không biết vị trí khi mới cấp điện nên phải chạy về gốc mỗi lần khởi động.
 
-\begin{figure}[!htb]\centering
-\includegraphics[width=0.78\textwidth]{cum_dap_truoc}
-\caption{Cụm dập logo: bánh răng, thanh răng, công tắc gốc và con dấu}\label{fig:cumdap}
+\begin{figure}[H]\centering
+\includegraphics[width=0.55\textwidth]{cum_dap_truoc}
+\caption{Cụm dập logo: bánh răng, thanh răng, công tắc gốc, ống giữ và đầu in liền mực (cột trước vẽ trong suốt)}\label{fig:cumdap}
 \end{figure}
 
 Bộ truyền bánh răng -- thanh răng không tự hãm. Khi động cơ mất điện, đầu dập có thể trôi xuống do trọng lượng. Đặc điểm này phải được xét trong mạch dừng khẩn và trong quy định an toàn khi vận hành.
 
 \subsection{Quy trình công nghệ}
 
-Một chu kỳ làm việc bình thường diễn ra như sau:
-
-\begin{enumerate}
-\item Người vận hành nhấn START. Tủ cấp điện động lực, đầu dập về gốc, tay gạt về vị trí nghỉ, băng tải chạy.
-\item Hộp được đặt lên băng và đi qua cụm cảm biến. Hệ thống ghi nhận loại hộp.
-\item Nếu hộp đúng loại đang chọn, băng đưa hộp đến khi B3 tác động rồi dừng. Đầu dập đi xuống theo hành trình của loại hộp, giữ 0,5 giây rồi về gốc. Băng chạy lại, hộp theo thanh dẫn hướng ra máng thành phẩm.
-\item Nếu hộp khác loại, băng chạy thêm một đoạn khoảng 104 mm tính từ lúc mép trước của hộp chạm tia cảm biến rồi dừng. Tay gạt quay khoảng $29^\circ$ đẩy hộp sang máng loại rồi trở về.
-\item Hệ thống quay lại chờ hộp tiếp theo.
-\end{enumerate}
-
-Nút STOP dừng băng tải và trục dập. Nút dừng khẩn cắt điện động lực. Yêu cầu chi tiết cho từng trạng thái được nêu ở mục \ref{sec:quytrinh}.
+Khi nhấn START, tủ cấp điện động lực, đầu dập về gốc, tay gạt về vị trí nghỉ và băng tải chạy. Hộp đi qua cụm cảm biến để hệ thống ghi nhận loại hộp. Nếu đúng loại đang chọn, băng đưa hộp qua B3, chạy thêm một khoảng trễ ngắn sau khi hộp rời B3 rồi dừng; đầu dập xuống theo hành trình của loại hộp, giữ 0,5 giây, về gốc, rồi băng chạy đưa hộp theo thanh dẫn hướng ra máng thành phẩm. Nếu khác loại, băng chạy thêm một khoảng trễ ngắn sau khi hộp rời B1 rồi dừng, tay gạt quay khoảng $29^\circ$ đẩy hộp sang máng loại rồi trở về. Sau đó hệ thống chờ hộp tiếp theo. Nút STOP dừng băng tải và trục dập; nút dừng khẩn báo về PLC để PLC cắt điện động lực. Yêu cầu chi tiết cho từng trạng thái được nêu ở mục \ref{sec:quytrinh}, chương trình thực hiện nằm ở mục \ref{sec:chuongtrinh}.
 
 \subsection{Các phần tử trong tủ điều khiển}
 \label{sec:tucoban}
 
-Một tủ điều khiển cỡ nhỏ thường được chia thành các khối theo đường đi của năng lượng và tín hiệu. Bảng \ref{tab:phantu} liệt kê các phần tử chính và nhiệm vụ của chúng trong tủ của đề tài.
+Bảng \ref{tab:phantu} liệt kê các phần tử chính của tủ theo đường đi của năng lượng và tín hiệu; cùng một ký hiệu được dùng thống nhất trên sơ đồ nguyên lý, bản vẽ bố trí, danh mục thiết bị và nhãn dán trong tủ.
 
-\begin{table}[!htb]
+\begin{table}[H]
 \caption{Các phần tử cơ bản trong tủ điều khiển}\label{tab:phantu}
+\small
 \begin{tabularx}{\textwidth}{|p{3.6cm}|Y|p{3.2cm}|}
 \hline
 \dongdau \textbf{Phần tử} & \textbf{Nhiệm vụ} & \textbf{Ký hiệu}\\\hline
@@ -402,13 +355,11 @@ Nguồn tổ ong & Đổi 220 VAC thành 24 VDC, cách ly với lưới & G1\\\h
 PLC & Thu tín hiệu, xử lý, phát lệnh & A1\\\hline
 Relay trung gian & Cho ngõ ra dòng nhỏ của PLC đóng cắt mạch dòng lớn hơn & KA1, KA2\\\hline
 Driver động cơ bước & Đổi xung và chiều thành dòng điện trong hai cuộn dây & A2\\\hline
-Mạch hạ áp & Tạo 5 VDC cho servo và 12 VDC cho động cơ băng tải & G2, G3\\\hline
+Mạch hạ áp & Tạo 5 VDC cho servo và 12 VDC cho động cơ băng tải; đặt trên mô hình, cạnh tải & G2, G3\\\hline
 Cầu đấu & Chia +24 V và 0 V cho thiết bị trong tủ và ngoài hiện trường & X1\\\hline
 Nút nhấn & Nhận lệnh của người vận hành & S1, S2, S3\\\hline
 \end{tabularx}
 \end{table}
-
-Cách đặt ký hiệu thống nhất giúp tra cứu nhanh: cùng một ký hiệu xuất hiện trên sơ đồ nguyên lý, trên bản vẽ bố trí, trong danh mục thiết bị và trên nhãn dán trong tủ.
 
 \section{Kết luận chương 1}
 

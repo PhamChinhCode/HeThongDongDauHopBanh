@@ -1,18 +1,19 @@
-\chuongkhongso{LỜI MỞ ĐẦU}
-\addsec*{Lý do chọn đề tài}
+\chuongkhongso{PHẦN MỞ ĐẦU}
+\addsec{Lý do chọn đề tài}
 Trong một dây chuyền đóng gói bánh, cùng một loại bánh có thể được đựng trong nhiều cỡ hộp. Sau khi đóng hộp, sản phẩm cần được tách theo cỡ và được in nhãn hiệu lên nắp. Khi làm bằng tay, hai việc này đơn điệu, phụ thuộc vào sự tập trung của người làm, và vị trí dấu in khó đồng đều. Nếu cơ cấu tự nhận biết cỡ hộp, tự đưa hộp tới đúng chỗ và tự điều chỉnh hành trình dập thì cả hai việc có thể thực hiện trên một băng tải.
 
 Đề tài ``Thiết kế mô hình phân loại và in logo hộp bánh sử dụng PLC S7-1200'' giải bài toán đó ở quy mô mô hình học tập. Đây là bài toán có đủ ba phần của một hệ thống tự động hóa: cơ cấu cơ khí, trang bị điện và trình tự vận hành. Trong đó phần cơ khí quyết định độ chính xác và độ tin cậy của mô hình, nên được chọn làm trọng tâm của đồ án này.
 
-\addsec*{Mục tiêu}
+\addsec{Mục tiêu nghiên cứu}
 \begin{itemize}
 \item Thiết kế mô hình vận chuyển hộp bánh trên băng tải, nhận biết hai cỡ hộp cao 35~mm và 65~mm, tách hộp sai cỡ và dập logo lên nắp hộp đúng cỡ.
-\item Tính toán cơ cấu bánh răng -- thanh răng, hành trình dập, cơ cấu gạt, thanh dẫn hướng và máng dốc; từ đó chọn động cơ, cảm biến và nguồn.
+\item Tính toán cơ cấu bánh răng -- thanh răng, hành trình dập, cơ cấu gạt; từ đó chọn động cơ, cảm biến và nguồn.
 \item Hoàn thành mô hình 3D, bộ tệp in 3D, sơ đồ mạch và trình tự lắp ráp để thi công được.
-\item Xây dựng quy trình công nghệ cho hai chế độ tự động và bằng tay, cùng kế hoạch thử nghiệm, hiệu chỉnh.
+\item Xây dựng quy trình công nghệ và chương trình PLC cho hai chế độ tự động và bằng tay; nạp chương trình, chạy thử và hiệu chỉnh trên mô hình.
 \end{itemize}
 
-\addsec*{Phạm vi}
+\addsec{Đối tượng và phạm vi nghiên cứu}
+Đối tượng nghiên cứu là mô hình phân loại và in logo hộp bánh, gồm băng tải, cụm cảm biến nhận biết chiều cao, cụm dập logo, tay gạt servo, thanh dẫn hướng và hai máng chứa. Phạm vi của đồ án như sau:
 \begin{itemize}
 \item Hộp dùng trong mô hình là hộp in 3D kích thước 70 $\times$ 70~mm, không chứa bánh thật.
 \item Hộp được người vận hành đặt lên đầu băng. Đề cương có nhắc công đoạn cấp hộp; ở phiên bản này công đoạn đó thực hiện bằng tay, cơ cấu cấp tự động được đề xuất ở phần cải tiến.
@@ -21,26 +22,8 @@ Trong một dây chuyền đóng gói bánh, cùng một loại bánh có thể 
 \item Phần điện được trình bày ở mức đủ để lắp và vận hành mô hình; thiết kế chi tiết bên trong tủ không phải trọng tâm của báo cáo này.
 \end{itemize}
 
-\addsec*{Phương pháp thực hiện}
-Đồ án đi theo thứ tự: phân tích quy trình, đặt yêu cầu kỹ thuật, so sánh phương án, tính toán, dựng mô hình 3D, kiểm tra va chạm trên mô hình 3D, xuất tệp in, rồi lập kế hoạch lắp ráp và thử nghiệm. Các giá trị trong báo cáo thuộc ba nhóm: giá trị thiết kế lấy từ mô hình 3D, giá trị ước tính có ghi rõ là ước tính, và giá trị đo. Tại thời điểm viết bản này chưa có giá trị đo trên máy thật; các chỗ đó được đánh dấu để bổ sung.
+\addsec{Phương pháp nghiên cứu}
+Đồ án đi theo thứ tự: phân tích quy trình, đặt yêu cầu kỹ thuật, so sánh phương án, tính toán, dựng mô hình 3D, kiểm tra va chạm trên mô hình 3D, xuất tệp in, lắp ráp, lập trình PLC, rồi chạy thử và hiệu chỉnh. Các giá trị trong báo cáo thuộc ba nhóm: giá trị thiết kế lấy từ mô hình 3D, giá trị ước tính có ghi rõ là ước tính, và giá trị đo. Tại thời điểm viết bản này, chương trình PLC đã được nạp xuống CPU và chạy thử trên mô hình: trục dập về gốc đúng trình tự và cơ cấu dập chạy được. Các phép thử sau đó đã đo tốc độ băng, hành trình trục dập, tỉ lệ phân loại và thời gian chu kỳ; lực ép dấu và phép chạy liên tục chưa thực hiện.
 
-\addsec*{Bố cục báo cáo}
-Báo cáo gồm bốn chương. Chương~1 trình bày tổng quan đề tài, các hệ thống trong thực tế, cơ sở lý thuyết và quy trình công nghệ của mô hình. Chương~2 phân tích yêu cầu, so sánh phương án, tính toán và chọn thiết bị. Chương~3 trình bày thiết kế từng cụm, sơ đồ mạch, trình tự thi công và lưu đồ vận hành. Chương~4 trình bày kế hoạch thử nghiệm, biểu mẫu ghi kết quả, đánh giá thiết kế và hướng cải tiến. Bảng~\ref{tab:doichieu} cho biết mỗi yêu cầu của đề cương được trả lời ở mục nào.
-
-\begin{table}[H]
-\caption{Đối chiếu yêu cầu của đề cương với nội dung báo cáo}\label{tab:doichieu}
-\begin{tabularx}{\textwidth}{|c|Y|p{4.6cm}|}
-\hline\dongdau \textbf{PI} & \textbf{Yêu cầu} & \textbf{Vị trí trong báo cáo}\\\hline
-1.1 & Mô tả bài toán kỹ thuật & Mục \ref{sec:baitoan}, \ref{sec:quytrinh}\\\hline
-1.2 & Xác định yêu cầu kỹ thuật & Mục \ref{sec:yeucau}\\\hline
-1.3 & Phân tích, lựa chọn phương án & Mục \ref{sec:phuongan}\\\hline
-2.1 & Sơ đồ khối hệ thống & Mục \ref{sec:sodokhoi}\\\hline
-2.2 & Tính toán, lựa chọn thiết bị & Mục \ref{sec:tinhtoan}, \ref{sec:chonthietbi}\\\hline
-2.3 & Thiết kế mô hình hệ thống & Mục \ref{sec:thietkecum}, \ref{sec:vanhanh}\\\hline
-3.1 & Sơ đồ mạch động lực, điều khiển & Mục \ref{sec:mach}\\\hline
-3.2 & Thi công, lắp đặt phần cứng & Mục \ref{sec:in3d}, \ref{sec:lapdat}\\\hline
-3.3 & Vận hành thử, hiệu chỉnh & Mục \ref{sec:kehoach}, \ref{sec:hieuchinh}\\\hline
-4.1 & Đánh giá kết quả thử nghiệm & Mục \ref{sec:ketqua}, \ref{sec:danhgia}\\\hline
-4.2 & Giải pháp cải tiến, hướng phát triển & Mục \ref{sec:caitien}\\\hline
-\end{tabularx}
-\end{table}
+\addsec{Cấu trúc báo cáo}
+Báo cáo gồm bốn chương. Chương~1 trình bày tổng quan đề tài, các hệ thống trong thực tế, cơ sở lý thuyết và quy trình công nghệ của mô hình. Chương~2 phân tích yêu cầu, so sánh phương án, tính toán và chọn thiết bị. Chương~3 trình bày thiết kế từng cụm, sơ đồ mạch, trình tự thi công, lưu đồ vận hành và chương trình PLC. Chương~4 trình bày kế hoạch thử nghiệm, kết quả chạy thử và hiệu chỉnh đã làm, kết quả đo, đánh giá và hướng cải tiến.

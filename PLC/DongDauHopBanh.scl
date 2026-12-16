@@ -1,0 +1,514 @@
+﻿// =============================================================================
+// Hệ thống phân loại và đóng dấu hộp bánh - chương trình S7-1200 (TIA Portal V16)
+// CPU 1214C DC/DC/DC. Giám sát và điều khiển từ phần mềm C# (S7.Net) qua Ethernet.
+// Nạp: External source files -> Add new external file -> Generate blocks from source.
+//
+// CẦN CẤU HÌNH TRƯỚC KHI SINH KHỐI (trong TIA Portal):
+// 1. CPU: PROFINET interface -> IP 192.168.0.1 / 255.255.255.0.
+//    Protection & Security -> Connection mechanisms -> tick
+//    "Permit access with PUT/GET communication from remote partner".
+// 2. Pulse_1 (PTO1): Technology object "Truc_Dap" kiểu TO_PositioningAxis
+//      - Drive: PTO, "Pulse A and direction B", xung Q0.0, chiều Q0.1
+//      - Đơn vị mm. Mechanics: 1600 xung/vòng, 75.4 mm/vòng
+//      - Chiều dương = trục dập đi XUỐNG (đảo chiều trong TO nếu chạy ngược)
+//      - Không dùng ngõ "Drive enable" của TO: Q0.3 do chương trình điều khiển
+//      - Giới hạn mềm: dưới -2.0 mm, trên 57.5 mm. Gia tốc dừng đủ lớn để
+//        MC_Halt dừng trong khoảng 0.3 mm khi chạm công tắc gốc SQ1
+// 3. Pulse_2: PWM, chu kỳ 20 ms, định dạng độ rộng xung "phần vạn"
+//    (1 đơn vị = 2 us), ngõ ra Q0.2, độ rộng ban đầu 750 (1.5 ms).
+//    Địa chỉ ngõ ra PWM ghi trong OB1 là %QW1002: sửa nếu TIA cấp địa chỉ khác.
+// 4. Khối "Main" (OB1) trong file này sẽ GHI ĐÈ OB1 có sẵn của dự án.
+//
+// SAU KHI SINH KHỐI: đặt số khối DB_PC = DB10, DB_THONG_SO = DB11
+// (Properties -> General -> Number, chọn Manual). Phần mềm C# đọc theo hai số này.
+// Hai DB này KHÔNG tối ưu (Optimized block access tắt) để C# truy cập theo byte.
+// Bảng địa chỉ byte ghi cạnh từng biến; phải khớp với PlcMap.cs bên C#.
+//
+// Giá trị ghi [CHUA CO] là số mặc định, phải chỉnh khi chạy thử.
+// =============================================================================
+
+DATA_BLOCK "DB_PC"
+TITLE = Trao đổi lệnh và trạng thái với máy tính
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+NON_RETAIN
+   STRUCT
+      CMD_START : Bool;      // 0.0  máy tính ghi 1, PLC xử lý xong xóa về 0
+      CMD_STOP : Bool;       // 0.1  như trên
+      TAY_BANG_TAI : Bool;   // 0.2  bằng tay: 1 = chạy băng tải
+      TAY_DAP_XUONG : Bool;  // 0.3  bằng tay: 1 = trục dập đi xuống
+      TAY_DAP_LEN : Bool;    // 0.4  bằng tay: 1 = trục dập đi lên
+      TAY_GAT : Bool;        // 0.5  bằng tay: 1 = tay gạt quay ra
+      XOA_DEM : Bool;        // 0.6  máy tính ghi 1, PLC xóa bộ đếm rồi xóa về 0
+      PC_SONG : Int;         // 2    máy tính tăng đều; đứng yên quá 1 s = mất kết nối
+      PLC_SONG : Int;        // 4    PLC tăng mỗi chu kỳ quét
+      TRANG_THAI : Int;      // 6    0, 10, ... 90, 100
+      BUOC : Int;            // 8    bước con trong trạng thái
+      MA_LOI : Int;          // 10   0 không lỗi; 1 động lực; 2 về gốc; 3 hộp không tới đầu dập;
+                             //      4 lỗi trục; 5 công tắc gốc; 6 hộp không rời đầu dập; 9 dừng khẩn
+      VI_TRI_TRUC : Real;    // 12   mm, 0 = điểm gốc, dương = đi xuống
+      NGO_VAO : Byte;        // 16   ảnh của IB0 (I0.0 ... I0.7)
+      NGO_RA : Byte;         // 17   ảnh của QB0 (Q0.0 ... Q0.7)
+      KET_NOI_PC : Bool;     // 18.0 PLC đang nhận được tín hiệu sống của máy tính
+      DA_VE_GOC : Bool;      // 18.1 trục dập đã có điểm gốc
+      HOP_CAO : Bool;        // 18.2 kết quả đo của hộp gần nhất
+   END_STRUCT;
+
+BEGIN
+END_DATA_BLOCK
+
+DATA_BLOCK "DB_THONG_SO"
+TITLE = Chế độ, thông số chỉnh khi chạy thử và bộ đếm (giữ khi mất điện)
+{ S7_Optimized_Access := 'FALSE' }
+VERSION : 0.1
+   STRUCT
+      CHE_DO_TD : Bool := TRUE;         // 0.0  1 = tự động, 0 = bằng tay
+      CHON_HOP_CAO : Bool := FALSE;     // 0.1  1 = hộp đạt là hộp cao, 0 = hộp đạt là hộp thấp
+      HANH_TRINH_THAP : Real := 57.0;   // 2    mm, = 1210 xung (hộp thấp 35 mm)
+      HANH_TRINH_CAO : Real := 27.0;    // 6    mm, = 573 xung (hộp cao 65 mm)
+      HANH_TRINH_MAX : Real := 57.5;    // 10   mm, giới hạn khi chạy tay
+      KHOANG_LUI_GOC : Real := 1.5;     // 14   mm, lùi xuống sau khi chạm SQ1, lấy làm điểm 0
+      V_DAP : Real := 20.0;             // 18   mm/s, tốc độ dập [CHUA CO]
+      V_VE_GOC : Real := 5.0;           // 22   mm/s, tốc độ về gốc và chạy tay [CHUA CO]
+      T_GIU_DAP : Time := T#500MS;      // 26   thời gian giữ con dấu
+      T_GAT : Time := T#100MS;          // 30   trễ từ lúc hộp rời B1 đến lúc gạt
+      T_GIU_GAT : Time := T#500MS;      // 34   thời gian giữ tay gạt và thời gian trả về [CHUA CO]
+      T_DEN_DAP : Time := T#10S;        // 38   quá thời gian hộp đi tới / rời đầu dập
+      T_VE_GOC : Time := T#20S;         // 42   quá thời gian về gốc
+      SERVO_NGHI_US : Int := 1500;      // 46   us, tay gạt ở vị trí nghỉ [CHUA CO]
+      SERVO_GAT_US : Int := 1820;       // 48   us, tay gạt quay khoảng 29 độ [CHUA CO]
+      DEM_DAT : DInt;                   // 50   số hộp đã dập
+      DEM_LOAI : DInt;                  // 54   số hộp bị gạt ra
+      T_TRE_DAP : Time := T#100MS;      // 58   trễ từ lúc hộp rời B3 đến lúc dừng băng và dập
+   END_STRUCT;
+
+BEGIN
+END_DATA_BLOCK
+
+FUNCTION_BLOCK "FB_DongDau"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR_INPUT
+      START : Bool;     // I0.0 S1, NO: nhấn = 1
+      STOP : Bool;      // 1 = đang nhấn (S2 thường hở NO)
+      EMG_OK : Bool;    // 1 = đang nhấn dừng khẩn (S3 thường hở NO)
+      CB_THAP : Bool;   // I0.3 B1: có hộp = 1
+      CB_CAO : Bool;    // I0.4 B2: hộp cao = 1
+      CB_DAP : Bool;    // I0.5 B3: có hộp dưới đầu dập = 1
+      GOC_DAP : Bool;   // 1 = đang chạm gốc (SQ1 thường hở NO)
+      DL_OK : Bool;     // I0.7 động lực có điện = 1
+   END_VAR
+
+   VAR_OUTPUT
+      DAP_ENA : Bool;      // Q0.3: 1 = nhả động cơ bước, 0 = giữ
+      BANG_TAI : Bool;     // Q0.4 KA1
+      DONG_LUC : Bool;     // Q0.5 KA2
+      SERVO_RONG : Int;    // độ rộng xung servo, đơn vị phần vạn của 20 ms (2 us)
+   END_VAR
+
+   VAR
+      trangThai : Int;      // 0 DUNG, 10 CAP_DL, 20 VE_GOC, 30 CHO_HOP, 40 PHAN_LOAI, 50 DEN_DAP, 60 DAP, 70 DEN_GAT, 80 GAT, 90 LOI, 100 TAY
+      buoc : Int;           // bước con trong trạng thái 20, 50, 60, 80
+      maBuocCu : DInt := -1;
+      tBuoc : TON_TIME;     // đếm thời gian từ lúc vào bước hiện tại
+      tMatPc : TON_TIME;    // đếm thời gian tín hiệu sống của máy tính đứng yên
+      pcSongCu : Int;
+      ketNoiPc : Bool;
+      demGat : Bool;        // đang có hộp đi qua B1
+      hopCao : Bool;        // B2 đã chốt khi hộp đi qua B1
+      rStart : R_TRIG;
+      fCbThap : F_TRIG;
+      dongLuc : Bool;
+      pwmBat : Bool;
+      mcPower : MC_Power;
+      mcReset : MC_Reset;
+      mcVeLen : MC_MoveVelocity;
+      mcHalt : MC_Halt;
+      mcLui : MC_MoveRelative;
+      mcHome : MC_Home;
+      mcXuong : MC_MoveAbsolute;
+      mcLen : MC_MoveAbsolute;
+      mcJog : MC_MoveJog;
+      ctrlPwm : CTRL_PWM;
+      loiTrucKhoi : Int;    // khối MC báo lỗi trục đầu tiên: 1 Power, 2 VeLen, 3 Halt, 4 Lui, 5 Home, 6 Xuong, 7 Len, 8 Jog
+      loiTrucId : Word;     // ErrorID của khối đó
+   END_VAR
+
+   VAR_TEMP
+      startNhan : Bool;
+      stopNhan : Bool;
+      tayBangTai : Bool;
+      tayXuong : Bool;
+      tayLen : Bool;
+      tayGat : Bool;
+      maBuoc : DInt;
+      loiTruc : Bool;
+      rongUs : Int;
+      viTriDap : Real;
+   END_VAR
+
+
+BEGIN
+	// ---- 1. Kết nối với máy tính -----------------------------------------------
+	// PC_SONG đứng yên quá 1 s -> coi như mất kết nối: bỏ mọi lệnh bằng tay,
+	// chế độ tự động vẫn chạy bình thường (nút cứng trên tủ vẫn dùng được).
+	#tMatPc(IN := "DB_PC".PC_SONG = #pcSongCu, PT := T#1S);
+	#pcSongCu := "DB_PC".PC_SONG;
+	#ketNoiPc := NOT #tMatPc.Q;
+	IF NOT #ketNoiPc THEN
+	    "DB_PC".CMD_START := FALSE;
+	    "DB_PC".CMD_STOP := FALSE;
+	    "DB_PC".TAY_BANG_TAI := FALSE;
+	    "DB_PC".TAY_DAP_XUONG := FALSE;
+	    "DB_PC".TAY_DAP_LEN := FALSE;
+	    "DB_PC".TAY_GAT := FALSE;
+	END_IF;
+	#tayBangTai := "DB_PC".TAY_BANG_TAI;
+	#tayXuong := "DB_PC".TAY_DAP_XUONG;
+	#tayLen := "DB_PC".TAY_DAP_LEN;
+	#tayGat := "DB_PC".TAY_GAT;
+
+	// ---- 2. Nút nhấn (nút cứng hoặc lệnh từ máy tính) ------------------------
+	#rStart(CLK := #START);
+	#startNhan := #rStart.Q OR "DB_PC".CMD_START;
+	#stopNhan := #STOP OR "DB_PC".CMD_STOP;
+	"DB_PC".CMD_START := FALSE;
+	"DB_PC".CMD_STOP := FALSE;
+
+	IF "DB_PC".XOA_DEM THEN
+	    "DB_THONG_SO".DEM_DAT := 0;
+	    "DB_THONG_SO".DEM_LOAI := 0;
+	    "DB_PC".XOA_DEM := FALSE;
+	END_IF;
+
+	// ---- 3. Bộ đếm thời gian -----------------------------------------------------
+	#fCbThap(CLK := #CB_THAP);
+	// tBuoc đặt lại về 0 mỗi khi đổi trạng thái hoặc bước con
+	#maBuoc := INT_TO_DINT(#trangThai) * 100 + INT_TO_DINT(#buoc);
+	#tBuoc(IN := #maBuoc = #maBuocCu, PT := T#1D);
+	#maBuocCu := #maBuoc;
+
+	#loiTruc := #mcPower.Error OR #mcVeLen.Error OR #mcHalt.Error OR #mcLui.Error
+	         OR #mcHome.Error OR #mcXuong.Error OR #mcLen.Error OR #mcJog.Error;
+
+	// Giữ lại lỗi trục đầu tiên để chẩn đoán (xem online trong iDB_DongDau)
+	IF #loiTruc AND #loiTrucKhoi = 0 THEN
+	    IF #mcPower.Error THEN #loiTrucKhoi := 1; #loiTrucId := #mcPower.ErrorID;
+	    ELSIF #mcVeLen.Error THEN #loiTrucKhoi := 2; #loiTrucId := #mcVeLen.ErrorID;
+	    ELSIF #mcHalt.Error THEN #loiTrucKhoi := 3; #loiTrucId := #mcHalt.ErrorID;
+	    ELSIF #mcLui.Error THEN #loiTrucKhoi := 4; #loiTrucId := #mcLui.ErrorID;
+	    ELSIF #mcHome.Error THEN #loiTrucKhoi := 5; #loiTrucId := #mcHome.ErrorID;
+	    ELSIF #mcXuong.Error THEN #loiTrucKhoi := 6; #loiTrucId := #mcXuong.ErrorID;
+	    ELSIF #mcLen.Error THEN #loiTrucKhoi := 7; #loiTrucId := #mcLen.ErrorID;
+	    ELSE #loiTrucKhoi := 8; #loiTrucId := #mcJog.ErrorID;
+	    END_IF;
+	END_IF;
+
+	// ---- 4. Dừng khẩn và dừng: có hiệu lực ở mọi trạng thái ----------------
+	IF #EMG_OK THEN
+	    IF #trangThai <> 0 THEN
+	        "DB_PC".MA_LOI := 9;
+	    END_IF;
+	    #trangThai := 0;
+	ELSIF #stopNhan THEN
+	    #trangThai := 0;
+	END_IF;
+
+	// Đang chạy mà mất động lực hoặc trục báo lỗi -> LOI
+	IF #trangThai >= 20 AND #trangThai <> 90 THEN
+	    IF NOT #DL_OK THEN
+	        "DB_PC".MA_LOI := 1;
+	        #trangThai := 90;
+	    ELSIF #loiTruc THEN
+	        "DB_PC".MA_LOI := 4;
+	        #trangThai := 90;
+	    END_IF;
+	END_IF;
+
+	// ---- 5. Máy trạng thái -------------------------------------------------
+	CASE #trangThai OF
+	    0:  // DUNG: mọi ngõ ra tắt
+	        #buoc := 0;
+	        #demGat := FALSE;
+	        IF #startNhan AND NOT #STOP AND NOT #EMG_OK THEN
+	            "DB_PC".MA_LOI := 0;
+	            #loiTrucKhoi := 0;
+	            #trangThai := 10;
+	        END_IF;
+
+	    10: // CAP_DONG_LUC: đóng KA2, chờ I0.7
+	        #buoc := 0;
+	        IF #DL_OK AND NOT #loiTruc THEN   // chờ cả MC_Reset xóa lỗi trục cũ
+	            #trangThai := 20;
+	        ELSIF #tBuoc.ET > T#1S THEN
+	            "DB_PC".MA_LOI := 1;
+	            #trangThai := 90;
+	        END_IF;
+
+	    20: // VE_GOC
+	        CASE #buoc OF
+	            0:  // chờ trục được bật
+	                IF #mcPower.Status THEN
+	                    IF NOT #GOC_DAP THEN
+	                        #buoc := 1;   // chưa chạm SQ1: chạy lên
+	                    ELSE
+	                        #buoc := 3;   // đang chạm SQ1: lùi xuống luôn
+	                    END_IF;
+	                END_IF;
+	            1:  // chạy lên chậm đến khi SQ1 tác động (GOC_DAP = 1)
+	                IF #GOC_DAP THEN
+	                    #buoc := 2;
+	                END_IF;
+	            2:  // dừng trục
+	                IF #mcHalt.Done THEN
+	                    #buoc := 3;
+	                END_IF;
+	            3:  // lùi xuống KHOANG_LUI_GOC
+	                IF #mcLui.Done THEN
+	                    IF NOT #GOC_DAP THEN
+	                        #buoc := 4;
+	                    ELSE
+	                        "DB_PC".MA_LOI := 5;   // SQ1 không nhả: kẹt hoặc đứt dây
+	                        #trangThai := 90;
+	                    END_IF;
+	                END_IF;
+	            4:  // lấy vị trí này làm điểm 0
+	                IF #mcHome.Done THEN
+	                    #buoc := 5;
+	                END_IF;
+	            5:  // chờ servo về vị trí nghỉ
+	                IF #tBuoc.ET >= "DB_THONG_SO".T_GIU_GAT THEN
+	                    #buoc := 0;
+	                    IF "DB_THONG_SO".CHE_DO_TD THEN
+	                        #trangThai := 30;
+	                    ELSE
+	                        #trangThai := 100;
+	                    END_IF;
+	                END_IF;
+	        END_CASE;
+	        IF #trangThai = 20 AND #tBuoc.ET > "DB_THONG_SO".T_VE_GOC THEN
+	            "DB_PC".MA_LOI := 2;
+	            #trangThai := 90;
+	        END_IF;
+
+	    30: // CHO_HOP: băng chạy, chốt B2 trong suốt thời gian B1 = 1
+	        #buoc := 0;
+	        IF #CB_THAP AND NOT #demGat THEN   // mép trước hộp vừa tới B1
+	            #demGat := TRUE;
+	            #hopCao := FALSE;
+	        END_IF;
+	        IF #CB_THAP AND #CB_CAO THEN
+	            #hopCao := TRUE;
+	        END_IF;
+	        IF #fCbThap.Q AND #demGat THEN        // hộp rời B1
+	            #trangThai := 40;
+	        ELSIF NOT "DB_THONG_SO".CHE_DO_TD AND NOT #demGat THEN
+	            #trangThai := 100;
+	        END_IF;
+
+	    40: // PHAN_LOAI
+	        IF #hopCao = "DB_THONG_SO".CHON_HOP_CAO THEN
+	            #demGat := FALSE;
+	            #trangThai := 50;
+	        ELSE
+	            #trangThai := 70;
+	        END_IF;
+
+	    50: // DUA_DEN_DAP: B3 đặt trước đầu dập; hộp rời B3 được T_TRE_DAP thì dừng băng, dập
+	        CASE #buoc OF
+	            0:  // chờ B3 thấy hộp
+	                IF #CB_DAP THEN
+	                    #buoc := 1;
+	                ELSIF #tBuoc.ET > "DB_THONG_SO".T_DEN_DAP THEN
+	                    "DB_PC".MA_LOI := 3;
+	                    #trangThai := 90;
+	                END_IF;
+	            1:  // chờ hộp rời B3
+	                IF NOT #CB_DAP THEN
+	                    #buoc := 2;
+	                ELSIF #tBuoc.ET > "DB_THONG_SO".T_DEN_DAP THEN
+	                    "DB_PC".MA_LOI := 6;
+	                    #trangThai := 90;
+	                END_IF;
+	            2:  // băng chạy thêm T_TRE_DAP
+	                IF #tBuoc.ET >= "DB_THONG_SO".T_TRE_DAP THEN
+	                    #buoc := 0;
+	                    #trangThai := 60;
+	                END_IF;
+	        END_CASE;
+
+	    60: // DAP_LOGO
+	        CASE #buoc OF
+	            0:  // đi xuống (mcXuong)
+	                IF #mcXuong.Done THEN
+	                    #buoc := 1;
+	                END_IF;
+	            1:  // giữ con dấu
+	                IF #tBuoc.ET >= "DB_THONG_SO".T_GIU_DAP THEN
+	                    #buoc := 2;
+	                END_IF;
+	            2:  // về 0 (mcLen)
+	                IF #mcLen.Done THEN
+	                    "DB_THONG_SO".DEM_DAT := "DB_THONG_SO".DEM_DAT + 1;
+	                    #buoc := 3;
+	                END_IF;
+	            3:  // chạy băng đưa hộp ra
+	                IF NOT #CB_DAP THEN
+	                    #buoc := 0;
+	                    #trangThai := 30;
+	                ELSIF #tBuoc.ET > "DB_THONG_SO".T_DEN_DAP THEN
+	                    "DB_PC".MA_LOI := 6;
+	                    #trangThai := 90;
+	                END_IF;
+	        END_CASE;
+	        IF #trangThai = 60 AND #buoc <> 3 AND #tBuoc.ET > T#10S THEN
+	            "DB_PC".MA_LOI := 4;   // trục không tới vị trí
+	            #trangThai := 90;
+	        END_IF;
+
+	    70: // DUA_DEN_GAT: băng chạy đủ T_GAT tính từ lúc hộp rời B1
+	        IF #tBuoc.ET >= "DB_THONG_SO".T_GAT THEN
+	            #buoc := 0;
+	            #trangThai := 80;
+	        END_IF;
+
+	    80: // GAT_HOP: băng dừng, servo quay ra rồi về
+	        CASE #buoc OF
+	            0:
+	                IF #tBuoc.ET >= "DB_THONG_SO".T_GIU_GAT THEN
+	                    #buoc := 1;
+	                END_IF;
+	            1:
+	                IF #tBuoc.ET >= "DB_THONG_SO".T_GIU_GAT THEN
+	                    "DB_THONG_SO".DEM_LOAI := "DB_THONG_SO".DEM_LOAI + 1;
+	                    #demGat := FALSE;
+	                    #buoc := 0;
+	                    #trangThai := 30;
+	                END_IF;
+	        END_CASE;
+
+	    90: // LOI: tắt băng và động lực, chờ START
+	        #buoc := 0;
+	        #demGat := FALSE;
+	        IF #startNhan AND NOT #STOP AND NOT #EMG_OK THEN
+	            "DB_PC".MA_LOI := 0;
+	            #loiTrucKhoi := 0;
+	            #trangThai := 10;
+	        END_IF;
+
+	    100: // BANG_TAY: điều khiển từng cơ cấu từ máy tính
+	        #buoc := 0;
+	        IF "DB_THONG_SO".CHE_DO_TD THEN
+	            #trangThai := 20;   // về gốc lại rồi mới chạy tự động
+	        END_IF;
+
+	    ELSE
+	        #trangThai := 0;
+	END_CASE;
+
+	// ---- 6. Ngõ ra -----------------------------------------------------------
+	#dongLuc := #trangThai >= 10 AND #trangThai <> 90;
+	// Tắt PWM cùng chu kỳ với lệnh cắt KA2: CTRL_PWM tác động ngay,
+	// còn Q0.5 chỉ đổi ở cuối chu kỳ quét
+	#pwmBat := #dongLuc AND #DL_OK;
+
+	#DONG_LUC := #dongLuc;
+	#DAP_ENA := NOT #dongLuc;
+	#BANG_TAI := #trangThai = 30 OR #trangThai = 50 OR #trangThai = 70
+	          OR (#trangThai = 60 AND #buoc = 3)
+	          OR (#trangThai = 100 AND #tayBangTai);
+
+	IF (#trangThai = 80 AND #buoc = 0) OR (#trangThai = 100 AND #tayGat) THEN
+	    #rongUs := "DB_THONG_SO".SERVO_GAT_US;
+	ELSE
+	    #rongUs := "DB_THONG_SO".SERVO_NGHI_US;
+	END_IF;
+	#SERVO_RONG := #rongUs / 2;
+	#ctrlPwm(PWM := "Local~Pulse_2", ENABLE := #pwmBat);
+
+	// ---- 7. Lệnh cho trục dập (chiều dương = đi xuống) ----------------------
+	#mcPower(Axis := "Truc_Dap", Enable := #pwmBat, StartMode := 1, StopMode := 0);
+	#mcReset(Axis := "Truc_Dap", Execute := #trangThai = 10);
+	#mcVeLen(Axis := "Truc_Dap",
+	         Execute := #trangThai = 20 AND #buoc = 1,
+	         Velocity := "DB_THONG_SO".V_VE_GOC,
+	         Direction := 2);   // 2 = chiều âm: đi lên
+	#mcHalt(Axis := "Truc_Dap", Execute := #trangThai = 20 AND #buoc = 2);
+	#mcLui(Axis := "Truc_Dap",
+	       Execute := #trangThai = 20 AND #buoc = 3,
+	       Distance := "DB_THONG_SO".KHOANG_LUI_GOC,
+	       Velocity := "DB_THONG_SO".V_VE_GOC);
+	#mcHome(Axis := "Truc_Dap",
+	        Execute := #trangThai = 20 AND #buoc = 4,
+	        Position := 0.0,
+	        Mode := 0);   // 0 = gán vị trí hiện tại bằng Position
+	IF #hopCao THEN
+	    #viTriDap := "DB_THONG_SO".HANH_TRINH_CAO;
+	ELSE
+	    #viTriDap := "DB_THONG_SO".HANH_TRINH_THAP;
+	END_IF;
+	#mcXuong(Axis := "Truc_Dap",
+	         Execute := #trangThai = 60 AND #buoc = 0,
+	         Position := #viTriDap,
+	         Velocity := "DB_THONG_SO".V_DAP);
+	#mcLen(Axis := "Truc_Dap",
+	       Execute := #trangThai = 60 AND #buoc = 2,
+	       Position := 0.0,
+	       Velocity := "DB_THONG_SO".V_DAP);
+	#mcJog(Axis := "Truc_Dap",
+	       JogForward := #trangThai = 100 AND #tayXuong AND NOT #tayLen
+	                     AND "Truc_Dap".Position < "DB_THONG_SO".HANH_TRINH_MAX,
+	       JogBackward := #trangThai = 100 AND #tayLen AND NOT #tayXuong
+	                      AND NOT #GOC_DAP,
+	       Velocity := "DB_THONG_SO".V_VE_GOC);
+
+	// ---- 8. Trạng thái gửi lên máy tính ----------------------------------------
+	IF "DB_PC".PLC_SONG >= 30000 THEN
+	    "DB_PC".PLC_SONG := 0;
+	ELSE
+	    "DB_PC".PLC_SONG := "DB_PC".PLC_SONG + 1;
+	END_IF;
+	"DB_PC".TRANG_THAI := #trangThai;
+	"DB_PC".BUOC := #buoc;
+	"DB_PC".VI_TRI_TRUC := "Truc_Dap".Position;
+	"DB_PC".KET_NOI_PC := #ketNoiPc;
+	"DB_PC".DA_VE_GOC := "Truc_Dap".StatusBits.HomingDone;
+	"DB_PC".HOP_CAO := #hopCao;
+END_FUNCTION_BLOCK
+
+DATA_BLOCK "iDB_DongDau"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+"FB_DongDau"
+
+BEGIN
+END_DATA_BLOCK
+
+ORGANIZATION_BLOCK "Main"
+TITLE = "Main Program Sweep (Cycle)"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+
+BEGIN
+	// Q0.0, Q0.1 do PTO1 (trục dập) dùng, Q0.2 do PWM2 (servo) dùng: không ghi trực tiếp
+	"iDB_DongDau"(START := %I0.0,
+	              STOP := %I0.1,
+	              EMG_OK := %I0.2,
+	              CB_THAP := %I0.3,
+	              CB_CAO := %I0.4,
+	              CB_DAP := %I0.5,
+	              GOC_DAP := %I0.6,
+	              DL_OK := %I0.7,
+	              DAP_ENA => %Q0.3,
+	              BANG_TAI => %Q0.4,
+	              DONG_LUC => %Q0.5);
+
+	// Độ rộng xung servo, định dạng phần vạn của chu kỳ 20 ms
+	%QW1002 := INT_TO_WORD("iDB_DongDau".SERVO_RONG);
+
+	// Ảnh ngõ vào, ngõ ra cho máy tính
+	"DB_PC".NGO_VAO := %IB0;
+	"DB_PC".NGO_RA := %QB0;
+END_ORGANIZATION_BLOCK
+

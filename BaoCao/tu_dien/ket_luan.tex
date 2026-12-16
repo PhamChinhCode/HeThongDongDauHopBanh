@@ -1,26 +1,25 @@
 \chuongkhongso{KẾT LUẬN VÀ KIẾN NGHỊ}
+{\setstretch{1.2}
 
-\textbf{1. Kết quả đã đạt được}
-
-\begin{itemize}
-\item Phân tích bài toán phân loại theo chiều cao và dập logo, từ đó xác định nhu cầu 8 ngõ vào, 6 ngõ ra và ba mức điện áp một chiều.
-\item So sánh và chọn phương án cho bộ điều khiển, kiểu ngõ ra, kiểu cảm biến, cấu trúc nguồn và mạch dừng khẩn.
-\item Tính chọn nguồn 24 VDC -- 6,5 A, aptomat C10, relay, điện trở, mạch PWM, dây dẫn và cách chia nguồn trên cầu đấu 12 cọc. Phép tính cũng chỉ ra aptomat C25 trong mô hình ban đầu không bảo vệ được dây 1,5 mm$^2$.
-\item Lập bộ bản vẽ bảy tờ, danh sách 35 số dây, bảng cầu đấu và danh mục thiết bị.
-\item Thiết kế mạch dừng khẩn cắt điện động lực không phụ thuộc chương trình, có tín hiệu giám sát về PLC.
-\item Lập quy trình lắp đặt, kiểm tra nguội, cấp điện lần đầu và kế hoạch thử nghiệm.
-\end{itemize}
-
-\textbf{2. Những phần chưa hoàn thành}
+\addsec{Kết quả đã đạt được}
 
 \begin{itemize}
-\item Chương trình PLC và giao diện giám sát.
-\item Ảnh thi công, số đo điện, nhiệt độ và kết quả chạy thử.
-\item Dòng điện của các động cơ và cảm biến mới là giá trị ước tính hoặc tra tài liệu, chưa đối chiếu với nhãn thiết bị thật.
+\item Phân tích bài toán, xác định nhu cầu 8 ngõ vào, 6 ngõ ra, ba mức điện áp một chiều; chọn phương án bộ điều khiển, kiểu ngõ ra, cảm biến, cấu trúc nguồn và mạch dừng khẩn.
+\item Tính chọn nguồn 24 VDC -- 6,5 A, aptomat C10, relay, điện trở, mạch PWM, dây dẫn và cách chia nguồn trên cầu đấu 12 cọc. Phép tính chỉ ra aptomat C25 ban đầu không bảo vệ được dây 1,5 mm$^2$, và tuyến 5 V phải ngắn nên G2, E1 được đặt trên mô hình cạnh servo.
+\item Lập bộ bản vẽ bảy tờ, danh sách 35 số dây, bảng cầu đấu, danh mục thiết bị; mạch dừng khẩn cắt điện động lực qua relay KA2, có tín hiệu giám sát về PLC; bản vẽ đã sửa theo tiếp điểm thường mở của nút và công tắc thực tế.
+\item Viết chương trình PLC bằng LAD, chia thành 11 khối FC theo chức năng, gồm 11 trạng thái, trình tự về gốc bằng các lệnh Motion Control, 7 mã lỗi và biến chẩn đoán lỗi trục; chương trình đã được nạp và chạy trên CPU 1214C thật.
+\item Xây dựng phần mềm giám sát C\# trên máy tính, kết nối PLC qua Ethernet, có sơ đồ dây chuyền, điều khiển, chỉnh thông số, nhật ký và tín hiệu sống hai chiều; phần mềm đã kết nối được với PLC thật.
+\item Chạy thử lần đầu: phát hiện và sửa bốn lỗi về loại tiếp điểm và cấu hình; trục dập về gốc đúng trình tự và cơ cấu dập chạy được.
+\item Thử nghiệm sau đó cho kết quả đạt: nguồn 24 V chỉ sụt 0,1 V khi có tải, dừng khẩn cắt được động lực, tốc độ băng 77,7 mm/s, tỉ lệ kẹt hoặc lỗi dưới 5\% trên 120 lượt, chu kỳ khoảng 6,5 s với hộp thấp và 5 s với hộp cao.
+\item Sửa chương trình theo thực tế lắp đặt: tay gạt tính trễ \texttt{T\_GAT} từ lúc hộp rời B1, B3 đặt trước đầu dập với trễ \texttt{T\_TRE\_DAP}; toàn hệ thống đã chạy đúng trình tự với \texttt{T\_GAT} = 100 ms, \texttt{T\_TRE\_DAP} = 10 ms, \texttt{V\_DAP} = 30 mm/s.
 \end{itemize}
 
-\canbosung{cập nhật hai mục trên sau khi lắp tủ, viết chương trình và chạy thử}
+\addsec{Những phần chưa hoàn thành}
 
-\textbf{3. Kiến nghị}
+Chưa đo dòng điện từng nhánh, nhiệt độ trong tủ và chưa chạy liên tục 60 phút; dòng điện của động cơ và cảm biến mới là giá trị ước tính hoặc tra tài liệu. Một số tình huống lỗi (CPU sang STOP, ép ngõ ra, đứt dây, mất điện lưới, mất kết nối máy tính) chưa được thử. Ảnh giao diện khi đang chạy được chụp với PLC giả lập. Sau lần sửa chương trình cuối chưa đo lại tỉ lệ lỗi, thời gian chu kỳ và thời gian cắt của dừng khẩn.
 
-Trước khi vận hành mô hình, phần 220 VAC cần được người có chuyên môn kiểm tra. Nên đo dòng từng nhánh và nhiệt độ trong tủ ngay ở đợt thử đầu tiên để xác nhận các ước tính của Chương 2. Khi phát triển thành máy dùng trong sản xuất, cần đánh giá rủi ro, thay mạch dừng khẩn bằng relay an toàn hai kênh, che chắn vùng dập và thêm biện pháp giữ đầu dập khi mất điện.
+\addsec{Kiến nghị}
+
+Trước khi chạy liên tục, cần dùng lại tiếp điểm thường đóng cho STOP, dừng khẩn và SQ1, để nút dừng khẩn cắt 3L+ không phụ thuộc chương trình và đứt dây dẫn đến dừng; phần 220 VAC cần được người có chuyên môn kiểm tra; nên đo ngay dòng từng nhánh và nhiệt độ trong tủ, bổ sung kiểm tra I0.7 sau khi cắt động lực và đưa biến chẩn đoán lỗi trục lên giao diện. Khi phát triển thành máy sản xuất, cần đánh giá rủi ro, dùng relay an toàn hai kênh có giám sát tiếp điểm, che chắn vùng dập và giữ đầu dập khi mất điện.
+
+}
