@@ -10,4 +10,4 @@ Mỗi bộ có 20 slide.
 - File PDF là ảnh chụp từng slide, khổ 1920 × 1080.
 - Lời thuyết trình của từng slide nằm trong thẻ `<aside>` cuối mỗi file `nguon_slide/slides/*.html`. Bản trực tuyến hiển thị phần lời này ở chế độ người trình bày.
 - Thư mục `nguon_slide` là mã nguồn HTML/CSS của bản trực tuyến. Ảnh trong đó trỏ tới đường dẫn `/_blob/...` trên máy chủ. Ảnh gốc nằm trong `BaoCao/hinh/`.
-- Muốn có file PowerPoint (.pptx) thì mở link trực tuyến và chọn tải xuống.
+- File PowerPoint (`.pptx`) nằm cạnh file PDF: mỗi slide là một ảnh 16:9, lời thuyết trình ở phần Notes. Muốn sửa chữ trong slide thì sửa trên bản trực tuyến, hoặc tải bản `.pptx` có chữ sửa được từ link trực tuyến.
