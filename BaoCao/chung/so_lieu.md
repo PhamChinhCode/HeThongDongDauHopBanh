@@ -11,7 +11,7 @@ Mọi con số, ký hiệu, địa chỉ trong báo cáo phải khớp file này
 
 ## 2. Tổng thể
 - Đế gỗ ép 840 × 390 × 15 mm. Tủ điện 400 × 300 × 150 mm đặt ở một đầu đế. Băng tải dài 600, rộng 105, cao 80 mm; khung nhôm định hình 20×20; động cơ nằm phía dưới đầu băng, truyền qua đai. [TK]
-- Thứ tự trên băng tải (theo chiều chạy): vị trí đặt hộp → cặp cảm biến B1 (thấp), B2 (cao) → tay gạt servo và máng loại (màu vàng) → cảm biến B3 (đặt trước đầu dập) → cụm dập logo → thanh dẫn hướng → máng hộp đạt (màu xanh).
+- Thứ tự trên băng tải (theo chiều chạy): vị trí đặt hộp → cặp cảm biến B1 (thấp), B2 (cao) → tay gạt servo và máng loại (màu vàng) → cảm biến B3 (pad thấp trong khe giữa chân cột servo và chân cột sau cụm dập, ngay trước đầu dập; mô hình 3D v14 dời cụm dập về cuối băng 40 mm để có khe này) → cụm dập logo → thanh dẫn hướng → máng hộp đạt (màu xanh).
 - Hộp được người đặt lên đầu băng (chưa có cơ cấu cấp hộp tự động). Đề cương mô hình có nhắc "cấp hộp"; nêu rõ phạm vi này.
 
 ## 3. Hộp bánh
@@ -102,4 +102,4 @@ Từ mọi trạng thái: nhấn dừng khẩn (I0.2 = 1) → xóa Q0.5, Q0.4, d
 Giá trị sau chạy thử (16/12/2026, ảnh trong Docs/): T_GAT 100 ms, T_TRE_DAP 10 ms, V_DAP 30 mm/s, SERVO_GAT_US 2000 µs; các thông số khác giữ mặc định.
 
 ## 9. Hình có sẵn (trong BaoCao/hinh, dùng `\includegraphics[width=...]{ten}`)
-tong_the, nhin_tren (bản v3, chỉ dùng để minh họa bố cục), cum_dap_truoc, cum_dap_sau, cong_tac_goc, mat_cat_vong_bi, tay_gat (bản v3: cụm dập trong hình là kiểu vít me cũ, cột nhôm cũ), thanh_dan_huong (bản v3), hop_ha_ap, trong_tu_3d (tủ bản đầu: chưa có G2, E1). Nêu rõ trong chú thích nếu hình là phiên bản cũ. Sơ đồ điện chèn bằng `\bangve{số tờ}{chú thích}{fig:nhan}`.
+tong_the, nhin_tren, cum_dap_truoc, cum_dap_sau, cong_tac_goc, dau_in_cat, tay_gat, thanh_dan_huong, thanh_dan_huong_tren, vi_tri_b3 (chụp lại từ mô hình 3D v14 ngày 16/12/2026), mat_cat_vong_bi, hop_ha_ap, trong_tu_3d (tủ bản đầu: chưa có G2, E1). Nêu rõ trong chú thích nếu hình là phiên bản cũ. Sơ đồ điện chèn bằng `\bangve{số tờ}{chú thích}{fig:nhan}`.

@@ -18,7 +18,8 @@ Các thay đổi sau đã nạp xuống PLC và đã chạy thử toàn hệ th�
 - Mặc định 100 ms; giá trị sau chạy thử **100 ms**. Không còn dùng công thức 104/v cho `T_GAT`.
 
 ## 3. B3 đặt trước đầu dập; trễ dừng băng `T_TRE_DAP`
-- B3 được dời lên **trước đầu dập** (theo chiều băng). Trạng thái 50 chia 3 bước, băng chạy suốt:
+- B3 được dời lên **trước đầu dập** (theo chiều băng): pad thấp nằm trong khe giữa chân cột servo và chân cột sau cụm dập. Mô hình 3D v14 (`Models/HeThong3D/HeThong_BangTai_TuDien_v14.sc`) dời cả cụm dập về cuối băng 40 mm để có khe này; ảnh 3D trong `hinh/` đã chụp lại, thêm `vi_tri_b3.png`.
+- Trạng thái 50 chia 3 bước, băng chạy suốt:
   - 50.0 chờ B3 thấy hộp; quá `T_DEN_DAP` → lỗi 3.
   - 50.1 chờ hộp rời B3; quá `T_DEN_DAP` → lỗi 6 (hộp không rời B3).
   - 50.2 chạy thêm `T_TRE_DAP` rồi sang 60 (dừng băng, dập).

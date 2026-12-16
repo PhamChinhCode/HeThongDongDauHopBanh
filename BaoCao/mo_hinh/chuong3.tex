@@ -68,7 +68,7 @@ Dẫn hướng và máng & Không có & Không có\\\hline
 \subsection{Bố cục chung và đế}
 Đế là tấm gỗ ép 840 $\times$ 390 $\times$ 15~mm. Tủ điện 400 $\times$ 300 $\times$ 150~mm đặt ở một đầu đế, băng tải đặt dọc theo chiều dài phần còn lại. Hai máng nằm cùng một phía của băng, các cột, cảm biến và thanh dẫn hướng chủ yếu nằm ở phía kia. Cách bố trí này có hai lợi ích: hộp ra cùng một phía để người vận hành dễ lấy, và dây cảm biến, dây servo gom về một phía, không vắt qua đường đi của hộp.
 
-Hình~\ref{fig:nhintren} cho thấy bố cục nhìn từ trên của mô hình 3D phiên bản hiện tại (v12).
+Hình~\ref{fig:nhintren} cho thấy bố cục nhìn từ trên của mô hình 3D phiên bản hiện tại (v14).
 
 \bangve{1}{Sơ đồ đấu nối phần cứng của mô hình}{fig:bv1}
 
@@ -83,7 +83,12 @@ Băng tải dài 600~mm, rộng 105~mm, mặt băng cao 80~mm so với đế. Kh
 Động cơ đặt phía dưới đầu băng và kéo tang chủ động qua đai. Đặt động cơ ở dưới giữ cho hai bên đầu băng thông thoáng để đặt hộp. Băng được đỡ bằng các chân kim loại chữ L bắt xuống đế. Bề rộng băng lớn hơn hộp 35~mm, cho phép người vận hành đặt lệch mỗi bên tối đa 17,5~mm.
 
 \subsection{Pad cảm biến}
-Có hai loại pad in 3D. Pad cao mang cặp B1, B2 ở đầu băng; pad thấp mang B3 ngay trước đầu dập theo chiều băng (Hình~\ref{fig:hophaap} cho thấy pad cao). Mỗi pad bắt vào rãnh nhôm bằng 2 vít M5. Lỗ của B2 được kéo dài thành rãnh đứng để chỉnh độ cao từ 48 tới 58~mm. Mặt cảm biến nằm ngoài mép khung nhôm 2~mm nên hộp dù đặt sát mép băng cũng không va vào cảm biến.
+Có hai loại pad in 3D. Pad cao mang cặp B1, B2 ở đầu băng; pad thấp mang B3, đặt trong khe giữa chân cột servo và chân cột sau của cụm dập, tức là ngay trước đầu dập theo chiều băng (Hình~\ref{fig:vitrib3}; Hình~\ref{fig:hophaap} cho thấy pad cao). Để có khe lắp pad thấp, cụm dập được dời về phía cuối băng 40~mm so với thiết kế trước. Mỗi pad bắt vào rãnh nhôm bằng 2 vít M5. Lỗ của B2 được kéo dài thành rãnh đứng để chỉnh độ cao từ 48 tới 58~mm. Mặt cảm biến nằm ngoài mép khung nhôm 2~mm nên hộp dù đặt sát mép băng cũng không va vào cảm biến.
+
+\begin{figure}[!htb]\centering
+\includegraphics[width=0.62\textwidth]{vi_tri_b3}
+\caption{Pad thấp mang B3 nằm giữa chân cột servo (giữa hình) và chân cột sau của cụm dập (bên trái), nhìn từ phía sau băng tải}\label{fig:vitrib3}
+\end{figure}
 
 Hai cảm biến B1 và B2 nằm trên cùng một đường thẳng đứng nên cùng nhìn thấy mép trước của hộp tại gần như một thời điểm. Do góc bo của hộp và sai số lắp, B2 có thể tác động trễ hơn B1 một chút. Yêu cầu đặt ra cho phần điều khiển là chỉ kết luận cỡ hộp sau khi B1 đã tác động ổn định, không đọc B2 đúng tại sườn lên của B1.
 
@@ -320,7 +325,7 @@ Trình tự ở Bảng~\ref{tab:laprap} được sắp để mỗi bước có m
 1 & Chuẩn bị đế & Vạch vị trí tủ điện, chân băng tải, hai khay; khoan lỗ & Băng và tủ đặt vừa trong 840 $\times$ 390 mm\\\hline
 2 & Lắp băng tải & Bắt chân đỡ, căng băng, chỉnh hai tang song song & Quay tay vài vòng, băng không lệch sang một phía\\\hline
 3 & Lắp động cơ băng tải & Lắp động cơ, đai, hộp hạ áp & Đai không quá căng, puli thẳng hàng\\\hline
-4 & Lắp pad cảm biến & Bắt pad cao ở đầu băng, pad thấp ngay trước đầu dập; lắp B1, B2, B3 & B1 cao 18 mm, B2 cao 48 mm so với mặt băng\\\hline
+4 & Lắp pad cảm biến & Bắt pad cao ở đầu băng, pad thấp vào khe giữa cột servo và cột sau cụm dập; lắp B1, B2, B3 & B1 cao 18 mm, B2 cao 48 mm so với mặt băng\\\hline
 5 & Lắp hai cột cụm dập & Bắt lỏng vào rãnh khung, chỉnh vuông góc rồi siết & Hai cột song song, cách đều đường tâm băng\\\hline
 6 & Ráp cụm dập trên bàn & Lắp bánh răng, thanh răng, hai vòng bi, nắp dẫn hướng, SQ1 & Đẩy tay thanh răng chạy hết hành trình, không kẹt\\\hline
 7 & Lắp đầu in & Bắt ống giữ dưới đế lò xo bằng 4 vít M3 $\times$ 16; luồn lò xo và đầu in vào ống, siết vòng chặn & Ấn tay đầu in, trượt êm, tự hồi về, logo đúng chiều\\\hline

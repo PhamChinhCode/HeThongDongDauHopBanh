@@ -237,7 +237,7 @@ Sai lệch thời gian ứng với 11 mm (s) & 0,28 & 0,18 & 0,14 & 0,11 & 0,07\
 \end{table}
 
 \subsection{Sai số dừng ở vị trí dập}\label{sec:troi}
-Cảm biến B3 được đặt ngay trước đầu dập. Hộp đúng cỡ đi qua B3; khi hộp vừa rời tia B3, băng chạy thêm thời gian $T_d$ (thông số \texttt{T\_TRE\_DAP}) rồi mới có lệnh dừng. Sau lệnh dừng, băng chưa dừng ngay. Quãng trôi gồm phần do trễ tín hiệu và phần do quán tính:
+Cảm biến B3 được đặt giữa tay gạt và cụm dập, ngay trước đầu dập theo chiều băng. Hộp đúng cỡ đi qua B3; khi hộp vừa rời tia B3, băng chạy thêm thời gian $T_d$ (thông số \texttt{T\_TRE\_DAP}) rồi mới có lệnh dừng. Sau lệnh dừng, băng chưa dừng ngay. Quãng trôi gồm phần do trễ tín hiệu và phần do quán tính:
 \begin{equation}\label{eq:troi}
 x_t=v\,(t_{cb}+t_{PLC}+t_{KA})+x_{qt},
 \end{equation}
@@ -245,7 +245,7 @@ với $t_{cb}$, $t_{PLC}$, $t_{KA}$ lần lượt là trễ của cảm biến, 
 \begin{equation}\label{eq:vitrib3}
 d = 35 + v\,T_d + x_t .
 \end{equation}
-Với $v=77{,}7$~mm/s, $T_d=10$~ms và $x_t\approx5$~mm đo ở chương~4 thì $d\approx 35+0{,}8+5\approx41$~mm. Quãng trôi lặp lại gần như nhau nên phần còn lệch được bù bằng $T_d$ hoặc trượt pad B3 dọc rãnh nhôm. Đế con dấu rộng 44~mm, nắp hộp rộng 70~mm, nên mỗi phía có tối đa 13~mm trước khi đế dấu chìa ra ngoài mép hộp; để logo trông cân đối, sai số cần nhỏ hơn nhiều.
+Với $v=77{,}7$~mm/s, $T_d=10$~ms và $x_t\approx5$~mm đo ở chương~4 thì $d\approx 35+0{,}8+5\approx41$~mm. Quãng trôi lặp lại gần như nhau nên phần còn lệch được bù bằng $T_d$ hoặc dịch pad B3 trong khe giữa hai chân cột. Đế con dấu rộng 44~mm, nắp hộp rộng 70~mm, nên mỗi phía có tối đa 13~mm trước khi đế dấu chìa ra ngoài mép hộp; để logo trông cân đối, sai số cần nhỏ hơn nhiều.
 
 \subsection{Tay gạt servo}\label{sec:tinh_gat}
 Tay gạt dài 202~mm, tâm quay cách vùng giữa tấm gạt khoảng $R=170$~mm (lấy từ tệp in 3D). Góc quay $\theta=29^\circ$, nên tấm gạt dịch ngang một đoạn $R\sin\theta=170\times\sin29^\circ\approx82$~mm.
