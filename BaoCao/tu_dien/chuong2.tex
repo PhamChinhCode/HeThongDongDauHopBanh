@@ -83,7 +83,7 @@ Phương án chọn là PNP, chân 1M nối 0 V, vì: nút nhấn, công tắc g
 
 Có hai cách cấp ba mức điện áp 24 V, 12 V và 5 V: dùng ba bộ nguồn 220 VAC riêng, hoặc dùng một nguồn 24 VDC rồi hạ áp tại chỗ. Cách thứ nhất tách biệt các tải nhưng tăng số dây 220 VAC và không đủ chỗ trong tủ. Cách thứ hai chỉ có một thiết bị nối lưới, việc cắt động lực khi dừng khẩn thực hiện được ở phía 24 VDC bằng một relay hai tiếp điểm.
 
-Đồ án chọn một nguồn 24 VDC, kèm hai mạch hạ áp xung đặt ngay cạnh tải trên mô hình: G2 tạo 5 V cho servo, nằm trong một hộp nhỏ in 3D treo trên khung băng tải cạnh cột servo; G3 tạo 12 V cho băng tải, nằm trong hộp in 3D cạnh động cơ. Mạch hạ áp xung được ưu tiên hơn ổn áp tuyến tính vì tổn hao. Nếu hạ từ 24 V xuống 5 V ở 2,5 A bằng mạch tuyến tính, công suất tỏa nhiệt là $(24-5)\times 2{,}5 = 47{,}5$ W, không thể chấp nhận trong một hộp nhỏ kín.
+Khóa luận chọn một nguồn 24 VDC, kèm hai mạch hạ áp xung đặt ngay cạnh tải trên mô hình: G2 tạo 5 V cho servo, nằm trong một hộp nhỏ in 3D treo trên khung băng tải cạnh cột servo; G3 tạo 12 V cho băng tải, nằm trong hộp in 3D cạnh động cơ. Mạch hạ áp xung được ưu tiên hơn ổn áp tuyến tính vì tổn hao. Nếu hạ từ 24 V xuống 5 V ở 2,5 A bằng mạch tuyến tính, công suất tỏa nhiệt là $(24-5)\times 2{,}5 = 47{,}5$ W, không thể chấp nhận trong một hộp nhỏ kín.
 
 \subsection{Phương án cắt động lực khi dừng khẩn}
 \label{sec:paemg}
@@ -160,7 +160,7 @@ Theo bảng in trong tài liệu driver, chế độ 1600 xung/vòng ứng với
 
 \subsection{Servo tay gạt}
 
-Theo tài liệu của Tower Pro, servo MG996R có dải điện áp 4,8 đến 7,2 V, dòng chạy 500 đến 900 mA và dòng kẹt 2,5 A ở 6 V. Đồ án cấp 5 V. Dòng kẹt 2,5 A được dùng để tính nguồn và dây vì tay gạt có thể bị hộp chặn lại. Servo nhận tín hiệu PWM chu kỳ 20 ms; độ rộng xung nằm trong khoảng 0,5 đến 2,5 ms và phải chỉnh theo servo thật để tay gạt quay được khoảng $29^\circ$. Hình \ref{fig:anh_mg996r} là hình dạng của loại servo này.
+Theo tài liệu của Tower Pro, servo MG996R có dải điện áp 4,8 đến 7,2 V, dòng chạy 500 đến 900 mA và dòng kẹt 2,5 A ở 6 V. Khóa luận cấp 5 V. Dòng kẹt 2,5 A được dùng để tính nguồn và dây vì tay gạt có thể bị hộp chặn lại. Servo nhận tín hiệu PWM chu kỳ 20 ms; độ rộng xung nằm trong khoảng 0,5 đến 2,5 ms và phải chỉnh theo servo thật để tay gạt quay được khoảng $29^\circ$. Hình \ref{fig:anh_mg996r} là hình dạng của loại servo này.
 
 \begin{figure}[H]\centering
 \includegraphics[width=0.28\textwidth]{anh_mg996r}

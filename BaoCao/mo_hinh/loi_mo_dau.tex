@@ -2,7 +2,7 @@
 \addsec{Lý do chọn đề tài}
 Trong một dây chuyền đóng gói bánh, cùng một loại bánh có thể được đựng trong nhiều cỡ hộp. Sau khi đóng hộp, sản phẩm cần được tách theo cỡ và được in nhãn hiệu lên nắp. Khi làm bằng tay, hai việc này đơn điệu, phụ thuộc vào sự tập trung của người làm, và vị trí dấu in khó đồng đều. Nếu cơ cấu tự nhận biết cỡ hộp, tự đưa hộp tới đúng chỗ và tự điều chỉnh hành trình dập thì cả hai việc có thể thực hiện trên một băng tải.
 
-Đề tài ``Thiết kế mô hình phân loại và in logo hộp bánh sử dụng PLC S7-1200'' giải bài toán đó ở quy mô mô hình học tập. Đây là bài toán có đủ ba phần của một hệ thống tự động hóa: cơ cấu cơ khí, trang bị điện và trình tự vận hành. Trong đó phần cơ khí quyết định độ chính xác và độ tin cậy của mô hình, nên được chọn làm trọng tâm của đồ án này.
+Đề tài ``Thiết kế mô hình phân loại và in logo hộp bánh sử dụng PLC S7-1200'' giải bài toán đó ở quy mô mô hình học tập. Đây là bài toán có đủ ba phần của một hệ thống tự động hóa: cơ cấu cơ khí, trang bị điện và trình tự vận hành. Trong đó phần cơ khí quyết định độ chính xác và độ tin cậy của mô hình, nên được chọn làm trọng tâm của khóa luận này.
 
 \addsec{Mục tiêu nghiên cứu}
 \begin{itemize}
@@ -13,7 +13,7 @@ Trong một dây chuyền đóng gói bánh, cùng một loại bánh có thể 
 \end{itemize}
 
 \addsec{Đối tượng và phạm vi nghiên cứu}
-Đối tượng nghiên cứu là mô hình phân loại và in logo hộp bánh, gồm băng tải, cụm cảm biến nhận biết chiều cao, cụm dập logo, tay gạt servo, thanh dẫn hướng và hai máng chứa. Phạm vi của đồ án như sau:
+Đối tượng nghiên cứu là mô hình phân loại và in logo hộp bánh, gồm băng tải, cụm cảm biến nhận biết chiều cao, cụm dập logo, tay gạt servo, thanh dẫn hướng và hai máng chứa. Phạm vi của khóa luận như sau:
 \begin{itemize}
 \item Hộp dùng trong mô hình là hộp in 3D kích thước 70 $\times$ 70~mm, không chứa bánh thật.
 \item Hộp được người vận hành đặt lên đầu băng. Đề cương có nhắc công đoạn cấp hộp; ở phiên bản này công đoạn đó thực hiện bằng tay, cơ cấu cấp tự động được đề xuất ở phần cải tiến.
@@ -23,7 +23,7 @@ Trong một dây chuyền đóng gói bánh, cùng một loại bánh có thể 
 \end{itemize}
 
 \addsec{Phương pháp nghiên cứu}
-Đồ án đi theo thứ tự: phân tích quy trình, đặt yêu cầu kỹ thuật, so sánh phương án, tính toán, dựng mô hình 3D, kiểm tra va chạm trên mô hình 3D, xuất tệp in, lắp ráp, lập trình PLC, rồi chạy thử và hiệu chỉnh. Các giá trị trong báo cáo thuộc ba nhóm: giá trị thiết kế lấy từ mô hình 3D, giá trị ước tính có ghi rõ là ước tính, và giá trị đo. Tại thời điểm viết bản này, chương trình PLC đã được nạp xuống CPU và chạy thử trên mô hình: trục dập về gốc đúng trình tự và cơ cấu dập chạy được. Các phép thử sau đó đã đo tốc độ băng, hành trình trục dập, tỉ lệ phân loại và thời gian chu kỳ; lực ép dấu và phép chạy liên tục chưa thực hiện.
+Khóa luận đi theo thứ tự: phân tích quy trình, đặt yêu cầu kỹ thuật, so sánh phương án, tính toán, dựng mô hình 3D, kiểm tra va chạm trên mô hình 3D, xuất tệp in, lắp ráp, lập trình PLC, rồi chạy thử và hiệu chỉnh. Các giá trị trong báo cáo thuộc ba nhóm: giá trị thiết kế lấy từ mô hình 3D, giá trị ước tính có ghi rõ là ước tính, và giá trị đo. Tại thời điểm viết bản này, chương trình PLC đã được nạp xuống CPU và chạy thử trên mô hình: trục dập về gốc đúng trình tự và cơ cấu dập chạy được. Các phép thử sau đó đã đo tốc độ băng, hành trình trục dập, tỉ lệ phân loại và thời gian chu kỳ; lực ép dấu và phép chạy liên tục chưa thực hiện.
 
 \addsec{Cấu trúc báo cáo}
 Báo cáo gồm bốn chương. Chương~1 trình bày tổng quan đề tài, các hệ thống trong thực tế, cơ sở lý thuyết và quy trình công nghệ của mô hình. Chương~2 phân tích yêu cầu, so sánh phương án, tính toán và chọn thiết bị. Chương~3 trình bày thiết kế từng cụm, sơ đồ mạch, trình tự thi công, lưu đồ vận hành và chương trình PLC. Chương~4 trình bày kế hoạch thử nghiệm, kết quả chạy thử và hiệu chỉnh đã làm, kết quả đo, đánh giá và hướng cải tiến.

@@ -35,6 +35,7 @@ Vuông 70 × 70 mm, bo góc R10, gồm thân và nắp in 3D. [TK]
 - Lý do bỏ vít me T8: thể tích nhựa phần chuyển động giảm từ khoảng 162 cm³ xuống khoảng 44 cm³, bỏ được trục trượt, ổ LM8UU, khớp nối. Nhược điểm: không tự hãm, mất điện có thể trôi xuống.
 - Hai cột in 3D có 10 lỗ chờ M5 cách 12 mm → 7 nấc cao, nâng thêm 0–72 mm. Nấc 1 cho hộp cao khoảng 34–85 mm, nấc 7 cho khoảng 106–157 mm.
 - Công tắc gốc SQ1: loại DM1 thân 12,8 × 5,8 × 6,5 mm, cần gạt thẳng ngắn, dùng chân C và NO (cập nhật 16/12/2026). Tác động khi cụm dập cao hơn vị trí gốc khoảng 0,3–1,8 mm; còn cách tấm gắn động cơ 2 mm.
+- (Cập nhật 21/12/2026) Ống giữ đầu in bản v15 (`In3D_v15/Ong_giu_dau_in.stl`): vành dẫn hướng 3 mm ở đáy, phía trên loe 5°, đầu in tự nghiêng được 5,4° (4,3° khi lỗ hụt 0,25 mm); bản cũ ôm 14,8 mm, chỉ 1,6–2,0°. Mới kiểm tra trên mô hình 3D, chưa dập thử.
 - Con dấu in bằng TPU, chữ "LOGO" là mẫu.
 
 ## 6. Tay gạt, dẫn hướng, máng

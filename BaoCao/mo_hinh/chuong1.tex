@@ -3,10 +3,10 @@
 \subsection{Đặt vấn đề}
 Một cơ sở làm bánh thường bán cùng lúc nhiều quy cách hộp. Hộp của các quy cách có thể giống nhau về mặt đáy, màu sắc, chỉ khác chiều cao theo số lớp bánh bên trong. Khi các hộp này đi chung một đường ra khỏi khâu đóng nắp, cần có người đứng chọn riêng từng loại rồi đóng dấu nhãn hiệu. Công việc không nặng nhưng liên tục, và lỗi chỉ lộ ra khi hàng đã vào thùng.
 
-Với sản lượng lớn, nhà máy giải quyết bằng các máy chuyên dụng. Những máy này có giá cao, chiếm chỗ và thường được đặt làm riêng cho từng dây chuyền. Khoảng trống nằm ở quy mô nhỏ: cần một hệ thống gọn, đổi được cỡ hộp, dùng linh kiện dễ mua. Mô hình của đồ án được xây dựng theo hướng đó.
+Với sản lượng lớn, nhà máy giải quyết bằng các máy chuyên dụng. Những máy này có giá cao, chiếm chỗ và thường được đặt làm riêng cho từng dây chuyền. Khoảng trống nằm ở quy mô nhỏ: cần một hệ thống gọn, đổi được cỡ hộp, dùng linh kiện dễ mua. Mô hình của khóa luận được xây dựng theo hướng đó.
 
 \subsection{Mục đích và ý nghĩa}
-Mục đích của đồ án là làm ra một mô hình chạy được cả chuỗi vận chuyển, nhận biết, in logo và tách dòng, qua đó kiểm chứng các tính toán cơ khí và trình tự điều khiển. Đồ án có ý nghĩa ở ba mặt:
+Mục đích của khóa luận là làm ra một mô hình chạy được cả chuỗi vận chuyển, nhận biết, in logo và tách dòng, qua đó kiểm chứng các tính toán cơ khí và trình tự điều khiển. Khóa luận có ý nghĩa ở ba mặt:
 \begin{itemize}
 \item Học tập: vận dụng các môn cơ ứng dụng, cảm biến, truyền động điện và PLC vào cùng một sản phẩm; mô hình có thể dùng lại làm thiết bị thực hành.
 \item Kỹ thuật: thử phương án cụm dập nhẹ dùng bánh răng -- thanh răng in 3D và phương án tách hộp đạt bằng thanh dẫn hướng không cần động cơ.
@@ -30,7 +30,7 @@ Các khó khăn cần giải quyết gồm:
 
 \section{Các hệ thống phân loại và in nhãn trong thực tế}
 \subsection{Cấu trúc chung của hệ thống phân loại trên băng tải}
-Phần lớn hệ thống phân loại trên băng tải có năm khâu: cấp sản phẩm, vận chuyển, nhận biết, xử lý tín hiệu và tách dòng. Bảng~\ref{tab:nam_khau} đối chiếu năm khâu này với mô hình của đồ án. Khâu in logo được chèn giữa hai khâu tách dòng: hộp sai cỡ được tách trước khi tới đầu dập, nên đầu dập chỉ gặp hộp cần in.
+Phần lớn hệ thống phân loại trên băng tải có năm khâu: cấp sản phẩm, vận chuyển, nhận biết, xử lý tín hiệu và tách dòng. Bảng~\ref{tab:nam_khau} đối chiếu năm khâu này với mô hình của khóa luận. Khâu in logo được chèn giữa hai khâu tách dòng: hộp sai cỡ được tách trước khi tới đầu dập, nên đầu dập chỉ gặp hộp cần in.
 
 \begin{table}[H]
 \caption{Các khâu của hệ thống phân loại và giải pháp trong mô hình}\label{tab:nam_khau}
@@ -156,7 +156,7 @@ Từ Bảng~\ref{tab:ss_in}, dập dấu mực trực tiếp được chọn vì
 \end{figure}
 
 \subsection{Một số đề tài đã thực hiện trong nước}
-Thư viện số của Trường Đại học Bà Rịa -- Vũng Tàu có đồ án về hệ thống phân loại sản phẩm theo chiều cao dùng PLC S7-300, giám sát bằng TIA Portal \cite{bvu}. Nhóm tác giả Trường Đại học Kỹ thuật -- Công nghệ Cần Thơ chế tạo robot SCARA song song phân loại sản phẩm theo màu sắc và hình dáng bằng xử lý ảnh \cite{ctut}. Các công trình này tập trung vào khâu phân loại. Đồ án kế thừa cách phân loại trên băng tải và bổ sung khâu dập logo có hành trình thay đổi theo chiều cao hộp vừa nhận biết.
+Thư viện số của Trường Đại học Bà Rịa -- Vũng Tàu có đồ án về hệ thống phân loại sản phẩm theo chiều cao dùng PLC S7-300, giám sát bằng TIA Portal \cite{bvu}. Nhóm tác giả Trường Đại học Kỹ thuật -- Công nghệ Cần Thơ chế tạo robot SCARA song song phân loại sản phẩm theo màu sắc và hình dáng bằng xử lý ảnh \cite{ctut}. Các công trình này tập trung vào khâu phân loại. Khóa luận kế thừa cách phân loại trên băng tải và bổ sung khâu dập logo có hành trình thay đổi theo chiều cao hộp vừa nhận biết.
 
 \section{Cơ sở lý thuyết}\label{sec:lythuyet}
 Mục này nêu các quan hệ vật lý và nguyên lý thiết bị được dùng khi tính toán. Việc thay số cho mô hình được thực hiện ở mục~\ref{sec:tinhtoan}.
@@ -287,4 +287,4 @@ Quy trình gồm các bước sau.
 Điểm đáng chú ý của quy trình là chỉ cần ba cơ cấu chấp hành (băng tải, trục dập, tay gạt) cho bốn việc: vận chuyển, dập, tách hộp loại, tách hộp đạt. Việc thứ tư lấy năng lượng từ chính băng tải nhờ thanh dẫn hướng, còn việc đưa hộp xuống khay dùng trọng lực.
 
 \section{Kết luận chương 1}
-Chương này đã nêu lý do và mục đích của đồ án, khảo sát các cơ cấu tách dòng, phương pháp nhận biết chiều cao và phương pháp in nhãn trong thực tế. Qua so sánh, hai cảm biến đóng/cắt ở hai độ cao và phương pháp dập dấu mực trực tiếp phù hợp với quy mô mô hình. Điểm kỹ thuật chính của bài toán là kết quả nhận biết vừa quyết định hướng đi của hộp vừa quyết định hành trình dập. Phần lý thuyết đã chuẩn bị các quan hệ về băng tải, bánh răng -- thanh răng, động cơ bước, ma sát và lò xo. Cùng với quy trình ở mục~\ref{sec:quytrinh}, đây là cơ sở để đặt yêu cầu kỹ thuật và tính toán ở chương sau.
+Chương này đã nêu lý do và mục đích của khóa luận, khảo sát các cơ cấu tách dòng, phương pháp nhận biết chiều cao và phương pháp in nhãn trong thực tế. Qua so sánh, hai cảm biến đóng/cắt ở hai độ cao và phương pháp dập dấu mực trực tiếp phù hợp với quy mô mô hình. Điểm kỹ thuật chính của bài toán là kết quả nhận biết vừa quyết định hướng đi của hộp vừa quyết định hành trình dập. Phần lý thuyết đã chuẩn bị các quan hệ về băng tải, bánh răng -- thanh răng, động cơ bước, ma sát và lò xo. Cùng với quy trình ở mục~\ref{sec:quytrinh}, đây là cơ sở để đặt yêu cầu kỹ thuật và tính toán ở chương sau.
